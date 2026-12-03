@@ -96,6 +96,7 @@
   .r84{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
   .r75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .r66{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .r1{grid-template-columns:minmax(0,1fr)}
   .fig{position:relative;display:flex;flex-direction:column;min-width:0;border-top:1px solid var(--ink);padding-top:12px}
   .fn{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
   .fig h3{margin-top:5px;font-size:20px;line-height:1.32;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
@@ -110,7 +111,7 @@
   .plot .an{font-family:var(--num)}
   .note{margin-top:8px;font-size:12.5px;font-weight:500;color:var(--mute)}
   #f1Plot{min-height:330px}
-  #f2Plot{min-height:372px}
+  #f2Plot{min-height:410px}
   #f3Plot{min-height:330px}
   #f4Plot{min-height:330px}
   #f5Plot{min-height:330px}
@@ -135,7 +136,9 @@
   .t1 tfoot td{border-bottom:0;border-top:1px solid var(--ink);font-weight:800;color:var(--ink)}
   .t1 th.tu,.t1 td.tu{text-align:left}
   .t1 .u{display:flex;align-items:center;gap:10px}
-  .t1 .u i{display:block;height:12px;background:var(--c,var(--grey2));flex:none}
+  .t1 .u .ub{display:block;flex:1 1 84px;min-width:84px;max-width:300px}
+  .t1 .u i{display:block;height:12px;background:var(--c,var(--grey2))}
+  .t1 th.tu{width:36%}
   .t1 .u b{min-width:3.6em;text-align:right;font-weight:700;color:var(--ink)}
   .t1 .bad{color:var(--pink-t);font-weight:800}
   .t1 .dl{display:inline-block;min-width:4.4em;margin-left:6px;font-size:12.5px;font-weight:700;color:var(--mute);text-align:left}
@@ -330,6 +333,8 @@
     .figpane{border-right:0;border-bottom:1px solid var(--line)}
   }
   @media (max-width:639px){
+    .t1 .u .ub{flex-basis:36px;min-width:36px}
+    .t1 th.tu{width:auto}
     :root{--pad:16px;--sec:52px;--gap:16px}
     .co-n{font-size:22px}
     .co-r{font-size:14.5px;padding-left:12px}
@@ -387,12 +392,7 @@
   </section>
   <div class="kpis" id="kpis"></div>
 
-  <div class="row r66">
-    <figure class="fig" id="f1" aria-labelledby="f1T">
-      <p class="fn" data-i18n="f1.n"></p><h3 id="f1T"></h3><p class="sub" id="f1S"></p><ul class="key" id="f1K"></ul>
-      <div class="plot" id="f1Plot" tabindex="0"></div><div class="sr-only" id="f1Sr"></div>
-      <div class="tip" aria-hidden="true"></div>
-    </figure>
+  <div class="row r1">
     <figure class="fig" id="f2" aria-labelledby="f2T">
       <p class="fn" data-i18n="f2.n"></p><h3 id="f2T"></h3><p class="sub" id="f2S"></p><ul class="key" id="f2K"></ul>
       <div class="plot" id="f2Plot" tabindex="0"></div><div class="sr-only" id="f2Sr"></div>
@@ -418,12 +418,19 @@
 
   <section class="sec" id="s2" aria-labelledby="s2T">
     <div class="sh"><span class="no">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
-    <div class="row r66">
+    <div class="row r75">
+      <figure class="fig" id="f1" aria-labelledby="f1T">
+        <p class="fn" data-i18n="f1.n"></p><h3 id="f1T"></h3><p class="sub" id="f1S"></p><ul class="key" id="f1K"></ul>
+        <div class="plot" id="f1Plot" tabindex="0"></div><div class="sr-only" id="f1Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
       <figure class="fig" id="f5" aria-labelledby="f5T">
         <p class="fn" data-i18n="f5.n"></p><h3 id="f5T"></h3><p class="sub" id="f5S"></p><ul class="key" id="f5K"></ul>
         <div class="plot" id="f5Plot" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
         <div class="tip" aria-hidden="true"></div>
       </figure>
+    </div>
+    <div class="row r1">
       <figure class="fig" id="t1" aria-labelledby="t1T">
         <p class="fn" data-i18n="t1.n"></p><h3 id="t1T"></h3><p class="sub" id="t1S"></p>
         <div class="tb" id="t1Box"></div>
@@ -433,7 +440,6 @@
     </div>
   </section>
 
-  <!-- 03 만드는 법 -->
   <section class="sec" id="s3" aria-labelledby="s3T">
     <div class="sh"><span class="no">03</span><h2 id="s3T" data-i18n="build.t"></h2></div>
     <div class="build-intro">
@@ -501,7 +507,7 @@
 
   /* 색: 서울시 도시 브랜드의 네 색(분홍 #ff0a73 · 노랑 #fabf13 · 파랑 #0082ff · 초록 #00d778, seoul.go.kr 2026-11-24)과
      2026 서울색 모닝옐로우(#fe9c00)를 읽었다. 데이터에는 브랜드 값에서 한 단계 옮긴 값을 쓴다.
-       정책 셋: 교통 정기권 파랑 #0f7bea · 걷기 포인트 초록 #00c97a · 밤 돌봄 모닝옐로우 #ee9500
+       정책 셋: 교통 정기권 파랑 #0f7bea · 걷기 포인트 초록 #00c97a · 아이 돌봄 모닝옐로우 #ee9500
          (validate_palette.js, 흰 바탕, --pairs all 통과: 색각 이상 최소 ΔE 9.9, 일반 23.7). 초록과 노랑은 흰 바탕 2.2 · 2.4:1이라 늘 값 글자와 표가 함께 간다.
        옅은 단계(#b7d7f9 · #b3efd7 · #fadfb3)는 같은 정책의 '남은 몫'과 강조하지 않는 막대다. 늘 진한 칸 옆에 이름과 함께 놓인다.
        글자용 단계: #0b6bd0 · #007d44 · #9a5a00(흰 바탕 5.2 · 5.2 · 5.5:1).
@@ -520,10 +526,10 @@
   /* ================= 가상 데이터: 비즈니 시티(Vizney City), 2026년 11월호, 1~11월 누적 =================
      새해에 달라진 정책 셋 × 권역 다섯. 사람 수는 천 명(K) 정수로 두어 합계가 그대로 맞는다(1만 = 10K).
      Python(gen.py)으로 만들고 정책 필터의 모든 선택지에서 합계와 비율을 검산했다. 실제 도시의 정책 · 지명 · 숫자는 쓰지 않았다. */
-  const DATA = {"pol":[{"id":"T","ko":"교통 정기권","en":"Transit Pass"},{"id":"W","ko":"걷기 포인트","en":"Walk Rewards"},{"id":"N","ko":"밤 돌봄","en":"Night Care"}],"reg":[{"id":"C","ko":"도심권","en":"Central"},{"id":"NE","ko":"동북권","en":"Northeast"},{"id":"NW","ko":"서북권","en":"Northwest"},{"id":"SW","ko":"서남권","en":"Southwest"},{"id":"SE","ko":"동남권","en":"Southeast"}],"months":11,"plan":{"T":[40,45,50,55,60,60,65,65,70,70,80,90],"W":[24,27,30,33,36,36,39,39,42,42,48,54],"N":[16,18,20,22,24,24,26,26,28,28,32,36]},"ages":{"T":[62,189,171,110,79,50,29],"W":[10,30,41,61,79,99,70],"N":[0,31,100,58,11,0,0]},"satTarget":85,"actions":[{"id":"cap","p":"N","k":50,"ko":"밤 돌봄 정원 확대","en":"More night-care places"},{"id":"nudge","p":"W","k":19,"ko":"걷기 첫 이용 알림","en":"First-walk reminders"}],"R":{"C":{"T":{"t":165,"u":166,"m":[10,12,13,14,15,16,16,17,17,18,18],"appl":181,"appr":177,"re":136,"reOct":118,"sat":90,"bud":616,"ex":542,"px":524},"W":{"t":99,"u":93,"m":[4,5,7,9,10,10,9,9,10,10,10],"appl":117,"appr":116,"re":48,"reOct":39,"sat":87,"bud":99,"ex":83,"px":81},"N":{"t":66,"u":50,"m":[1,2,3,4,5,5,6,6,6,6,6],"appl":74,"appr":56,"re":39,"reOct":33,"sat":85,"bud":275,"ex":187,"px":217}},"NE":{"T":{"t":180,"u":163,"m":[10,11,13,14,15,16,15,16,17,18,18],"appl":178,"appr":173,"re":130,"reOct":113,"sat":89,"bud":672,"ex":578,"px":571},"W":{"t":108,"u":96,"m":[4,5,7,9,11,10,10,10,10,10,10],"appl":121,"appr":120,"re":48,"reOct":39,"sat":87,"bud":108,"ex":89,"px":89},"N":{"t":72,"u":51,"m":[1,2,3,4,4,5,6,6,7,7,6],"appl":77,"appr":57,"re":39,"reOct":33,"sat":86,"bud":300,"ex":198,"px":237}},"NW":{"T":{"t":135,"u":130,"m":[8,9,11,11,12,12,12,13,14,14,14],"appl":142,"appr":138,"re":105,"reOct":92,"sat":90,"bud":504,"ex":438,"px":428},"W":{"t":81,"u":76,"m":[3,4,5,7,9,8,8,8,8,8,8],"appl":96,"appr":95,"re":39,"reOct":31,"sat":88,"bud":81,"ex":66,"px":66},"N":{"t":54,"u":40,"m":[1,2,2,3,4,4,4,5,5,5,5],"appl":56,"appr":44,"re":31,"reOct":26,"sat":87,"bud":225,"ex":158,"px":178}},"SW":{"T":{"t":105,"u":87,"m":[5,6,7,7,8,8,8,9,9,10,10],"appl":97,"appr":93,"re":66,"reOct":57,"sat":85,"bud":392,"ex":306,"px":333},"W":{"t":63,"u":46,"m":[2,2,3,4,5,5,5,5,5,5,5],"appl":59,"appr":58,"re":21,"reOct":17,"sat":84,"bud":63,"ex":44,"px":52},"N":{"t":42,"u":19,"m":[0,1,1,2,2,2,2,2,3,2,2],"appl":36,"appr":21,"re":14,"reOct":12,"sat":76,"bud":175,"ex":66,"px":138}},"SE":{"T":{"t":165,"u":144,"m":[9,10,11,12,13,14,14,14,15,16,16],"appl":158,"appr":153,"re":114,"reOct":99,"sat":88,"bud":616,"ex":524,"px":524},"W":{"t":99,"u":79,"m":[3,4,5,7,9,9,8,8,9,9,8],"appl":100,"appr":99,"re":39,"reOct":31,"sat":86,"bud":99,"ex":79,"px":81},"N":{"t":66,"u":40,"m":[1,2,2,3,4,4,4,5,5,5,5],"appl":63,"appr":44,"re":30,"reOct":26,"sat":82,"bud":275,"ex":160,"px":217}}}};
+  const DATA = {"pol":[{"id":"T","ko":"교통 정기권","en":"Transit Pass"},{"id":"W","ko":"걷기 포인트","en":"Walk Rewards"},{"id":"N","ko":"아이 돌봄","en":"Child Care"}],"reg":[{"id":"C","ko":"도심권","en":"Central"},{"id":"NE","ko":"동북권","en":"Northeast"},{"id":"NW","ko":"서북권","en":"Northwest"},{"id":"SW","ko":"서남권","en":"Southwest"},{"id":"SE","ko":"동남권","en":"Southeast"}],"months":11,"plan":{"T":[40,45,50,55,60,60,65,65,70,70,80,90],"W":[24,27,30,33,36,36,39,39,42,42,48,54],"N":[16,18,20,22,24,24,26,26,28,28,32,36]},"ages":{"T":[62,189,171,110,79,50,29],"W":[10,30,41,61,79,99,70],"N":[0,31,100,58,11,0,0]},"satTarget":85,"actions":[{"id":"cap","p":"N","k":50,"ko":"아이 돌봄 정원 확대","en":"More child-care places"},{"id":"nudge","p":"W","k":19,"ko":"걷기 첫 이용 알림","en":"First-walk reminders"}],"R":{"C":{"T":{"t":165,"u":166,"m":[10,12,13,14,15,16,16,17,17,18,18],"appl":181,"appr":177,"re":136,"reOct":118,"sat":90,"bud":616,"ex":542,"px":524},"W":{"t":99,"u":93,"m":[4,5,7,9,10,10,9,9,10,10,10],"appl":117,"appr":116,"re":48,"reOct":39,"sat":87,"bud":99,"ex":83,"px":81},"N":{"t":66,"u":50,"m":[1,2,3,4,5,5,6,6,6,6,6],"appl":74,"appr":56,"re":39,"reOct":33,"sat":85,"bud":275,"ex":187,"px":217}},"NE":{"T":{"t":180,"u":163,"m":[10,11,13,14,15,16,15,16,17,18,18],"appl":178,"appr":173,"re":130,"reOct":113,"sat":89,"bud":672,"ex":578,"px":571},"W":{"t":108,"u":96,"m":[4,5,7,9,11,10,10,10,10,10,10],"appl":121,"appr":120,"re":48,"reOct":39,"sat":87,"bud":108,"ex":89,"px":89},"N":{"t":72,"u":51,"m":[1,2,3,4,4,5,6,6,7,7,6],"appl":77,"appr":57,"re":39,"reOct":33,"sat":86,"bud":300,"ex":198,"px":237}},"NW":{"T":{"t":135,"u":130,"m":[8,9,11,11,12,12,12,13,14,14,14],"appl":142,"appr":138,"re":105,"reOct":92,"sat":90,"bud":504,"ex":438,"px":428},"W":{"t":81,"u":76,"m":[3,4,5,7,9,8,8,8,8,8,8],"appl":96,"appr":95,"re":39,"reOct":31,"sat":88,"bud":81,"ex":66,"px":66},"N":{"t":54,"u":40,"m":[1,2,2,3,4,4,4,5,5,5,5],"appl":56,"appr":44,"re":31,"reOct":26,"sat":87,"bud":225,"ex":158,"px":178}},"SW":{"T":{"t":105,"u":87,"m":[5,6,7,7,8,8,8,9,9,10,10],"appl":97,"appr":93,"re":66,"reOct":57,"sat":85,"bud":392,"ex":306,"px":333},"W":{"t":63,"u":46,"m":[2,2,3,4,5,5,5,5,5,5,5],"appl":59,"appr":58,"re":21,"reOct":17,"sat":84,"bud":63,"ex":44,"px":52},"N":{"t":42,"u":19,"m":[0,1,1,2,2,2,2,2,3,2,2],"appl":36,"appr":21,"re":14,"reOct":12,"sat":76,"bud":175,"ex":66,"px":138}},"SE":{"T":{"t":165,"u":144,"m":[9,10,11,12,13,14,14,14,15,16,16],"appl":158,"appr":153,"re":114,"reOct":99,"sat":88,"bud":616,"ex":524,"px":524},"W":{"t":99,"u":79,"m":[3,4,5,7,9,9,8,8,9,9,8],"appl":100,"appr":99,"re":39,"reOct":31,"sat":86,"bud":99,"ex":79,"px":81},"N":{"t":66,"u":40,"m":[1,2,2,3,4,4,4,5,5,5,5],"appl":63,"appr":44,"re":30,"reOct":26,"sat":82,"bud":275,"ex":160,"px":217}}}};
   const PIDS = DATA.pol.map(p => p.id), RIDS = DATA.reg.map(r => r.id);
   const VIEWS = ['ALL'].concat(PIDS);
-  const PARAM = { ALL: null, T: 'transit', W: 'walk', N: 'night' };
+  const PARAM = { ALL: null, T: 'transit', W: 'walk', N: 'care' };
   const qs = new URLSearchParams(location.search);
   const qPol = (qs.get('policy') || '').toLowerCase();
   const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qPol) || 'ALL', mode: 'with', code: 'js' };
@@ -690,7 +696,7 @@
     const acts = DATA.actions.filter(a => ps.includes(a.p));
     const end = proj + sum(acts.map(a => a.k));
     const fun = ps.map(p => { const g = k => sum(RIDS.map(r => DATA.R[r][p][k])); return { p, appl: g('appl'), appr: g('appr'), u: g('u'), re: g('re') }; });
-    // 단계마다 잃은 사람: 승인 대기(신청 - 승인), 아직 안 씀(승인 - 첫 이용)
+    // 단계마다 잃은 사람: 등록 대기(신청 - 등록), 아직 안 씀(등록 - 첫 이용)
     fun.forEach(f => { f.wait = f.appl - f.appr; f.unused = f.appr - f.u; f.apR = f.appr / f.appl; f.fuR = f.u / f.appr; f.reR = f.re / f.u; f.neck = f.wait >= f.unused ? 'wait' : 'unused'; });
     const re = sum(regs.map(x => x.re)), reOct = sum(RIDS.map(r => sum(ps.map(p => DATA.R[r][p].reOct))));
     const uOct = u - month[10];
@@ -717,16 +723,16 @@
     ko: {
       docTitle: '서울 스타일 · 비즈니 시티 시정 성과 보고',
       report: '시정 성과 보고', when: '2026년 11월호 · 1~11월 누적',
-      viewLabel: '정책', views: { ALL: '전체', T: '교통 정기권', W: '걷기 포인트', N: '밤 돌봄' },
-      shortName: { T: '교통', W: '걷기', N: '밤 돌봄' },
+      viewLabel: '정책', views: { ALL: '전체', T: '교통 정기권', W: '걷기 포인트', N: '아이 돌봄' },
+      shortName: { T: '교통', W: '걷기', N: '돌봄' },
       eyebrow: F => F.v === 'ALL' ? '새해 달라진 정책 셋 · 1~11월' : `${pn(F.v, 1)} · 1~11월`,
       // 결과 문장: [보통 글, ['em', 강조]]
       head: F => {
         if (F.v === 'ALL') return [`연말 목표까지 ${ppl(F.left)} 명 남았습니다. 그 가운데 `, ['em', `${ppl(F.hero.left)} 명이 ${pn(F.hero.p, 1)}`], '입니다.'];
         const f = F.fun[0], P = pn(F.v, 1);
         if (F.proj >= F.t) return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. `, ['em', '지금 속도면 12월에 넘습니다'], '.'];
-        if (f.neck === 'wait') return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. 정원이 없어 `, ['em', `${ppl(f.wait)} 명이 승인을 기다립니다`], '.'];
-        return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. 승인받고 `, ['em', `아직 안 쓴 ${ppl(f.unused)} 명`], '이 열쇠입니다.'];
+        if (f.neck === 'wait') return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. 정원이 모자라 `, ['em', `${ppl(f.wait)} 명이 자리를 기다립니다`], '.'];
+        return [`${jo(P, '은')} 목표까지 ${ppl(F.left)} 명 남았습니다. 등록하고 `, ['em', `아직 안 쓴 ${ppl(f.unused)} 명`], '이 열쇠입니다.'];
       },
       mn: { label: '이용 시민', target: F => `목표 ${ppl(F.t)}`, ofT: r => `목표의 ${pct(r)}`, left: k => `${ppl(k)} 남음`, over: k => `${ppl(k)} 넘음`,
         bar: F => `이용 시민 ${ppl(F.u)} 명, 연말 목표 ${ppl(F.t)} 명의 ${pct(F.rate)}` },
@@ -738,51 +744,51 @@
         budD: (d, p) => d === 0 ? `계획 ${p}%만큼` : `${d < 0 ? '▼' : '▲'} 계획 ${p}%보다 ${pts(d)}`
       },
       f1: {
-        n: '그림 1',
+        n: '그림 4',
         title: F => F.proj < F.t ? `지금 속도면 12월 말 ${ppl(F.proj)} 명, 목표에 ${ppl(F.t - F.proj)} 명 모자랍니다` : `지금 속도면 12월 말 ${ppl(F.proj)} 명으로 목표를 ${ppl(F.proj - F.t)} 명 넘습니다`,
         sub: '누적 이용 시민. 12월은 11월만큼 새로 쓴다고 본 전망',
         key: ['누적 이용 시민', '계획', '12월 전망', '모자란 몫'],
         target: F => `목표 ${ppl(F.t)}`, short: k => `${ppl(k)} 모자람`, over: k => `${ppl(k)} 넘음`, proj: '전망',
         tipCum: '누적', tipPlan: '계획 누적', tipNew: '그달 새 이용', tipDec: '12월 전망', tipPace: '11월 속도', tipTarget: '연말 목표',
-        sr: ['달', '누적 이용 시민', '계획 누적'], srCap: '그림 1 표: 달마다 누적 이용 시민과 계획'
+        sr: ['달', '누적 이용 시민', '계획 누적'], srCap: '그림 4 표: 달마다 누적 이용 시민과 계획'
       },
       f2: {
-        n: '그림 2',
+        n: '그림 1',
         title: F => {
           const f = F.v === 'ALL' ? F.fun.find(x => x.p === F.hero.p) : F.fun[0];
           const who = F.v === 'ALL' ? jo(pn(f.p, 1), '은') + ' ' : '';
-          if (F.v !== 'ALL' && F.proj >= F.t) return `승인받은 시민의 ${pct(f.fuR)}가 쓰기 시작했습니다`;
-          if (f.neck === 'wait') return `${who}${ppl(f.wait)} 명이 승인을 기다립니다`;
-          return `${who}승인받고 안 쓴 시민이 ${ppl(f.unused)} 명입니다`;
+          if (F.v !== 'ALL' && F.proj >= F.t) return `등록한 시민의 ${pct(f.fuR)}가 쓰기 시작했습니다`;
+          if (f.neck === 'wait') return `${who}${ppl(f.wait)} 명이 자리를 기다립니다`;
+          return `${who}등록하고 안 쓴 시민이 ${ppl(f.unused)} 명입니다`;
         },
         sub: '신청에서 다시 쓰기까지 · 띠의 굵기가 시민 수',
         kGo: '다음 단계로 간 시민', kStop: '그 단계에서 멈춘 시민', kLow: '앞 단계의 85%에 못 미친 곳',
-        stop: '여기서 멈춤', drops: ['승인 대기', '아직 안 씀', '한 번만 씀'], dropHead: ['신청하고 승인 대기', '승인받고 아직 안 씀', '한 번만 쓰고 멈춤'],
+        stop: '여기서 멈춤', drops: ['등록 대기', '아직 안 씀', '한 번만 씀'], dropHead: ['신청하고 등록 대기', '등록하고 아직 안 씀', '한 번만 쓰고 멈춤'],
         lowOf: (k, r) => `앞 단계의 ${pct(r)}만 넘어감`,
-        stages: ['신청', '승인', '첫 이용', '다시 이용'],
+        stages: ['신청', '등록', '첫 이용', '다시 이용'],
         wait: k => `${ppl(k)} 대기`, unused: k => `${ppl(k)} 안 씀`,
-        tipOf: (a, b) => `앞 단계의 ${pct(a / b)}`, tipLost: (k, s) => s === 1 ? `${ppl(k)} 승인 대기` : s === 2 ? `${ppl(k)} 아직 안 씀` : `${ppl(k)} 한 번만 씀`,
-        sr: ['정책', '신청', '승인', '첫 이용', '다시 이용'], srCap: '그림 2 표: 정책마다 단계별 시민(천 명)'
+        tipOf: (a, b) => `앞 단계의 ${pct(a / b)}`, tipLost: (k, s) => s === 1 ? `${ppl(k)} 등록 대기` : s === 2 ? `${ppl(k)} 아직 안 씀` : `${ppl(k)} 한 번만 씀`,
+        sr: ['정책', '신청', '등록', '첫 이용', '다시 이용'], srCap: '그림 1 표: 정책마다 단계별 시민(천 명)'
       },
       f3: {
-        n: '그림 3',
+        n: '그림 2',
         title: F => F.v === 'ALL'
           ? `${jo(rn(F.worst.r, 1), '이')} 목표의 ${pct(F.worst.rate)}로 가장 멀고, ${jo(pn(F.worstCell.p, 1), '은')} ${pct(F.worstCell.rate)}입니다`
           : `${jo(pn(F.v, 1), '은')} ${jo(rn(F.worst.r, 1), '이')} 목표의 ${jo(pct(F.worst.rate), '으로')} 가장 멉니다`,
         sub: '권역별 연말 목표 달성률, 먼 곳부터',
         keyAll: '권역 전체', keyTarget: '목표',
         tipOf: (u, t) => `${ppl(u)} / 목표 ${ppl(t)}`,
-        sr: ['권역', '달성률'], srCap: '그림 3 표: 권역별 목표 달성률'
+        sr: ['권역', '달성률'], srCap: '그림 2 표: 권역별 목표 달성률'
       },
       f4: {
-        n: '그림 4',
+        n: '그림 3',
         ages: ['10대', '20대', '30대', '40대', '50대', '60대', '70대 이상'], short: ['10', '20', '30', '40', '50', '60', '70+'],
         title: F => {
           const p = F.v === 'ALL' ? F.hero.p : F.v, a = DATA.ages[p], i = a.indexOf(Math.max(...a)), sh = a[i] / sum(a), ag = T.ko.f4.ages[i];
           return Math.abs(sh - .5) < .03 ? `${jo(pn(p, 1), '을')} 쓰는 시민의 절반이 ${ag}입니다` : `${jo(pn(p, 1), '은')} ${jo(ag, '이')} 가장 많이 씁니다`;
         },
         sub: '연령대별 이용 시민', unit: '연령대',
-        sr: ['연령대', '이용 시민'], srCap: '그림 4 표: 연령대별 이용 시민'
+        sr: ['연령대', '이용 시민'], srCap: '그림 3 표: 연령대별 이용 시민'
       },
       s1: '어디서, 누가 쓰나',
       s2: '12월에 할 일',
@@ -811,7 +817,7 @@
       },
       build: {
         t: '만드는 법',
-        p: 'DASHBOARD.md는 장체 숫자, 정책 색과 주목 분홍, 목표선, 숫자 표기까지 규칙으로 적습니다. 이 파일을 읽은 에이전트가 그림 3을 이렇게 그립니다.',
+        p: 'DASHBOARD.md는 장체 숫자, 정책 색과 주목 분홍, 목표선, 숫자 표기까지 규칙으로 적습니다. 이 파일을 읽은 에이전트가 그림 2를 이렇게 그립니다.',
         spec: 'DASHBOARD.md 읽기', cta: '우리 기관 것 의뢰하기',
         steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 스킬을 프로젝트에 넣습니다.'], ['말로 요청하기', '보고서와 질문을 말하면 에이전트가 명세로 카드를 짭니다.'], ['명세로 점검하기', '그림 아래 점검 목록이 DASHBOARD.md의 것입니다.']],
         pkg: '상자에 든 것', pkgSub: '',
@@ -833,15 +839,15 @@
     en: {
       docTitle: 'Seoul style · Vizney City monthly policy report',
       report: 'Monthly policy report', when: 'November 2026 · January to November',
-      viewLabel: 'Policy', views: { ALL: 'All', T: 'Transit Pass', W: 'Walk Rewards', N: 'Night Care' },
-      shortName: { T: 'Transit', W: 'Walk', N: 'Night' },
+      viewLabel: 'Policy', views: { ALL: 'All', T: 'Transit Pass', W: 'Walk Rewards', N: 'Child Care' },
+      shortName: { T: 'Transit', W: 'Walk', N: 'Care' },
       eyebrow: F => F.v === 'ALL' ? 'Three new policies this year · January to November' : `${pn(F.v)} · January to November`,
       head: F => {
         if (F.v === 'ALL') return [`${ppl(F.left)} to go before the year-end target. `, ['em', `${ppl(F.hero.left)} of them are in ${pn(F.hero.p)}`], '.'];
         const f = F.fun[0], P = pn(F.v);
         if (F.proj >= F.t) return [`${P} is ${ppl(F.left)} from its target. `, ['em', 'At this pace it gets there in December'], '.'];
-        if (f.neck === 'wait') return [`${P} is ${ppl(F.left)} from its target. With no places free, `, ['em', `${ppl(f.wait)} are waiting for approval`], '.'];
-        return [`${P} is ${ppl(F.left)} from its target. The key is the `, ['em', `${ppl(f.unused)} approved who haven't started`], '.'];
+        if (f.neck === 'wait') return [`${P} is ${ppl(F.left)} from its target. With too few places, `, ['em', `${ppl(f.wait)} are waiting for one`], '.'];
+        return [`${P} is ${ppl(F.left)} from its target. The key is the `, ['em', `${ppl(f.unused)} enrolled who haven't started`], '.'];
       },
       mn: { label: 'People using them', target: F => `Target ${ppl(F.t)}`, ofT: r => `${pct(r)} of target`, left: k => `${ppl(k)} to go`, over: k => `${ppl(k)} over`,
         bar: F => `${ppl(F.u)} users, ${pct(F.rate)} of the ${ppl(F.t)} year-end target` },
@@ -853,50 +859,50 @@
         budD: (d, p) => d === 0 ? `On the ${p}% plan` : `${d < 0 ? '▼' : '▲'} ${pts(d)} ${d < 0 ? 'behind' : 'ahead of'} the ${p}% plan`
       },
       f1: {
-        n: 'FIGURE 1',
+        n: 'FIGURE 4',
         title: F => F.proj < F.t ? `At this pace, ${ppl(F.proj)} by year-end: ${ppl(F.t - F.proj)} short of the target` : `At this pace, ${ppl(F.proj)} by year-end: ${ppl(F.proj - F.t)} over the target`,
         sub: 'Cumulative users; December assumes November’s pace',
         key: ['Cumulative users', 'Plan', 'December outlook', 'Shortfall'],
         target: F => `Target ${ppl(F.t)}`, short: k => `${ppl(k)} short`, over: k => `${ppl(k)} over`, proj: 'Outlook',
         tipCum: 'to date', tipPlan: 'plan to date', tipNew: 'new that month', tipDec: 'December outlook', tipPace: 'at November’s pace', tipTarget: 'year-end target',
-        sr: ['Month', 'Cumulative users', 'Plan to date'], srCap: 'Figure 1 as a table: cumulative users and plan by month'
+        sr: ['Month', 'Cumulative users', 'Plan to date'], srCap: 'Figure 4 as a table: cumulative users and plan by month'
       },
       f2: {
-        n: 'FIGURE 2',
+        n: 'FIGURE 1',
         title: F => {
           const f = F.v === 'ALL' ? F.fun.find(x => x.p === F.hero.p) : F.fun[0];
-          if (F.v !== 'ALL' && F.proj >= F.t) return `${pct(f.fuR)} of those approved have started using it`;
+          if (F.v !== 'ALL' && F.proj >= F.t) return `${pct(f.fuR)} of those enrolled have started using it`;
           if (f.neck === 'wait') return F.v === 'ALL' ? `${ppl(f.wait)} are waiting for a ${pn(f.p)} place` : `${ppl(f.wait)} are waiting for a place`;
-          return F.v === 'ALL' ? `${ppl(f.unused)} approved for ${pn(f.p)} haven't started` : `${ppl(f.unused)} approved haven't started yet`;
+          return F.v === 'ALL' ? `${ppl(f.unused)} enrolled in ${pn(f.p)} haven't started` : `${ppl(f.unused)} enrolled haven't started yet`;
         },
         sub: 'From applying to using it again · band width is people',
         kGo: 'Moved on to the next step', kStop: 'Stopped at that step', kLow: 'Under 85% of the step before',
-        stop: 'Stopped here', drops: ['Waiting', 'Not started', 'Used once'], dropHead: ['Applied, awaiting approval', 'Approved, not started', 'Used once, then stopped'],
+        stop: 'Stopped here', drops: ['Waiting', 'Not started', 'Used once'], dropHead: ['Applied, waiting for a place', 'Enrolled, not started', 'Used once, then stopped'],
         lowOf: (k, r) => `Only ${pct(r)} moved on`,
-        stages: ['Applied', 'Approved', 'First use', 'Used again'],
+        stages: ['Applied', 'Enrolled', 'First use', 'Used again'],
         wait: k => `${ppl(k)} waiting`, unused: k => `${ppl(k)} not started`,
-        tipOf: (a, b) => `${pct(a / b)} of the step before`, tipLost: (k, s) => s === 1 ? `${ppl(k)} awaiting approval` : s === 2 ? `${ppl(k)} not started` : `${ppl(k)} used it once`,
-        sr: ['Policy', 'Applied', 'Approved', 'First use', 'Used again'], srCap: 'Figure 2 as a table: people at each step by policy (thousands)'
+        tipOf: (a, b) => `${pct(a / b)} of the step before`, tipLost: (k, s) => s === 1 ? `${ppl(k)} waiting for a place` : s === 2 ? `${ppl(k)} not started` : `${ppl(k)} used it once`,
+        sr: ['Policy', 'Applied', 'Enrolled', 'First use', 'Used again'], srCap: 'Figure 1 as a table: people at each step by policy (thousands)'
       },
       f3: {
-        n: 'FIGURE 3',
+        n: 'FIGURE 2',
         title: F => F.v === 'ALL'
           ? `The ${rn(F.worst.r)} is furthest from its target at ${pct(F.worst.rate)}, and ${pn(F.worstCell.p)} there at ${pct(F.worstCell.rate)}`
           : `${pn(F.v)}: the ${rn(F.worst.r)} is furthest from its target at ${pct(F.worst.rate)}`,
         sub: 'Share of the year-end target reached, by area, furthest first',
         keyAll: 'Whole area', keyTarget: 'Target',
         tipOf: (u, t) => `${ppl(u)} of ${ppl(t)}`,
-        sr: ['Area', 'Share of target'], srCap: 'Figure 3 as a table: share of target by area'
+        sr: ['Area', 'Share of target'], srCap: 'Figure 2 as a table: share of target by area'
       },
       f4: {
-        n: 'FIGURE 4',
+        n: 'FIGURE 3',
         ages: ['10s', '20s', '30s', '40s', '50s', '60s', '70+'], short: ['10s', '20s', '30s', '40s', '50s', '60s', '70+'],
         title: F => {
           const p = F.v === 'ALL' ? F.hero.p : F.v, a = DATA.ages[p], i = a.indexOf(Math.max(...a)), sh = a[i] / sum(a), ag = T.en.f4.ages[i];
           return Math.abs(sh - .5) < .03 ? `Half of ${pn(p)} users are in their ${ag}` : `${pn(p)} is used most by people in their ${ag}`;
         },
         sub: 'Users by age', unit: 'Age',
-        sr: ['Age', 'Users'], srCap: 'Figure 4 as a table: users by age'
+        sr: ['Age', 'Users'], srCap: 'Figure 3 as a table: users by age'
       },
       s1: 'Where and who',
       s2: 'What December needs',
@@ -925,7 +931,7 @@
       },
       build: {
         t: 'How it’s built',
-        p: 'DASHBOARD.md writes down the tall numerals, the policy colours and the pink that marks what needs attention, the target line and how numbers are written. An agent that reads it draws Figure 3 like this.',
+        p: 'DASHBOARD.md writes down the tall numerals, the policy colours and the pink that marks what needs attention, the target line and how numbers are written. An agent that reads it draws Figure 2 like this.',
         spec: 'Read DASHBOARD.md', cta: 'Commission one for your city',
         steps: [['Add the package', 'One command puts DASHBOARD.md and the skill in your project.'], ['Ask in plain words', 'Describe the report and its questions; the agent builds the cards from the spec.'], ['Check against the spec', 'The checklist under the figure comes from DASHBOARD.md.']],
         pkg: 'What’s in the box', pkgSub: '',
@@ -1059,7 +1065,7 @@
     yTicks(top, 4).forEach(v => g0.append(sv('line', { x1: padL, x2: padL + PW, y1: y(v), y2: y(v), stroke: v ? C.hair : C.ink, 'stroke-width': v ? 1 : 1.2 }), v ? sv('text', { x: padL - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 600, fill: C.mute, text: ppl(v) }) : null));
     range(12).forEach(m => { if (!narrow || [0, 3, 6, 9, 11].includes(m)) g0.append(sv('text', { x: x(m), y: H - 9, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': m >= 10 ? 800 : 500, fill: m >= 10 ? C.ink : C.mute, text: monL(m) })); });
     svg.append(g0);
-    // 누적 면: 전체는 정책별로 옅은 단계를 쌓고(아래부터 교통 · 걷기 · 밤 돌봄), 한 정책은 그 정책의 옅은 단계
+    // 누적 면: 전체는 정책별로 옅은 단계를 쌓고(아래부터 교통 · 걷기 · 아이 돌봄), 한 정책은 그 정책의 옅은 단계
     const gA = sv('g', { class: anim(animate) ? 'fade' : null });
     let base = range(11).map(() => 0);
     const layerLabs = [];
@@ -1068,8 +1074,8 @@
       const topv = base.map((b, k) => b + pc[k]);
       const d = 'M' + range(11).map(k => `${x(k).toFixed(1)},${y(topv[k]).toFixed(1)}`).join('L') + 'L' + range(11).reverse().map(k => `${x(k).toFixed(1)},${y(base[k]).toFixed(1)}`).join('L') + 'Z';
       gA.append(sv('path', { d, fill: C.PL[p], stroke: '#fff', 'stroke-width': F.ps.length > 1 ? 1 : 0 }));
-      // 층 이름: 9월 자리, 층 안에(두께가 충분할 때만)
-      if (F.ps.length > 1) { const k = 8; if (y(base[k]) - y(topv[k]) >= 17) layerLabs.push({ x: x(k), y: (y(base[k]) + y(topv[k])) / 2 + 4.5, p }); }
+      // 층 이름: 10월 자리, 층 안에(두께가 충분할 때만)
+      if (F.ps.length > 1) { const k = 9; if (y(base[k]) - y(topv[k]) >= 22) layerLabs.push({ x: x(k), y: (y(base[k]) + y(topv[k])) / 2 + 4.5, p }); }
       base = topv;
     }
     gA.append(sv('path', { d: 'M' + range(11).map(k => `${x(k).toFixed(1)},${y(F.cum[k]).toFixed(1)}`).join('L'), fill: 'none', stroke: F.v === 'ALL' ? C.ink : C.PT[F.v], 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
@@ -1124,7 +1130,8 @@
     $('#f1Sr').replaceChildren(srTable(t.srCap, t.sr, range(12).map(m => [ko ? `${m + 1}월` : MONF[m], m < 11 ? ppl(F.cum[m]) : `${ppl(F.proj)} (${t.proj})`, ppl(F.pcum[m])])));
   }
 
-  /* ================= 그림 2: 신청 → 승인 → 첫 이용 → 다시 이용 ================= */
+  /* ================= 화면의 그림 1(내부 id f2): 흐름 그림. 신청 → 등록 → 첫 이용 → 다시 이용, 가로 전체 =================
+     화면 번호와 내부 id: f2 = 그림 1, f3 = 그림 2, f4 = 그림 3, f1 = 그림 4, f5 = 그림 5 */
   const F2 = { i: 0 };
   function renderF2(animate) {
     const F = facts(), t = L().f2, ko = KO(), host = $('#f2'), plot = $('#f2Plot');
@@ -1138,10 +1145,10 @@
     keys('#f2K', [['sq', single ? C.PL[cols[0].p] : C.PL.T, t.kGo], ['sq', C.grey, t.kStop], ['sq', C.pinkL, t.kLow]]);
     const { W, H } = box(plot); mark(plot);
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
-    const narrow = W < 560, fs = narrow ? 12 : 13;
-    const lw = single || narrow ? 0 : Math.ceil(Math.max(textW(t.stop, 12.5, 700), ...cols.map(f => textW(pn(f.p, ko), 13.5, 800)))) + 14;
+    const narrow = W < 560, wide = W >= 1000, fs = narrow ? 12 : wide ? 14 : 13;
+    const lw = single || narrow ? 0 : Math.ceil(Math.max(textW(t.stop, 12.5, 700), ...cols.map(f => textW(pn(f.p, ko), wide ? 14.5 : 13.5, 800)))) + 16;
     const rw = Math.ceil(Math.max(...cols.map(f => textW(ppl(f.re), fs, 800) + textW(pct(f.re / f.u), 11.5, 700)))) + (narrow ? 14 : 20);
-    const headH = 44, footH = 38, nodeW = narrow ? 6 : 9, gapP = single ? 0 : narrow ? 6 : 10, gapD = 24;
+    const headH = 44, footH = 38, nodeW = narrow ? 6 : wide ? 11 : 9, gapP = single ? 0 : narrow ? 6 : 10, gapD = 24;
     const tot = s => cols.reduce((a, f) => a + V(f)[s], 0), availH = H - headH - footH;
     const k = (availH - gapP * (n - 1) - gapD) / tot(0);
     const X = s => lw + s * (W - lw - rw - nodeW) / 3;
@@ -1192,7 +1199,7 @@
     });
     cols.forEach(f => {
       const v = V(f);
-      if (lw) gText.append(sv('text', { x: lw - 10, y: node[f.p + 0].y + node[f.p + 0].h / 2 + 4.5, 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 800, fill: C.ink, text: pn(f.p, ko) }));
+      if (lw) gText.append(sv('text', { x: lw - 10, y: node[f.p + 0].y + node[f.p + 0].h / 2 + 4.5, 'text-anchor': 'end', 'font-size': wide ? 14.5 : 13.5, 'font-weight': 800, fill: C.ink, text: pn(f.p, ko) }));
       range(4).forEach(s => {
         const nd = node[f.p + s]; if (nd.h < 14) return;
         const x = X(s) + nodeW + (narrow ? 5 : 8), y = nd.y + nd.h / 2 + 4.5;
@@ -1426,7 +1433,7 @@
       const behind = r.rate < F.planShare - 1e-9, satR = Math.round(r.sat), satBad = satR < DATA.satTarget, d = Math.round(r.exR * 100) - Math.round(r.pxR * 100);
       return [
         h('td', { text: total ? t.total : rn(r.r, ko) }),
-        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pplFix(r.u) }), total ? null : h('i', { style: { width: (r.u / mxU * 84).toFixed(1) + 'px', '--c': barC } }))),
+        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pplFix(r.u) }), total ? null : h('span', { class: 'ub' }, h('i', { style: { width: (r.u / mxU * 100).toFixed(1) + '%', '--c': barC } })))),
         h('td', { class: 'big' + (behind ? ' bad' : ''), text: pct(r.rate) }),
         h('td', { text: pplFix(r.nov) }),
         h('td', { text: pct(r.reR) }),
@@ -1454,7 +1461,7 @@
     });
   }
 
-  /* ================= 만드는 법: 그림 3을 다시 그리는 작업대 ================= */
+  /* ================= 만드는 법: 그림 2(권역, 내부 id f3)를 다시 그리는 작업대 ================= */
   function drawBench() {
     const F = facts(), plot = $('#wbPlot'), without = state.mode === 'without';
     const W = Math.max(240, Math.round(plot.clientWidth)), Hh = Math.max(300, Math.round(plot.clientHeight));
@@ -1488,49 +1495,49 @@
     else $$('.layer', svg).forEach(el => el.classList.add('on'));
   }
 
-  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'figure-3.js']];
+  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'figure-2.js']];
   const POL_ARG = v => v === 'ALL' ? 'all' : PARAM[v];
   function codeLines(kind) {
     const ko = KO(), F = facts(), f3 = L().f3, ttl = f3.title(F).replace(/⁠/g, ''), sub = f3.sub, q = s => JSON.stringify(s), kv = (k, v) => k.padEnd(16) + v;
     const pol = POL_ARG(F.v);
     const c = ko ? {
-      head: '그림 3 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 정책 필터',
+      head: '그림 2 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 정책 필터',
       s1: '1 · 틀: 먼 곳부터 줄, 가로는 목표 달성률 0~110%',
-      s2: '2 · 권역 막대와 목표 100% 점선',
+      s2: '2 · 권역 막대와 목표 100% 선',
       s3: '3 · 정책은 점 셋, 흰 테',
       s4: '4 · 가장 먼 점 하나에만 이름과 값',
       s5: '5 · 결과를 제목으로'
     } : {
-      head: 'Figure 3 · drawn by an agent from DASHBOARD.md', filter: 'the policy filter above',
+      head: 'Figure 2 · drawn by an agent from DASHBOARD.md', filter: 'the policy filter above',
       s1: '1 · frame: rows furthest first, share of target 0-110% across',
-      s2: '2 · area bars and the 100% target as a dashed line',
+      s2: '2 · area bars and the 100% target line',
       s3: '3 · policies as three dots with a white ring',
       s4: '4 · only the furthest dot gets a name and value',
       s5: '5 · the result as the title'
     };
     const J = {
-      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 11월 시정 성과 보고 대시보드를 만들어 줘. 새해 달라진 정책 셋(교통 정기권 · 걷기 포인트 · 밤 돌봄)의 1~11월 이용 성과야.'], [0, ''],
-        [0, '첫 화면: 결과를 말하는 머리 문장, 이용 시민을 큰 장체 숫자와 정책별 목표 막대로, KPI 넷(11월 새 이용 · 다시 쓴 시민 · 만족 · 예산 집행), 그림 1 누적과 12월 전망, 그림 2 신청에서 다시 쓰기까지.'], [0, ''],
-        [0, '01 어디서, 누가 쓰나: 그림 3 권역별 목표 달성률을 먼 곳부터, 정책은 점으로. 그림 4 연령대별 이용.'], [0, '02 12월에 할 일: 그림 5 남은 몫을 채우는 법, 표 1 권역 상세.'], [0, ''],
-        [0, '위에 정책 필터 하나를 두고 모든 카드에 적용해 줘. 그림 3의 데이터는 regions.csv야.']]
-        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our monthly policy report for November 2026: how the three new policies (Transit Pass, Walk Rewards, Night Care) were used from January to November.'], [0, ''],
-        [0, 'First screen: a headline that states the result, users as a big tall numeral with a target bar by policy, four KPIs (new in November, used again, satisfied, budget spent), Figure 1 the running total and December outlook, Figure 2 from applying to using it again.'], [0, ''],
-        [0, '01 Where and who: Figure 3 share of target by area, furthest first, policies as dots. Figure 4 users by age.'], [0, '02 What December needs: Figure 5 how the rest of the target gets closed, Table 1 by area.'], [0, ''],
-        [0, 'Put one policy filter at the top and apply it to every card. Figure 3 reads regions.csv.']],
-      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사는 장체, 아래 3px 먹 괘선'], [0, kv('정책 필터', '탭 넷, 고른 칸은 노랑 #fabf13 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
+      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 11월 시정 성과 보고 대시보드를 만들어 줘. 새해 달라진 정책 셋(교통 정기권 · 걷기 포인트 · 아이 돌봄)의 1~11월 이용 성과야.'], [0, ''],
+        [0, '첫 화면: 결과를 말하는 머리 문장, 이용 시민을 큰 장체 숫자와 정책별 목표 막대로, KPI 넷(11월 새 이용 · 다시 쓴 시민 · 만족 · 예산 집행), 그 아래 그림 1 신청에서 다시 쓰기까지의 흐름을 가로 전체로.'], [0, ''],
+        [0, '01 어디서, 누가 쓰나: 그림 2 권역별 목표 달성률을 먼 곳부터, 정책은 점으로. 그림 3 연령대별 이용.'], [0, '02 12월에 할 일: 그림 4 누적과 12월 전망, 그림 5 남은 몫을 채우는 법, 표 1 권역 상세.'], [0, ''],
+        [0, '위에 정책 필터 하나를 두고 모든 카드에 적용해 줘. 그림 2의 데이터는 regions.csv야.']]
+        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our monthly policy report for November 2026: how the three new policies (Transit Pass, Walk Rewards, Child Care) were used from January to November.'], [0, ''],
+        [0, 'First screen: a headline that states the result, users as a big tall numeral with a target bar by policy, four KPIs (new in November, used again, satisfied, budget spent), then Figure 1, the flow from applying to using it again, across the full width.'], [0, ''],
+        [0, '01 Where and who: Figure 2 share of target by area, furthest first, policies as dots. Figure 3 users by age.'], [0, '02 What December needs: Figure 4 the running total and December outlook, Figure 5 how the rest of the target gets closed, Table 1 by area.'], [0, ''],
+        [0, 'Put one policy filter at the top and apply it to every card. Figure 2 reads regions.csv.']],
+      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사는 장체, 아래 2px 먹 괘선'], [0, kv('정책 필터', '탭 넷, 고른 칸은 먹 #30333a 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
         [0, '# 첫 화면 · 연말 목표에 닿을까'], [0, kv('결과 문장', '뒤처진 정책의 숫자만 그 정책의 색')], [0, kv('이용 시민', '장체 숫자 + 정책별 목표 막대(진한 칸이 쓴 시민, 옅은 칸이 남은 몫)')], [0, kv('KPI 줄', '괘선 표, 나쁜 변화만 분홍 #d10c60 ▼')],
-        [0, kv('그림 1', '누적 면(정책별 옅은 단계) + 계획 점선 + 12월 전망, 모자란 몫은 분홍')], [0, kv('그림 2', '신청 → 승인 → 첫 이용 → 다시 이용, 막힌 곳 하나만 진하게')], [0, ''],
-        [0, '# 01 · 어디서, 누가'], [0, kv('그림 3', '권역 막대를 먼 곳부터, 정책은 점, 목표 100% 점선')], [0, kv('그림 4', '연령대 막대, 정책마다 가장 많은 칸만 진하게')], [0, ''],
-        [0, '# 02 · 12월에 할 일'], [0, kv('그림 5', '남은 몫에서 12월 속도와 조치를 빼 나가는 폭포')], [0, kv('표 1', '권역 상세, 계획에 못 미친 값만 분홍')]]
-        : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, company in the tall numeral face, 3px ink rule'], [0, kv('Policy filter', 'four tabs, the chosen one underlined in yellow #fabf13')], [0, kv('EN/KO', 'far right')], [0, ''],
+        [0, kv('그림 1', '흐름(Sankey): 신청 → 등록 → 첫 이용 → 다시 이용, 멈춘 시민은 회색, 85% 아래만 분홍')], [0, ''],
+        [0, '# 01 · 어디서, 누가'], [0, kv('그림 2', '권역 막대를 먼 곳부터, 정책은 점, 목표 100% 선')], [0, kv('그림 3', '연령대 막대, 정책마다 가장 많은 칸만 진하게')], [0, ''],
+        [0, '# 02 · 12월에 할 일'], [0, kv('그림 4', '누적 면(정책별 옅은 단계) + 계획 점선 + 12월 전망, 모자란 몫은 분홍')], [0, kv('그림 5', '남은 몫에서 12월 속도와 조치를 빼 나가는 폭포')], [0, kv('표 1', '권역 상세, 계획에 못 미친 값만 분홍')]]
+        : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, company in the tall numeral face, 2px ink rule'], [0, kv('Policy filter', 'four tabs, the chosen one underlined in ink #30333a')], [0, kv('EN/KO', 'far right')], [0, ''],
         [0, '# First screen · will we reach the year-end target'], [0, kv('Headline', 'only the lagging policy’s number in its colour')], [0, kv('Users', 'tall numeral + target bar by policy (dark is used, light is still to go)')], [0, kv('KPI row', 'a ruled table, only bad changes in pink #d10c60 ▼')],
-        [0, kv('Figure 1', 'running total (light step per policy) + dashed plan + December outlook, shortfall in pink')], [0, kv('Figure 2', 'applied → approved → first use → used again, one blocked step dark')], [0, ''],
-        [0, '# 01 · Where and who'], [0, kv('Figure 3', 'area bars furthest first, policies as dots, dashed 100% target')], [0, kv('Figure 4', 'bars by age, only each policy’s largest bar dark')], [0, ''],
-        [0, '# 02 · What December needs'], [0, kv('Figure 5', 'a waterfall from what’s left, minus December pace and actions')], [0, kv('Table 1', 'by area, only values below plan in pink')]],
+        [0, kv('Figure 1', 'flow (Sankey): applied → enrolled → first use → used again, stopped in grey, under 85% in pink')], [0, ''],
+        [0, '# 01 · Where and who'], [0, kv('Figure 2', 'area bars furthest first, policies as dots, 100% target line')], [0, kv('Figure 3', 'bars by age, only each policy’s largest bar dark')], [0, ''],
+        [0, '# 02 · What December needs'], [0, kv('Figure 4', 'running total (light step per policy) + dashed plan + December outlook, shortfall in pink')], [0, kv('Figure 5', 'a waterfall from what’s left, minus December pace and actions')], [0, kv('Table 1', 'by area, only values below plan in pink')]],
       js: [
         [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
         [0, `const policy = ${q(pol)};${' '.repeat(Math.max(1, 16 - pol.length))}// ${c.filter}`], [0, 'const rows = await load("regions.csv", { policy });'], [0, ''],
-        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-3", {'], [1, '  surface: tokens.colors.page,               // #ffffff'], [1, '  sort: { by: "rate", order: "asc" },'], [1, '  x: { field: "rate", domain: [0, 1.1], format: "pct" } });'], [1, 'fig.rowLabel("region", { value: "rate", font: tokens.type.numeral });'], [1, ''],
+        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-2", {'], [1, '  surface: tokens.colors.page,               // #ffffff'], [1, '  sort: { by: "rate", order: "asc" },'], [1, '  x: { field: "rate", domain: [0, 1.1], format: "pct" } });'], [1, 'fig.rowLabel("region", { value: "rate", font: tokens.type.numeral });'], [1, ''],
         [2, `// ${c.s2}`], [2, 'fig.bar("rate", { by: "region", fill: tokens.data.area });   // #e3e5e9'], [2, 'fig.rule(1, { stroke: tokens.colors.ink, width: 1.5 });     // #30333a'], [2, 'fig.rowLabel("rate", { color: d => d.rate < plan ? tokens.data.attention : null });'], [2, ''],
         [3, `// ${c.s3}`], [3, 'fig.dot("rate", { by: "policy", r: 8, ring: 2.5,'], [3, '  fill: tokens.data.policy });    // #0f7bea #00c97a #ee9500'], [3, ''],
         [4, `// ${c.s4}`], [4, 'fig.label({ at: "min", color: tokens.data.attention,   // #d10c60'], [4, '  text: d => `${d.policy} ${pct(d.rate)}` });'], [4, ''],
@@ -1712,7 +1719,7 @@
   cmdFade();
   $('#btnCopyCode').addEventListener('click', async () => { await copyText(codeLines(state.code).map(l => l[1]).join('\n').replace(/⁠/g, '')); toast(L().build.copied); });
 
-  /* ================= 필터: 정책(전체 · 교통 정기권 · 걷기 포인트 · 밤 돌봄). 고른 칸은 노랑 밑줄 ================= */
+  /* ================= 필터: 정책(전체 · 교통 정기권 · 걷기 포인트 · 아이 돌봄). 고른 칸은 먹 밑줄 ================= */
   const segEl = $('#polSeg');
   for (const v of VIEWS) {
     const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v }, v === 'ALL' ? null : h('i', { style: { '--c': C.P[v] }, 'aria-hidden': 'true' }), h('span'));

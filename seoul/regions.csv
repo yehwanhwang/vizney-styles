@@ -1,16 +1,16 @@
 region,policy,target_k,users_k,rate
 Central,Transit Pass,165,166,1.0061
 Central,Walk Rewards,99,93,0.9394
-Central,Night Care,66,50,0.7576
+Central,Child Care,66,50,0.7576
 Northeast,Transit Pass,180,163,0.9056
 Northeast,Walk Rewards,108,96,0.8889
-Northeast,Night Care,72,51,0.7083
+Northeast,Child Care,72,51,0.7083
 Northwest,Transit Pass,135,130,0.963
 Northwest,Walk Rewards,81,76,0.9383
-Northwest,Night Care,54,40,0.7407
+Northwest,Child Care,54,40,0.7407
 Southwest,Transit Pass,105,87,0.8286
 Southwest,Walk Rewards,63,46,0.7302
-Southwest,Night Care,42,19,0.4524
+Southwest,Child Care,42,19,0.4524
 Southeast,Transit Pass,165,144,0.8727
 Southeast,Walk Rewards,99,79,0.798
-Southeast,Night Care,66,40,0.6061
+Southeast,Child Care,66,40,0.6061
