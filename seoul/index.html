@@ -110,7 +110,7 @@
   .plot .an{font-family:var(--num)}
   .note{margin-top:8px;font-size:12.5px;font-weight:500;color:var(--mute)}
   #f1Plot{min-height:330px}
-  #f2Plot{min-height:330px}
+  #f2Plot{min-height:372px}
   #f3Plot{min-height:330px}
   #f4Plot{min-height:330px}
   #f5Plot{min-height:330px}
@@ -387,7 +387,7 @@
   </section>
   <div class="kpis" id="kpis"></div>
 
-  <div class="row r84">
+  <div class="row r66">
     <figure class="fig" id="f1" aria-labelledby="f1T">
       <p class="fn" data-i18n="f1.n"></p><h3 id="f1T"></h3><p class="sub" id="f1S"></p><ul class="key" id="f1K"></ul>
       <div class="plot" id="f1Plot" tabindex="0"></div><div class="sr-only" id="f1Sr"></div>
@@ -755,7 +755,10 @@
           if (f.neck === 'wait') return `${who}${ppl(f.wait)} 명이 승인을 기다립니다`;
           return `${who}승인받고 안 쓴 시민이 ${ppl(f.unused)} 명입니다`;
         },
-        sub: '신청에서 다시 쓰기까지 단계마다 남은 시민',
+        sub: '신청에서 다시 쓰기까지 · 띠의 굵기가 시민 수',
+        kGo: '다음 단계로 간 시민', kStop: '그 단계에서 멈춘 시민', kLow: '앞 단계의 85%에 못 미친 곳',
+        stop: '여기서 멈춤', drops: ['승인 대기', '아직 안 씀', '한 번만 씀'], dropHead: ['신청하고 승인 대기', '승인받고 아직 안 씀', '한 번만 쓰고 멈춤'],
+        lowOf: (k, r) => `앞 단계의 ${pct(r)}만 넘어감`,
         stages: ['신청', '승인', '첫 이용', '다시 이용'],
         wait: k => `${ppl(k)} 대기`, unused: k => `${ppl(k)} 안 씀`,
         tipOf: (a, b) => `앞 단계의 ${pct(a / b)}`, tipLost: (k, s) => s === 1 ? `${ppl(k)} 승인 대기` : s === 2 ? `${ppl(k)} 아직 안 씀` : `${ppl(k)} 한 번만 씀`,
@@ -866,7 +869,10 @@
           if (f.neck === 'wait') return F.v === 'ALL' ? `${ppl(f.wait)} are waiting for a ${pn(f.p)} place` : `${ppl(f.wait)} are waiting for a place`;
           return F.v === 'ALL' ? `${ppl(f.unused)} approved for ${pn(f.p)} haven't started` : `${ppl(f.unused)} approved haven't started yet`;
         },
-        sub: 'People left at each step, from applying to using it again',
+        sub: 'From applying to using it again · band width is people',
+        kGo: 'Moved on to the next step', kStop: 'Stopped at that step', kLow: 'Under 85% of the step before',
+        stop: 'Stopped here', drops: ['Waiting', 'Not started', 'Used once'], dropHead: ['Applied, awaiting approval', 'Approved, not started', 'Used once, then stopped'],
+        lowOf: (k, r) => `Only ${pct(r)} moved on`,
         stages: ['Applied', 'Approved', 'First use', 'Used again'],
         wait: k => `${ppl(k)} waiting`, unused: k => `${ppl(k)} not started`,
         tipOf: (a, b) => `${pct(a / b)} of the step before`, tipLost: (k, s) => s === 1 ? `${ppl(k)} awaiting approval` : s === 2 ? `${ppl(k)} not started` : `${ppl(k)} used it once`,
@@ -1124,59 +1130,121 @@
     const F = facts(), t = L().f2, ko = KO(), host = $('#f2'), plot = $('#f2Plot');
     $('#f2T').textContent = glue(t.title(F));
     $('#f2S').textContent = t.sub;
-    const heroP = F.v === 'ALL' ? F.hero.p : F.v, single = F.v !== 'ALL';
-    const ahead = single && F.proj >= F.t;
-    const hf = F.fun.find(f => f.p === heroP);
-    // 강조할 곳: 승인 대기(1단계의 잃은 몫) · 아직 안 씀(2단계의 잃은 몫) · 앞서는 정책은 첫 이용 막대
-    const focus = ahead ? { p: heroP, s: 2, kind: 'bar' } : { p: heroP, s: hf.neck === 'wait' ? 1 : 2, kind: 'ghost' };
-    keys('#f2K', [['sq', C.PL[heroP], single ? pn(heroP, ko) : (ko ? '단계마다 남은 시민' : 'People at each step')], ['ghost', C.grey3, ko ? '앞 단계에서 빠진 몫' : 'Lost since the step before']]);
+    const single = F.v !== 'ALL', cols = F.fun, n = cols.length, LOW = .85;
+    const V = f => [f.appl, f.appr, f.u, f.re], stages = t.stages;
+    // 빠진 몫: 단계 s에서 멈춘 시민. 분홍은 첫 이용 전 단계에서 앞 단계의 85%에 못 미친 곳
+    const lost = (f, s) => V(f)[s - 1] - V(f)[s];
+    const low = (f, s) => s < 3 && V(f)[s] / V(f)[s - 1] < LOW;
+    keys('#f2K', [['sq', single ? C.PL[cols[0].p] : C.PL.T, t.kGo], ['sq', C.grey, t.kStop], ['sq', C.pinkL, t.kLow]]);
     const { W, H } = box(plot); mark(plot);
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
-    const stages = t.stages, val = (f, s) => [f.appl, f.appr, f.u, f.re][s];
-    const lw = Math.ceil(Math.max(...stages.map(s => textW(s, 13, 700)))) + 14;
-    const cols = F.fun, nC = cols.length, gapC = single ? 0 : 14, gmax = Math.max(...cols.map(f => f.appl));
-    const headH = single ? 4 : 26, rowH = (H - headH - 6) / 4;
-    const colW = (W - lw - gapC * (nC - 1)) / nC;
-    const items = [];
-    stages.forEach((s, si) => svg.append(sv('text', { x: 0, y: headH + si * rowH + rowH * .62, 'font-size': 13, 'font-weight': 700, fill: C.body, text: s })));
-    cols.forEach((f, ci) => {
-      const x0 = lw + ci * (colW + gapC);
-      const cname = textW(pn(f.p, ko), 12.5, 800) + 20 > colW ? L().shortName[f.p] : pn(f.p, ko);
-      if (!single) svg.append(sv('circle', { cx: x0 + 5, cy: 11, r: 4.5, fill: C.P[f.p] }), sv('text', { x: x0 + 15, y: 15.5, 'font-size': 12.5, 'font-weight': 800, fill: C.ink, text: cname }));
-      const numW = single ? 0 : 0;
-      const bw = colW - (single ? 8 : 6) - numW;
-      const sc = v => v / gmax * bw;
-      stages.forEach((_, si) => {
-        const v = val(f, si), yy = headH + si * rowH, bh = single ? 24 : 16, by = yy + rowH * .5;
-        const g = sv('g', { class: anim(animate) ? 'fade' : null, style: anim(animate) ? { animationDelay: `${si * .08}s` } : null });
-        const isFocusBar = focus.kind === 'bar' && f.p === focus.p && si === focus.s;
-        g.append(sv('rect', { x: x0, y: by, width: Math.max(1, sc(v)), height: bh, fill: isFocusBar ? C.P[f.p] : C.PL[f.p] }));
-        if (si > 0) {
-          const prev = val(f, si - 1), lost = prev - v, isFocus = focus.kind === 'ghost' && f.p === focus.p && si === focus.s;
-          if (lost > 0) g.append(sv('rect', { x: x0 + sc(v) + 1, y: by + .6, width: Math.max(1, sc(prev) - sc(v) - 1.5), height: bh - 1.2, fill: isFocus ? C.pinkL : 'none', stroke: isFocus ? C.pink : '#c7c9cf', 'stroke-width': isFocus ? 1.6 : 1, 'stroke-dasharray': '3 2' }));
-          if (isFocus) g.append(sv('text', { x: x0 + Math.max(sc(prev), textW(si === 1 ? t.wait(lost) : t.unused(lost), 12.5, 800)), y: by + bh + 15, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 800, fill: C.pinkT, text: si === 1 ? t.wait(lost) : t.unused(lost) }));
+    const narrow = W < 560, fs = narrow ? 12 : 13;
+    const lw = single || narrow ? 0 : Math.ceil(Math.max(textW(t.stop, 12.5, 700), ...cols.map(f => textW(pn(f.p, ko), 13.5, 800)))) + 14;
+    const rw = Math.ceil(Math.max(...cols.map(f => textW(ppl(f.re), fs, 800) + textW(pct(f.re / f.u), 11.5, 700)))) + (narrow ? 14 : 20);
+    const headH = 44, footH = 38, nodeW = narrow ? 6 : 9, gapP = single ? 0 : narrow ? 6 : 10, gapD = 24;
+    const tot = s => cols.reduce((a, f) => a + V(f)[s], 0), availH = H - headH - footH;
+    const k = (availH - gapP * (n - 1) - gapD) / tot(0);
+    const X = s => lw + s * (W - lw - rw - nodeW) / 3;
+    // 마디 자리
+    const node = {}, drop = {};
+    range(4).forEach(s => {
+      let y = headH;
+      cols.forEach(f => { node[f.p + s] = { y, h: V(f)[s] * k }; y += V(f)[s] * k + gapP; });
+      if (s) {
+        const hgt = cols.reduce((a, f) => a + lost(f, s), 0) * k; let yy = headH + availH - hgt;
+        drop[s] = { y: yy, h: hgt, seg: {} };
+        cols.forEach(f => { drop[s].seg[f.p] = { y: yy, h: lost(f, s) * k }; yy += lost(f, s) * k; });
+      }
+    });
+    const band = (x1, a1, b1, x2, a2, b2) => { const m = (x1 + x2) / 2; return `M${x1} ${a1}C${m} ${a1} ${m} ${a2} ${x2} ${a2}L${x2} ${b2}C${m} ${b2} ${m} ${b1} ${x1} ${b1}Z`; };
+    const gStop = sv('g'), gLow = sv('g'), gGo = sv('g'), gNode = sv('g'), gText = sv('g');
+    const links = [];
+    const fade = s => anim(animate) ? { class: 'fade', style: { animationDelay: `${(s - 1) * .16}s`, mixBlendMode: 'multiply' } } : { style: { mixBlendMode: 'multiply' } };
+    cols.forEach(f => {
+      range(3).forEach(i => {
+        const s = i + 1, a = node[f.p + i], b = node[f.p + s], d = drop[s].seg[f.p], x1 = X(i) + nodeW, x2 = X(s), cut = a.y + b.h;
+        const go = sv('path', Object.assign({ d: band(x1, a.y, cut, x2, b.y, b.y + b.h), fill: C.PL[f.p] }, fade(s)));
+        gGo.append(go); links.push({ el: go, p: f.p });
+        if (d.h > 0) {
+          const isLow = low(f, s);
+          const st = sv('path', Object.assign({ d: band(x1, cut, a.y + a.h, x2, d.y, d.y + d.h), fill: isLow ? C.pinkL : C.grey, 'fill-opacity': isLow ? 1 : .7 }, fade(s)));
+          (isLow ? gLow : gStop).append(st); links.push({ el: st, p: f.p, s });
         }
-        // 값: 막대 위 왼쪽
-        const vs = single ? 20 : 15;
-        g.append(sv('text', { x: x0, y: by - 6, 'font-size': vs, 'font-weight': 800, fill: isFocusBar ? C.PT[f.p] : C.ink, text: ppl(v) }));
-        if (si > 0) g.append(sv('text', { x: x0 + textW(ppl(v), vs, 800) + (single ? 10 : 8), y: by - 6.5, 'font-size': single ? 12.5 : 11.5, 'font-weight': 700, fill: C.mute, text: single ? t.tipOf(v, val(f, si - 1)) : pct(v / val(f, si - 1)) }));
-        svg.append(g);
-        items.push({ f, si, v, x: x0, y: yy, w: colW, h: rowH });
       });
     });
-    const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1.2, opacity: 0, rx: 2 });
-    svg.append(hl);
+    // 마디: 정책 색 막대, 멈춘 곳은 회색(85% 아래는 분홍)
+    const items = [];
+    cols.forEach(f => range(4).forEach(s => {
+      const nd = node[f.p + s];
+      gNode.append(sv('rect', { x: X(s), y: nd.y, width: nodeW, height: Math.max(1, nd.h), fill: C.P[f.p] }));
+      items.push({ kind: 'node', f, s, x: X(s), y: nd.y, h: nd.h });
+    }));
+    range(3).forEach(i => {
+      const s = i + 1, d = drop[s];
+      cols.forEach(f => { const g = d.seg[f.p]; if (g.h > 0) gNode.append(sv('rect', { x: X(s), y: g.y, width: nodeW, height: Math.max(1, g.h), fill: low(f, s) ? C.pink : C.grey3 })); });
+      items.push({ kind: 'drop', s, x: X(s), y: d.y, h: d.h });
+    });
+    // 글자: 단계 이름과 합계, 정책 이름, 마디 값, 멈춘 곳 이름
+    range(4).forEach(s => {
+      const end = false, x = X(s);
+      gText.append(sv('text', { x, y: 13, 'text-anchor': end ? 'end' : 'start', 'font-size': fs, 'font-weight': 800, fill: C.ink, text: stages[s] }),
+        sv('text', { x, y: 30, 'text-anchor': end ? 'end' : 'start', 'font-size': fs - .5, 'font-weight': 600, fill: C.mute, text: ppl(tot(s)) }));
+    });
+    cols.forEach(f => {
+      const v = V(f);
+      if (lw) gText.append(sv('text', { x: lw - 10, y: node[f.p + 0].y + node[f.p + 0].h / 2 + 4.5, 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 800, fill: C.ink, text: pn(f.p, ko) }));
+      range(4).forEach(s => {
+        const nd = node[f.p + s]; if (nd.h < 14) return;
+        const x = X(s) + nodeW + (narrow ? 5 : 8), y = nd.y + nd.h / 2 + 4.5;
+        const label = narrow && !single && s === 0 ? L().shortName[f.p] : ppl(v[s]);
+        if (narrow && !single && s > 0 && s < 3) return;
+        const tx = sv('text', { x, y, 'font-size': fs, 'font-weight': 800, fill: C.ink, text: label });
+        if (s && !narrow || s === 3) tx.append(sv('tspan', { dx: 6, 'font-size': 11.5, 'font-weight': 700, fill: low(f, s) ? C.pinkT : C.mute, text: pct(v[s] / v[s - 1]) }));
+        gText.append(tx);
+      });
+    });
+    if (lw) gText.append(sv('text', { x: lw - 10, y: headH + availH - drop[1].h / 2 + 4.5, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: C.mute, text: t.stop }));
+    range(3).forEach(i => {
+      const s = i + 1, d = drop[s], end = s === 3, x = end ? W : X(s), y = headH + availH + 16, anchor = end ? 'end' : 'start';
+      const sum = cols.reduce((a, f) => a + lost(f, s), 0), lows = cols.filter(f => low(f, s));
+      if (narrow) {
+        gText.append(sv('text', { x, y, 'text-anchor': anchor, 'font-size': 11.5, 'font-weight': 800, fill: C.ink, text: t.drops[i] }),
+          sv('text', { x, y: y + 15, 'text-anchor': anchor, 'font-size': 11.5, 'font-weight': 700, fill: C.mute, text: ppl(sum) }));
+      } else {
+        gText.append(sv('text', { x, y, 'text-anchor': anchor, 'font-size': 12.5, 'font-weight': 800, fill: C.ink, text: `${t.drops[i]} ${ppl(sum)}` }));
+        if (lows.length) gText.append(sv('text', { x, y: y + 17, 'text-anchor': anchor, 'font-size': 12.5, 'font-weight': 800, fill: C.pinkT, text: single ? t.lowOf(lost(lows[0], s), V(lows[0])[s] / V(lows[0])[s - 1]) : lows.map(f => `${L().shortName[f.p]} ${ppl(lost(f, s))}`).join(' · ') }));
+      }
+    });
+    const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: 0 });
+    svg.append(gStop, gLow, gGo, gNode, gText, hl);
     plot.replaceChildren(svg);
     const pOff = () => offsetIn(host, plot);
-    F2.say = i => { const it = items[i]; return sayRows(`${pn(it.f.p, ko)} · ${stages[it.si]}`, [{ value: ppl(it.v), label: '' }]); };
+    const head = it => it.kind === 'node' ? `${pn(it.f.p, ko)} · ${stages[it.s]}` : t.dropHead[it.s - 1];
+    F2.say = i => {
+      const it = items[i];
+      return it.kind === 'node' ? sayRows(head(it), [{ value: ppl(V(it.f)[it.s]), label: '' }]) : sayRows(head(it), cols.map(f => ({ value: ppl(lost(f, it.s)), label: pn(f.p, ko) })));
+    };
+    const dim = fn => links.forEach(l => { l.el.style.opacity = fn(l) ? 1 : .28; });
     const show = i => {
       const it = items[i], o = pOff();
-      hl.setAttribute('x', it.x - 4); hl.setAttribute('y', it.y + 4); hl.setAttribute('width', it.w + 6); hl.setAttribute('height', it.h - 4); hl.setAttribute('opacity', .5);
-      const prev = it.si ? [it.f.appl, it.f.appr, it.f.u][it.si - 1] : null;
-      const rows = [{ key: C.P[it.f.p], value: ppl(it.v), label: stages[it.si] }, prev ? { value: pct(it.v / prev), label: ko ? '앞 단계 대비' : 'of the step before' } : null, prev && prev > it.v ? { value: '', label: t.tipLost(prev - it.v, it.si), tone: it.f.p === focus.p && it.si === focus.s ? 'bad' : null } : null];
-      placeTip(host, tipNodes(`${pn(it.f.p, ko)} · ${stages[it.si]}`, rows), o.x + it.x + it.w / 2, o.y + it.y + 6, o.y + it.y + it.h);
+      hl.setAttribute('x', it.x - 3); hl.setAttribute('y', it.y - 3); hl.setAttribute('width', nodeW + 6); hl.setAttribute('height', Math.max(1, it.h) + 6); hl.setAttribute('opacity', 1);
+      let rows;
+      if (it.kind === 'node') {
+        const v = V(it.f), prev = it.s ? v[it.s - 1] : null;
+        dim(l => l.p === it.f.p);
+        rows = [{ key: C.P[it.f.p], value: ppl(v[it.s]), label: stages[it.s] }, prev ? { value: pct(v[it.s] / prev), label: ko ? '앞 단계 대비' : 'of the step before', tone: low(it.f, it.s) ? 'bad' : null } : null,
+          prev && prev > v[it.s] ? { value: '', label: t.tipLost(prev - v[it.s], it.s), tone: low(it.f, it.s) ? 'bad' : null } : null];
+      } else {
+        dim(l => l.s === it.s);
+        rows = cols.map(f => ({ key: low(f, it.s) ? C.pink : C.P[f.p], value: ppl(lost(f, it.s)), label: `${pn(f.p, ko)} · ${pct(lost(f, it.s) / V(f)[it.s - 1])}`, tone: low(f, it.s) ? 'bad' : null }));
+      }
+      placeTip(host, tipNodes(head(it), rows), o.x + it.x + nodeW / 2, o.y + it.y - 4, o.y + it.y + Math.max(1, it.h) + 4);
     };
-    wireItems(host, plot, items.length, F2, (px, py) => { let best = 0, bd = 1e9; items.forEach((it, i) => { const dx = Math.max(it.x - px, 0, px - it.x - it.w), dy = Math.max(it.y - py, 0, py - it.y - it.h), d = dx + dy; if (d < bd) { bd = d; best = i; } }); return best; }, show, () => hl.setAttribute('opacity', 0));
+    wireItems(host, plot, items.length, F2, (px, py) => {
+      let best = 0, bd = 1e9;
+      items.forEach((it, i) => { const dx = Math.abs(px - it.x - nodeW / 2), dy = Math.max(it.y - py, 0, py - it.y - it.h), d = dx + dy * 4; if (d < bd) { bd = d; best = i; } });
+      return best;
+    }, show, () => { hl.setAttribute('opacity', 0); dim(() => true); });
     $('#f2Sr').replaceChildren(srTable(t.srCap, t.sr, F.fun.map(f => [pn(f.p, ko), f.appl, f.appr, f.u, f.re].map(String))));
   }
 
