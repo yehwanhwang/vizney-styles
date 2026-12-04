@@ -1,13 +1,61 @@
-policy,step,people_k
-Transit Pass,Applied,756
-Transit Pass,Enrolled,734
-Transit Pass,First use,690
-Transit Pass,Used again,551
-Walk Rewards,Applied,493
-Walk Rewards,Enrolled,488
-Walk Rewards,First use,390
-Walk Rewards,Used again,280
-Child Care,Applied,306
-Child Care,Enrolled,222
-Child Care,First use,200
-Child Care,Used again,153
+area,policy,status,people_k
+Central,Transit Pass,Used again,136
+Central,Transit Pass,Used once,30
+Central,Transit Pass,Not started,11
+Central,Transit Pass,Not enrolled,4
+Central,Walk Rewards,Used again,69
+Central,Walk Rewards,Used once,24
+Central,Walk Rewards,Not started,23
+Central,Walk Rewards,Not enrolled,1
+Central,Child Care,Used again,39
+Central,Child Care,Used once,11
+Central,Child Care,Not started,6
+Central,Child Care,Not enrolled,18
+Northeast,Transit Pass,Used again,130
+Northeast,Transit Pass,Used once,33
+Northeast,Transit Pass,Not started,10
+Northeast,Transit Pass,Not enrolled,5
+Northeast,Walk Rewards,Used again,69
+Northeast,Walk Rewards,Used once,27
+Northeast,Walk Rewards,Not started,24
+Northeast,Walk Rewards,Not enrolled,1
+Northeast,Child Care,Used again,39
+Northeast,Child Care,Used once,12
+Northeast,Child Care,Not started,6
+Northeast,Child Care,Not enrolled,20
+Northwest,Transit Pass,Used again,105
+Northwest,Transit Pass,Used once,25
+Northwest,Transit Pass,Not started,8
+Northwest,Transit Pass,Not enrolled,4
+Northwest,Walk Rewards,Used again,55
+Northwest,Walk Rewards,Used once,21
+Northwest,Walk Rewards,Not started,19
+Northwest,Walk Rewards,Not enrolled,1
+Northwest,Child Care,Used again,31
+Northwest,Child Care,Used once,9
+Northwest,Child Care,Not started,4
+Northwest,Child Care,Not enrolled,12
+Southwest,Transit Pass,Used again,66
+Southwest,Transit Pass,Used once,21
+Southwest,Transit Pass,Not started,6
+Southwest,Transit Pass,Not enrolled,4
+Southwest,Walk Rewards,Used again,31
+Southwest,Walk Rewards,Used once,15
+Southwest,Walk Rewards,Not started,12
+Southwest,Walk Rewards,Not enrolled,1
+Southwest,Child Care,Used again,14
+Southwest,Child Care,Used once,5
+Southwest,Child Care,Not started,2
+Southwest,Child Care,Not enrolled,15
+Southeast,Transit Pass,Used again,114
+Southeast,Transit Pass,Used once,30
+Southeast,Transit Pass,Not started,9
+Southeast,Transit Pass,Not enrolled,5
+Southeast,Walk Rewards,Used again,56
+Southeast,Walk Rewards,Used once,23
+Southeast,Walk Rewards,Not started,20
+Southeast,Walk Rewards,Not enrolled,1
+Southeast,Child Care,Used again,30
+Southeast,Child Care,Used once,10
+Southeast,Child Care,Not started,4
+Southeast,Child Care,Not enrolled,19

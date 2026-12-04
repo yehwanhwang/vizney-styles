@@ -752,13 +752,10 @@
           if (f.neck === 'wait') return `${who}${ppl(f.wait)} 명이 자리를 기다립니다`;
           return `${who}등록하고 안 쓴 시민이 ${ppl(f.unused)} 명입니다`;
         },
-        sub: '신청에서 다시 쓰기까지 · 띠의 굵기가 시민 수',
-        kGo: '다음 단계로 간 시민', kStop: '그 단계에서 멈춘 시민', kLow: '첫 이용 전에 앞 단계의 85%를 못 넘긴 곳',
-        stop: '여기서 멈춤', drops: ['등록 전', '아직 안 씀', '한 번만 씀'], dropHead: ['신청하고 아직 등록 전', '등록하고 아직 안 씀', '한 번만 쓰고 멈춤'],
-        lowOf: (k, r) => `앞 단계의 ${pct(r)}만 넘어감`,
-        stages: ['신청', '등록', '첫 이용', '다시 이용'],
-        wait: k => `${ppl(k)} 대기`, unused: k => `${ppl(k)} 안 씀`,
-        tipOf: (a, b) => `앞 단계의 ${pct(a / b)}`, tipLost: (k, s) => s === 1 ? `${ppl(k)} 아직 등록 전` : s === 2 ? `${ppl(k)} 아직 안 씀` : `${ppl(k)} 한 번만 씀`,
+        sub: '신청한 시민이 어느 권역에서 와서 지금 어디에 있나 · 띠의 굵기가 시민 수',
+        kGo: '이용한 시민', kStop: '이용 전에 멈춘 시민', kLow: '앞 단계의 85%를 못 넘긴 정책',
+        cols: ['권역 · 신청', '정책', '지금 상태'], colsShort: ['권역', '정책', '지금'], applied: '신청',
+        outs: ['다시 이용', '한 번만 씀', '아직 안 씀', '등록 전'], outHead: ['두 번 넘게 이용', '한 번만 쓰고 멈춤', '등록하고 아직 안 씀', '신청하고 아직 등록 전'],
         sr: ['정책', '신청', '등록', '첫 이용', '다시 이용'], srCap: '그림 1 표: 정책마다 단계별 시민(천 명)'
       },
       f3: {
@@ -816,10 +813,10 @@
         get: '프로젝트에 넣기', getNote: 'npm이나 설치 스크립트. 둘 다 같은 파일을 같은 자리에 넣습니다.', zip: 'zip 내려받기',
         modes: ['DASHBOARD.md 없이', 'DASHBOARD.md와 함께'],
         checksT: 'DASHBOARD.md 점검', checksOk: '5개 모두 통과', checksBad: '5개 중 0개 통과',
-        checks: () => [[1, '단계 넷을 마디로 세우고 정책은 늘 같은 순서, 마디는 정책 색 #0f7bea · #00c97a · #ee9500'], [2, '띠의 굵기가 시민 수, 색은 정책의 옅은 단계 #b7d7f9 · #b3efd7 · #fadfb3'], [3, '멈춘 시민은 단계마다 아래 마디 하나로 모으고 회색 #d9dbe0'], [4, '첫 이용 전에 앞 단계의 85%에 못 미친 곳만 분홍 #e00f68, 이름과 값'], [5, '제목이 결과를 한 줄로 말한다']],
+        checks: () => [[1, '세 열의 마디: 권역은 먹 #30333a, 정책은 정책 색 #0f7bea · #00c97a · #ee9500, 순서는 늘 같다'], [2, '띠의 굵기가 시민 수, 색은 정책의 옅은 단계 #b7d7f9 · #b3efd7 · #fadfb3'], [3, '이용한 시민으로 가는 띠도 같은 옅은 단계, 겹치는 곳은 multiply'], [4, '이용 전에 멈춘 곳은 회색 #d9dbe0, 85%를 못 넘긴 정책만 분홍 #e00f68과 이름 · 값'], [5, '제목이 결과를 한 줄로 말한다']],
         run: '다시 그리기', built: '완성', drawing: '그리는 중…', lines: n => `${n}줄`, copied: '코드를 복사했습니다', cmdCopied: '명령을 복사했습니다',
-        generic: '정책별 단계별 인원', genericSub: '명세 없이 그린 기본 차트', generated: 'DASHBOARD.md 없이 그림',
-        wbNote: '1~11월 누적 신청 · 등록 · 이용 시민으로 그렸습니다.',
+        generic: '정책별 상태별 인원', genericSub: '명세 없이 그린 기본 차트', generated: 'DASHBOARD.md 없이 그림',
+        wbNote: '1~11월에 신청한 시민의 권역 · 정책 · 지금 상태로 그렸습니다.',
         cap: '코드는 에이전트가 DASHBOARD.md로 일하는 모습을 줄인 것입니다. 패키지의 prompt.md에 전체 프롬프트가 있습니다.'
       },
       catName: '서울 스타일', words: '시정, 흐름, 산뜻함',
@@ -857,13 +854,10 @@
           if (f.neck === 'wait') return F.v === 'ALL' ? `${ppl(f.wait)} are waiting for a ${pn(f.p)} place` : `${ppl(f.wait)} are waiting for a place`;
           return F.v === 'ALL' ? `${ppl(f.unused)} enrolled in ${pn(f.p)} haven't started` : `${ppl(f.unused)} enrolled haven't started yet`;
         },
-        sub: 'From applying to using it again · band width is people',
-        kGo: 'Moved on to the next step', kStop: 'Stopped at that step', kLow: 'Under 85% of the step before, ahead of first use',
-        stop: 'Stopped here', drops: ['Not enrolled', 'Not started', 'Used once'], dropHead: ['Applied, not yet enrolled', 'Enrolled, not started', 'Used once, then stopped'],
-        lowOf: (k, r) => `Only ${pct(r)} moved on`,
-        stages: ['Applied', 'Enrolled', 'First use', 'Used again'],
-        wait: k => `${ppl(k)} waiting`, unused: k => `${ppl(k)} not started`,
-        tipOf: (a, b) => `${pct(a / b)} of the step before`, tipLost: (k, s) => s === 1 ? `${ppl(k)} not yet enrolled` : s === 2 ? `${ppl(k)} not started` : `${ppl(k)} used it once`,
+        sub: 'Where applicants came from and where they are now · band width is people',
+        kGo: 'Used it', kStop: 'Stopped before first use', kLow: 'Policy under 85% of the step before',
+        cols: ['Area · applied', 'Policy', 'Where they are now'], colsShort: ['Area', 'Policy', 'Now'], applied: 'applied',
+        outs: ['Used again', 'Used once', 'Not started', 'Not enrolled'], outHead: ['Used it more than once', 'Used once, then stopped', 'Enrolled, not started', 'Applied, not yet enrolled'],
         sr: ['Policy', 'Applied', 'Enrolled', 'First use', 'Used again'], srCap: 'Figure 1 as a table: people at each step by policy (thousands)'
       },
       f3: {
@@ -921,10 +915,10 @@
         get: 'Add it to a project', getNote: 'npm or the install script. Both put the same files in the same place.', zip: 'Download the zip',
         modes: ['Without DASHBOARD.md', 'With DASHBOARD.md'],
         checksT: 'DASHBOARD.md checks', checksOk: 'All 5 pass', checksBad: '0 of 5 pass',
-        checks: () => [[1, 'Four steps as nodes, policies always in the same order, nodes in the policy colours #0f7bea · #00c97a · #ee9500'], [2, 'Band width is people; bands take the policy’s light step #b7d7f9 · #b3efd7 · #fadfb3'], [3, 'People who stopped drop to one node per step, in grey #d9dbe0'], [4, 'Pink #e00f68 only where a step before first use keeps under 85%, with its name and value'], [5, 'The title states the result in one line']],
+        checks: () => [[1, 'Three columns of nodes: areas in ink #30333a, policies in their colours #0f7bea · #00c97a · #ee9500, always in the same order'], [2, 'Band width is people; bands take the policy’s light step #b7d7f9 · #b3efd7 · #fadfb3'], [3, 'Bands to people who used it keep the light step; overlaps multiply'], [4, 'Stopped before first use in grey #d9dbe0; pink #e00f68 with name and value only for a policy under 85%'], [5, 'The title states the result in one line']],
         run: 'Draw again', built: 'Done', drawing: 'Drawing…', lines: n => `${n} lines`, copied: 'Code copied', cmdCopied: 'Command copied',
-        generic: 'People by step and policy', genericSub: 'A default chart, no spec', generated: 'Drawn without DASHBOARD.md',
-        wbNote: 'Drawn from people who applied, enrolled and used it to date.',
+        generic: 'People by status and policy', genericSub: 'A default chart, no spec', generated: 'Drawn without DASHBOARD.md',
+        wbNote: 'Drawn from applicants to date by area, policy and where they are now.',
         cap: 'The code is a shortened view of an agent working from DASHBOARD.md. The full prompts are in prompt.md in the package.'
       },
       catName: 'Seoul style', words: 'Civic, Flow, Bright',
@@ -1027,100 +1021,86 @@
       h('p', { class: 'k-d ' + x.tone, 'aria-hidden': 'true', text: glue(x.d) }))));
   }
 
-  /* ================= 그림 1(내부 id f2): 흐름 그림. 신청 → 등록 → 첫 이용 → 다시 이용, 가로 전체 =================
+  /* ================= 그림 1(내부 id f2): 흐름 그림. 권역 → 정책 → 지금 상태, 가로 전체 =================
+     신청한 시민이 어느 권역에서 와서 어느 정책으로 가고 지금 어디에 있는지. 띠가 모였다가 다시 갈라진다.
      화면 번호와 내부 id: f2 = 그림 1, f3 = 그림 2, f4 = 그림 3, f5 = 그림 4. 만드는 법의 작업대도 fig2Svg로 그린다 */
   const F2 = { i: 0 };
   function fig2Svg(F, W, H, opt = {}) {
-    const t = L().f2, ko = KO(), cols = F.fun, n = cols.length, single = F.v !== 'ALL', LOW = .85, stages = t.stages;
+    const t = L().f2, ko = KO(), cols = F.fun, n = cols.length, single = F.v !== 'ALL', LOW = .85, ps = cols.map(f => f.p);
     const lay = k => opt.layers ? { class: 'layer', 'data-step': k } : {};
-    const V = f => [f.appl, f.appr, f.u, f.re];
-    // 멈춘 시민: 단계 s로 넘어가지 못한 사람. 분홍은 첫 이용 전 단계에서 앞 단계의 85%에 못 미친 곳
-    const lost = (f, s) => V(f)[s - 1] - V(f)[s];
-    const low = (f, s) => s < 3 && V(f)[s] / V(f)[s - 1] < LOW;
+    // 지금 상태 넷: 다시 이용 · 한 번만 씀 · 아직 안 씀(등록 - 첫 이용) · 등록 전(신청 - 등록)
+    const OUT = f => [f.re, f.u - f.re, f.appr - f.u, f.appl - f.appr];
+    // 분홍: 이용 전에 멈춘 곳 가운데 앞 단계의 85%를 못 넘긴 정책(등록/신청, 첫 이용/등록)
+    const low = (f, o) => o === 2 ? f.u / f.appr < LOW : o === 3 ? f.appr / f.appl < LOW : false;
+    const regs = RIDS.map(r => { const v = Object.fromEntries(ps.map(p => [p, DATA.R[r][p].appl])); return { r, v, tot: sum(ps.map(p => v[p])) }; });
+    const total = sum(cols.map(f => f.appl)), outTot = range(4).map(o => sum(cols.map(f => OUT(f)[o])));
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
-    const narrow = W < 560, wide = W >= 1000, fs = narrow ? 12 : wide ? 14 : 13;
-    const lw = single || narrow ? 0 : Math.ceil(Math.max(textW(t.stop, 12.5, 700), ...cols.map(f => textW(pn(f.p, ko), wide ? 14.5 : 13.5, 800)))) + 16;
-    const rw = Math.ceil(Math.max(...cols.map(f => textW(ppl(f.re), fs, 800) + textW(pct(f.re / f.u), 11.5, 700)))) + (narrow ? 14 : 20);
-    const headH = 44, footH = 40, nodeW = narrow ? 6 : wide ? 11 : 9, gapP = single ? 0 : narrow ? 6 : 10, gapD = 24;
-    const tot = s => cols.reduce((a, f) => a + V(f)[s], 0), availH = H - headH - footH;
-    const k = (availH - gapP * (n - 1) - gapD) / tot(0);
-    const X = s => lw + s * (W - lw - rw - nodeW) / 3;
-    // 마디 자리: 정책은 위에서부터 쌓고, 멈춘 시민은 단계마다 맨 아래 한 마디로 모은다
-    const node = {}, drop = {};
-    range(4).forEach(s => {
-      let y = headH;
-      cols.forEach(f => { node[f.p + s] = { y, h: V(f)[s] * k }; y += V(f)[s] * k + gapP; });
-      if (s) {
-        const hgt = cols.reduce((a, f) => a + lost(f, s), 0) * k; let yy = headH + availH - hgt;
-        drop[s] = { y: yy, h: hgt, seg: {} };
-        cols.forEach(f => { drop[s].seg[f.p] = { y: yy, h: lost(f, s) * k }; yy += lost(f, s) * k; });
-      }
-    });
+    // 폭: 좁음(휴대폰) · 중간(작업대) · 넓음. 좁으면 이름을 줄이고 값은 툴팁에 둔다
+    const narrow = W < 440, mid = !narrow && W < 720, wide = W >= 1000, fs = narrow ? 11.5 : mid ? 12.5 : wide ? 14 : 13;
+    const lowTxt = o => cols.filter(f => low(f, o)).map(f => `${L().shortName[f.p]} ${ppl(OUT(f)[o])}`).join(' · ');
+    const outW = o => textW(t.outs[o], fs, 800) + 6 + textW(ppl(outTot[o]), fs, 800) + (narrow ? 0 : 7 + (!single && lowTxt(o) ? textW('· ' + lowTxt(o), fs, 800) : textW(pct(outTot[o] / total), 12, 700)));
+    const lw = Math.ceil(Math.max(...RIDS.map(r => textW(rn(r, ko), fs + (narrow ? 0 : .5), 800)))) + (narrow ? 8 : 12);
+    const rw = Math.ceil(Math.max(...range(4).map(outW))) + (narrow ? 8 : 14);
+    const headH = 40, footH = 12, nodeW = narrow ? 6 : wide ? 11 : 9, gapR = narrow ? 5 : 8;
+    const availH = H - headH - footH, k = (availH - gapR * 4) / total;
+    const gapOf = m => m > 1 ? (availH - k * total) / (m - 1) : 0;
+    const X = c => lw + c * (W - lw - rw - nodeW) / 2;
+    // 마디 자리: 세 열 모두 같은 높이를 쓰고, 마디 사이 틈으로 맞춘다
+    let y = headH; const RN = {}, PN = {}, ON = [];
+    regs.forEach(x => { RN[x.r] = { y, h: x.tot * k, a: 0 }; y += x.tot * k + gapOf(5); });
+    y = headH + (n === 1 ? (availH - k * total) / 2 : 0);
+    cols.forEach(f => { PN[f.p] = { y, h: f.appl * k, a: 0, b: 0 }; y += f.appl * k + gapOf(n); });
+    y = headH; range(4).forEach(o => { ON[o] = { y, h: outTot[o] * k, a: 0 }; y += outTot[o] * k + gapOf(4); });
     const band = (x1, a1, b1, x2, a2, b2) => { const m = (x1 + x2) / 2; return `M${x1} ${a1}C${m} ${a1} ${m} ${a2} ${x2} ${a2}L${x2} ${b2}C${m} ${b2} ${m} ${b1} ${x1} ${b1}Z`; };
-    // 층: 1 틀(단계 이름, 정책 마디와 이름) · 2 띠와 값 · 3 멈춘 시민(회색) · 4 85% 아래(분홍)와 이름
-    const gStop = sv('g', lay(3)), gLow = sv('g', lay(4)), gGo = sv('g', lay(2)), gNode = sv('g', lay(1)), gNode3 = sv('g', lay(3)), gNode4 = sv('g', lay(4));
+    // 층: 1 틀(세 열의 마디와 이름) · 2 권역 → 정책 띠 · 3 정책 → 이용한 시민 띠 · 4 이용 전에 멈춘 곳(회색, 85% 아래는 분홍)
+    const gIn = sv('g', lay(2)), gStop = sv('g', lay(4)), gLow = sv('g', lay(4)), gUse = sv('g', lay(3)), gNode = sv('g', lay(1)), gNode4 = sv('g', lay(4));
     const gT1 = sv('g', lay(1)), gT2 = sv('g', lay(2)), gT3 = sv('g', lay(3)), gT4 = sv('g', lay(4));
     const links = [];
-    const fade = s => anim(opt.animate) ? { class: 'fade', style: { animationDelay: `${(s - 1) * .16}s`, mixBlendMode: 'multiply' } } : { style: { mixBlendMode: 'multiply' } };
-    cols.forEach(f => {
-      range(3).forEach(i => {
-        const s = i + 1, a = node[f.p + i], b = node[f.p + s], d = drop[s].seg[f.p], x1 = X(i) + nodeW, x2 = X(s), cut = a.y + b.h;
-        const go = sv('path', Object.assign({ d: band(x1, a.y, cut, x2, b.y, b.y + b.h), fill: C.PL[f.p] }, fade(s)));
-        gGo.append(go); links.push({ el: go, p: f.p });
-        if (d.h > 0) {
-          const isLow = low(f, s);
-          const st = sv('path', Object.assign({ d: band(x1, cut, a.y + a.h, x2, d.y, d.y + d.h), fill: isLow ? C.pinkL : C.grey, 'fill-opacity': isLow ? 1 : .7 }, fade(s)));
-          (isLow ? gLow : gStop).append(st); links.push({ el: st, p: f.p, s });
-        }
-      });
-    });
-    // 마디: 정책 색 막대, 멈춘 곳은 회색(85% 아래는 분홍)
-    const items = [];
-    cols.forEach(f => range(4).forEach(s => {
-      const nd = node[f.p + s];
-      gNode.append(sv('rect', { x: X(s), y: nd.y, width: nodeW, height: Math.max(1, nd.h), fill: C.P[f.p] }));
-      items.push({ kind: 'node', f, s, x: X(s), y: nd.y, h: nd.h });
+    const fade = c => anim(opt.animate) ? { class: 'fade', style: { animationDelay: `${c * .22}s`, mixBlendMode: 'multiply' } } : { style: { mixBlendMode: 'multiply' } };
+    regs.forEach(x => ps.forEach(p => {
+      const h = x.v[p] * k, a = RN[x.r], b = PN[p];
+      const el = sv('path', Object.assign({ d: band(X(0) + nodeW, a.y + a.a, a.y + a.a + h, X(1), b.y + b.a, b.y + b.a + h), fill: C.PL[p] }, fade(0)));
+      a.a += h; b.a += h; gIn.append(el); links.push({ el, r: x.r, p });
     }));
-    range(3).forEach(i => {
-      const s = i + 1, d = drop[s];
-      cols.forEach(f => { const g = d.seg[f.p]; if (g.h > 0) (low(f, s) ? gNode4 : gNode3).append(sv('rect', { x: X(s), y: g.y, width: nodeW, height: Math.max(1, g.h), fill: low(f, s) ? C.pink : C.grey3 })); });
-      items.push({ kind: 'drop', s, x: X(s), y: d.y, h: d.h });
+    cols.forEach(f => OUT(f).forEach((v, o) => {
+      if (v <= 0) return;
+      const h = v * k, a = PN[f.p], b = ON[o], isLow = low(f, o), stop = o >= 2;
+      const el = sv('path', Object.assign({ d: band(X(1) + nodeW, a.y + a.b, a.y + a.b + h, X(2), b.y + b.a, b.y + b.a + h), fill: !stop ? C.PL[f.p] : isLow ? C.pinkL : C.grey, 'fill-opacity': stop && !isLow ? .75 : 1 }, fade(1)));
+      if (isLow) gNode4.append(sv('rect', { x: X(2), y: b.y + b.a, width: nodeW, height: Math.max(1, h), fill: C.pink }));
+      a.b += h; b.a += h; (!stop ? gUse : isLow ? gLow : gStop).append(el); links.push({ el, p: f.p, o });
+    }));
+    // 마디: 권역은 먹, 정책은 정책 색, 지금 상태는 먹(다시 이용)과 회색
+    const items = [];
+    regs.forEach(x => { const nd = RN[x.r]; gNode.append(sv('rect', { x: X(0), y: nd.y, width: nodeW, height: nd.h, fill: C.ink })); items.push({ kind: 'reg', x: X(0), y: nd.y, h: nd.h, d: x }); });
+    cols.forEach(f => { const nd = PN[f.p]; gNode.append(sv('rect', { x: X(1), y: nd.y, width: nodeW, height: nd.h, fill: C.P[f.p] })); items.push({ kind: 'pol', x: X(1), y: nd.y, h: nd.h, f }); });
+    range(4).forEach(o => { const nd = ON[o]; gNode.append(sv('rect', { x: X(2), y: nd.y, width: nodeW, height: Math.max(1, nd.h), fill: o === 0 ? C.ink : C.grey3 })); items.push({ kind: 'out', x: X(2), y: nd.y, h: nd.h, o }); });
+    // 글자: 열 이름, 권역 이름과 신청 시민, 정책 이름, 지금 상태 이름과 값
+    const cn = narrow || mid ? t.colsShort : t.cols;
+    [[0, cn[0], ppl(total)], [X(1), cn[1], ''], [X(2), cn[2], '']].forEach(([x, name, val]) => {
+      const tx = sv('text', { x, y: 14, 'font-size': narrow ? 11.5 : 13, 'font-weight': 800, fill: C.ink, text: name });
+      if (val && !narrow && !mid) tx.append(sv('tspan', { dx: 7, 'font-weight': 600, fill: C.mute, text: val }));
+      gT1.append(tx);
     });
-    // 글자: 단계 이름과 합계, 정책 이름, 마디 값, 멈춘 곳 이름
-    range(4).forEach(s => {
-      gT1.append(sv('text', { x: X(s), y: 13, 'font-size': fs, 'font-weight': 800, fill: C.ink, text: stages[s] }),
-        sv('text', { x: X(s), y: 30, 'font-size': fs - .5, 'font-weight': 600, fill: C.mute, text: ppl(tot(s)) }));
+    regs.forEach(x => {
+      const nd = RN[x.r], cy = nd.y + nd.h / 2 + 4.5;
+      gT1.append(sv('text', { x: lw - (narrow ? 6 : 10), y: cy, 'text-anchor': 'end', 'font-size': fs + (narrow ? 0 : .5), 'font-weight': 800, fill: C.ink, text: rn(x.r, ko) }));
+      if (!narrow && nd.h >= 15) gT2.append(sv('text', { x: X(0) + nodeW + 8, y: cy, 'font-size': fs - .5, 'font-weight': 800, fill: C.ink, text: ppl(x.tot) }));
     });
     cols.forEach(f => {
-      const v = V(f);
-      if (lw) gT1.append(sv('text', { x: lw - 10, y: node[f.p + 0].y + node[f.p + 0].h / 2 + 4.5, 'text-anchor': 'end', 'font-size': wide ? 14.5 : 13.5, 'font-weight': 800, fill: C.ink, text: pn(f.p, ko) }));
-      range(4).forEach(s => {
-        const nd = node[f.p + s]; if (nd.h < 14) return;
-        const x = X(s) + nodeW + (narrow ? 5 : 8), y = nd.y + nd.h / 2 + 4.5;
-        const label = narrow && !single && s === 0 ? L().shortName[f.p] : ppl(v[s]);
-        if (narrow && !single && s > 0 && s < 3) return;
-        const tx = sv('text', { x, y, 'font-size': fs, 'font-weight': 800, fill: C.ink, text: label });
-        if (s && !narrow || s === 3) tx.append(sv('tspan', { dx: 6, 'font-size': 12, 'font-weight': 700, fill: low(f, s) ? C.pinkT : C.body, text: pct(v[s] / v[s - 1]) }));
-        (label === ppl(v[s]) ? gT2 : gT1).append(tx);
-      });
+      const nd = PN[f.p], tx = sv('text', { x: X(1) + nodeW + (narrow ? 5 : 9), y: nd.y + nd.h / 2 + 4.5, 'font-size': fs + (narrow ? 0 : .5), 'font-weight': 800, fill: C.ink, text: narrow || mid ? L().shortName[f.p] : pn(f.p, ko) });
+      if (!narrow && !mid) tx.append(sv('tspan', { dx: 8, 'font-size': fs - .5, 'font-weight': 700, fill: C.body, text: ppl(f.appl) }));
+      gT1.append(tx);
     });
-    if (lw) gT3.append(sv('text', { x: lw - 10, y: headH + availH - drop[1].h / 2 + 4.5, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: C.mute, text: t.stop }));
-    range(3).forEach(i => {
-      const s = i + 1, end = s === 3, x = end ? W : X(s), y = headH + availH + 16, anchor = end ? 'end' : 'start';
-      const sum = cols.reduce((a, f) => a + lost(f, s), 0), lows = cols.filter(f => low(f, s));
-      if (narrow) {
-        // 좁은 폭: 이름 아래에 합계. 85% 아래인 곳은 합계 대신 그 정책과 값을 분홍으로
-        gT3.append(sv('text', { x, y, 'text-anchor': anchor, 'font-size': 11.5, 'font-weight': 800, fill: C.ink, text: t.drops[i] }));
-        if (lows.length) gT4.append(sv('text', { x, y: y + 15, 'text-anchor': anchor, 'font-size': 11.5, 'font-weight': 800, fill: C.pinkT, text: single ? ppl(sum) : lows.map(f => `${L().shortName[f.p]} ${ppl(lost(f, s))}`).join(' · ') }));
-        else gT3.append(sv('text', { x, y: y + 15, 'text-anchor': anchor, 'font-size': 11.5, 'font-weight': 700, fill: C.mute, text: ppl(sum) }));
-      } else {
-        gT3.append(sv('text', { x, y, 'text-anchor': anchor, 'font-size': 12.5, 'font-weight': 800, fill: C.ink, text: `${t.drops[i]} ${ppl(sum)}` }));
-        if (lows.length) gT4.append(sv('text', { x, y: y + 18, 'text-anchor': anchor, 'font-size': wide ? 14 : 12.5, 'font-weight': 800, fill: C.pinkT, text: single ? t.lowOf(lost(lows[0], s), V(lows[0])[s] / V(lows[0])[s - 1]) : lows.map(f => `${L().shortName[f.p]} ${ppl(lost(f, s))}`).join(' · ') }));
-      }
+    range(4).forEach(o => {
+      const nd = ON[o], lowT = single ? '' : lowTxt(o), anyLow = cols.some(f => low(f, o));
+      const tx = sv('text', { x: X(2) + nodeW + (narrow ? 6 : 10), y: nd.y + Math.max(nd.h, 8) / 2 + 4.5, 'font-size': fs, 'font-weight': 800, fill: C.ink, text: t.outs[o] });
+      tx.append(sv('tspan', { dx: 6, fill: anyLow && single ? C.pinkT : C.ink, text: ppl(outTot[o]) }));
+      if (!narrow) tx.append(lowT ? sv('tspan', { dx: 7, fill: C.pinkT, text: '· ' + lowT }) : sv('tspan', { dx: 7, 'font-size': 12, 'font-weight': 700, fill: C.body, text: pct(outTot[o] / total) }));
+      (o < 2 ? gT3 : gT4).append(tx);
     });
     const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: 0 });
-    svg.append(gStop, gLow, gGo, gNode, gNode3, gNode4, gT1, gT2, gT3, gT4, hl);
-    return { svg, items, links, hl, nodeW, V, lost, low, stages, cols };
+    svg.append(gIn, gStop, gLow, gUse, gNode, gNode4, gT1, gT2, gT3, gT4, hl);
+    return { svg, items, links, hl, nodeW, OUT, low, cols, total, outTot };
   }
   function renderF2(animate) {
     const F = facts(), t = L().f2, ko = KO(), host = $('#f2'), plot = $('#f2Plot');
@@ -1129,29 +1109,20 @@
     const single = F.v !== 'ALL';
     keys('#f2K', [['sq', single ? C.PL[F.fun[0].p] : C.PL.T, t.kGo], ['sq', C.grey, t.kStop], ['sq', C.pinkL, t.kLow]]);
     const { W, H } = box(plot); mark(plot);
-    const { svg, items, links, hl, nodeW, V, lost, low, stages, cols } = fig2Svg(F, W, H, { animate });
+    const { svg, items, links, hl, nodeW, OUT, low, cols, total, outTot } = fig2Svg(F, W, H, { animate });
     plot.replaceChildren(svg);
     const pOff = () => offsetIn(host, plot);
-    const head = it => it.kind === 'node' ? `${pn(it.f.p, ko)} · ${stages[it.s]}` : t.dropHead[it.s - 1];
-    F2.say = i => {
-      const it = items[i];
-      return it.kind === 'node' ? sayRows(head(it), [{ value: ppl(V(it.f)[it.s]), label: '' }]) : sayRows(head(it), cols.map(f => ({ value: ppl(lost(f, it.s)), label: pn(f.p, ko) })));
-    };
-    const dim = fn => links.forEach(l => { l.el.style.opacity = fn(l) ? 1 : .28; });
+    const head = it => it.kind === 'reg' ? `${rn(it.d.r, ko)} · ${t.applied} ${ppl(it.d.tot)}` : it.kind === 'pol' ? `${pn(it.f.p, ko)} · ${t.applied} ${ppl(it.f.appl)}` : `${t.outHead[it.o]} · ${ppl(outTot[it.o])}`;
+    const rowsOf = it => it.kind === 'reg' ? cols.map(f => ({ key: C.P[f.p], value: ppl(it.d.v[f.p]), label: pn(f.p, ko) }))
+      : it.kind === 'pol' ? OUT(it.f).map((v, o) => ({ key: o >= 2 ? (low(it.f, o) ? C.pink : C.grey3) : C.P[it.f.p], value: ppl(v), label: `${t.outs[o]} · ${pct(v / it.f.appl)}`, tone: low(it.f, o) ? 'bad' : null }))
+        : cols.map(f => ({ key: low(f, it.o) ? C.pink : C.P[f.p], value: ppl(OUT(f)[it.o]), label: `${pn(f.p, ko)} · ${pct(OUT(f)[it.o] / f.appl)}`, tone: low(f, it.o) ? 'bad' : null }));
+    F2.say = i => { const it = items[i]; return sayRows(head(it), rowsOf(it).map(r => ({ value: r.value, label: r.label }))); };
+    const dim = fn => links.forEach(l => { l.el.style.opacity = fn(l) ? 1 : .22; });
     const show = i => {
       const it = items[i], o = pOff();
       hl.setAttribute('x', it.x - 3); hl.setAttribute('y', it.y - 3); hl.setAttribute('width', nodeW + 6); hl.setAttribute('height', Math.max(1, it.h) + 6); hl.setAttribute('opacity', 1);
-      let rows;
-      if (it.kind === 'node') {
-        const v = V(it.f), prev = it.s ? v[it.s - 1] : null;
-        dim(l => l.p === it.f.p);
-        rows = [{ key: C.P[it.f.p], value: ppl(v[it.s]), label: stages[it.s] }, prev ? { value: pct(v[it.s] / prev), label: ko ? '앞 단계 대비' : 'of the step before', tone: low(it.f, it.s) ? 'bad' : null } : null,
-          prev && prev > v[it.s] ? { value: '', label: t.tipLost(prev - v[it.s], it.s), tone: low(it.f, it.s) ? 'bad' : null } : null];
-      } else {
-        dim(l => l.s === it.s);
-        rows = cols.map(f => ({ key: low(f, it.s) ? C.pink : C.P[f.p], value: ppl(lost(f, it.s)), label: `${pn(f.p, ko)} · ${pct(lost(f, it.s) / V(f)[it.s - 1])}`, tone: low(f, it.s) ? 'bad' : null }));
-      }
-      placeTip(host, tipNodes(head(it), rows), o.x + it.x + nodeW / 2, o.y + it.y - 4, o.y + it.y + Math.max(1, it.h) + 4);
+      dim(l => it.kind === 'reg' ? l.r === it.d.r : it.kind === 'pol' ? l.p === it.f.p : l.o === it.o);
+      placeTip(host, tipNodes(head(it), rowsOf(it)), o.x + it.x + nodeW / 2, o.y + it.y - 4, o.y + it.y + Math.max(1, it.h) + 4);
     };
     wireItems(host, plot, items.length, F2, (px, py) => {
       let best = 0, bd = 1e9;
@@ -1377,10 +1348,10 @@
       svg = fig2Svg(F, W, Hh, { layers: true }).svg;
       svg.setAttribute('aria-label', glue(L().f2.title(F)).replace(/⁠/g, ''));
     } else {
-      // 명세 없이: 단계마다 정책 막대를 나란히 놓은 기본 묶음 막대. 기본 색, Arial, 격자, 필드 이름 그대로. 흐름도 멈춘 시민도 없다
+      // 명세 없이: 상태마다 정책 막대를 나란히 놓은 기본 묶음 막대. 기본 색, Arial, 격자, 필드 이름 그대로. 권역도 흐름도 없다
       const font = { 'font-family': 'Arial, sans-serif' }, padL = 40, padR = 8, padT = 30, padB = 34, PW = W - padL - padR, PH = Hh - padT - padB;
-      const steps = ['applied', 'enrolled', 'first_use', 'used_again'], vals = f => [f.appl, f.appr, f.u, f.re];
-      const top = Math.ceil(Math.max(...F.fun.map(f => f.appl)) / 200) * 200, y = v => padT + (1 - v / top) * PH, gw = PW / 4, nb = F.fun.length, bw = Math.max(6, Math.min(26, (gw - 14) / nb));
+      const steps = ['used_again', 'used_once', 'not_started', 'not_enrolled'], vals = f => [f.re, f.u - f.re, f.appr - f.u, f.appl - f.appr];
+      const top = Math.ceil(Math.max(...F.fun.map(f => f.re)) / 200) * 200, y = v => padT + (1 - v / top) * PH, gw = PW / 4, nb = F.fun.length, bw = Math.max(6, Math.min(26, (gw - 14) / nb));
       svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': L().build.generic });
       const g1 = sv('g', { class: 'layer', 'data-step': 1 }), g2 = sv('g', { class: 'layer', 'data-step': 2 }), g4 = sv('g', { class: 'layer', 'data-step': 4 });
       for (let v = 0; v <= top + 1e-9; v += 200) g1.append(sv('line', { x1: padL, x2: W - padR, y1: y(v), y2: y(v), stroke: v ? '#d0d0d0' : '#888' }), sv('text', { x: padL - 5, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#666', ...font, text: String(v) }));
@@ -1409,45 +1380,45 @@
     const pol = POL_ARG(F.v);
     const c = ko ? {
       head: '그림 1 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 정책 필터',
-      s1: '1 · 틀: 단계 넷을 마디로, 정책은 위에서부터 같은 순서',
-      s2: '2 · 띠: 굵기가 시민 수, 정책의 옅은 단계',
-      s3: '3 · 멈춘 시민은 단계마다 아래 마디 하나로, 회색',
-      s4: '4 · 첫 이용 전에 앞 단계의 85% 아래면 분홍, 이름과 값',
+      s1: '1 · 틀: 권역 → 정책 → 지금 상태, 세 열의 마디',
+      s2: '2 · 권역에서 정책으로: 굵기가 시민 수, 정책의 옅은 단계',
+      s3: '3 · 정책에서 이용한 시민으로: 같은 옅은 단계',
+      s4: '4 · 이용 전에 멈춘 곳은 회색, 85%를 못 넘긴 정책만 분홍',
       s5: '5 · 결과를 제목으로'
     } : {
       head: 'Figure 1 · drawn by an agent from DASHBOARD.md', filter: 'the policy filter above',
-      s1: '1 · frame: four steps as nodes, policies in one fixed order',
-      s2: '2 · bands: width is people, the policy’s light step',
-      s3: '3 · people who stopped drop to one grey node per step',
-      s4: '4 · pink where a step before first use keeps under 85%',
+      s1: '1 · frame: area → policy → where they are now, three columns of nodes',
+      s2: '2 · area to policy: width is people, the policy’s light step',
+      s3: '3 · policy to people who used it: the same light step',
+      s4: '4 · stopped before first use in grey, pink only for a policy under 85%',
       s5: '5 · the result as the title'
     };
     const J = {
       prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 11월 시정 성과 보고 대시보드를 만들어 줘. 새해 달라진 정책 셋(교통 정기권 · 걷기 포인트 · 아이 돌봄)의 1~11월 이용 성과야.'], [0, ''],
-        [0, '첫 화면: 결과를 말하는 머리 문장과 KPI 넷(11월 새 이용 · 다시 쓴 시민 · 만족 · 예산 집행), 옆에 이용 시민을 큰 장체 숫자와 정책별 목표 막대로. 그 아래 그림 1 신청에서 다시 쓰기까지의 흐름을 가로 전체로.'], [0, ''],
+        [0, '첫 화면: 결과를 말하는 머리 문장과 KPI 넷(11월 새 이용 · 다시 쓴 시민 · 만족 · 예산 집행), 옆에 이용 시민을 큰 장체 숫자와 정책별 목표 막대로. 그 아래 그림 1 신청한 시민이 권역 → 정책 → 지금 상태로 흐르는 모습을 가로 전체로.'], [0, ''],
         [0, '01 어디서, 누가 쓰나: 그림 2 권역별 목표 달성률을 먼 곳부터, 정책은 점으로. 그림 3 연령대별 이용.'], [0, '02 12월에 할 일: 그림 4 남은 몫을 채우는 법, 표 1 권역 상세.'], [0, ''],
         [0, '위에 정책 필터 하나를 두고 모든 카드에 적용해 줘. 그림 1의 데이터는 flow.csv야.']]
         : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our monthly policy report for November 2026: how the three new policies (Transit Pass, Walk Rewards, Child Care) were used from January to November.'], [0, ''],
-        [0, 'First screen: a headline that states the result with four KPIs (new in November, used again, satisfied, budget spent), and beside them users as a big tall numeral with a target bar by policy. Below, Figure 1: the flow from applying to using it again, across the full width.'], [0, ''],
+        [0, 'First screen: a headline that states the result with four KPIs (new in November, used again, satisfied, budget spent), and beside them users as a big tall numeral with a target bar by policy. Below, Figure 1: applicants flowing from area to policy to where they are now, across the full width.'], [0, ''],
         [0, '01 Where and who: Figure 2 share of target by area, furthest first, policies as dots. Figure 3 users by age.'], [0, '02 What December needs: Figure 4 how the rest of the target gets closed, Table 1 by area.'], [0, ''],
         [0, 'Put one policy filter at the top and apply it to every card. Figure 1 reads flow.csv.']],
       plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사는 장체, 아래 2px 먹 괘선'], [0, kv('정책 필터', '탭 넷, 고른 칸은 먹 #30333a 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
         [0, '# 첫 화면 · 연말 목표에 닿을까'], [0, kv('결과 문장', '뒤처진 정책의 숫자만 분홍 #e00f68')], [0, kv('KPI 줄', '머리 문장 아래 괘선 표, 나쁜 변화만 분홍 #d10c60 ▼')], [0, kv('이용 시민', '장체 숫자 + 정책별 목표 막대(진한 칸이 쓴 시민, 옅은 칸이 남은 몫)')],
-        [0, kv('그림 1', '흐름(Sankey): 신청 → 등록 → 첫 이용 → 다시 이용, 멈춘 시민은 회색, 85% 아래만 분홍')], [0, ''],
+        [0, kv('그림 1', '흐름(Sankey): 권역 → 정책 → 지금 상태, 이용 전에 멈춘 곳은 회색, 85% 아래만 분홍')], [0, ''],
         [0, '# 01 · 어디서, 누가'], [0, kv('그림 2', '권역 막대를 먼 곳부터, 정책은 점, 목표 100% 선')], [0, kv('그림 3', '연령대 막대, 정책마다 가장 많은 칸만 진하게')], [0, ''],
         [0, '# 02 · 12월에 할 일'], [0, kv('그림 4', '남은 몫에서 12월 속도와 조치를 빼 나가는 폭포')], [0, kv('표 1', '권역 상세, 계획에 못 미친 값만 분홍')]]
         : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, company in the tall numeral face, 2px ink rule'], [0, kv('Policy filter', 'four tabs, the chosen one underlined in ink #30333a')], [0, kv('EN/KO', 'far right')], [0, ''],
         [0, '# First screen · will we reach the year-end target'], [0, kv('Headline', 'only the lagging policy’s number in pink #e00f68')], [0, kv('KPI row', 'a ruled table under the headline, only bad changes in pink #d10c60 ▼')], [0, kv('Users', 'tall numeral + target bar by policy (dark is used, light is still to go)')],
-        [0, kv('Figure 1', 'flow (Sankey): applied → enrolled → first use → used again, stopped in grey, under 85% in pink')], [0, ''],
+        [0, kv('Figure 1', 'flow (Sankey): area → policy → where they are now, stopped in grey, under 85% in pink')], [0, ''],
         [0, '# 01 · Where and who'], [0, kv('Figure 2', 'area bars furthest first, policies as dots, 100% target line')], [0, kv('Figure 3', 'bars by age, only each policy’s largest bar dark')], [0, ''],
         [0, '# 02 · What December needs'], [0, kv('Figure 4', 'a waterfall from what’s left, minus December pace and actions')], [0, kv('Table 1', 'by area, only values below plan in pink')]],
       js: [
         [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
         [0, `const policy = ${q(pol)};${' '.repeat(Math.max(1, 16 - pol.length))}// ${c.filter}`], [0, 'const rows = await load("flow.csv", { policy });'], [0, ''],
-        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-1", {'], [1, '  surface: tokens.colors.page,               // #ffffff'], [1, '  steps: ["Applied", "Enrolled", "First use", "Used again"],'], [1, '  size: "people_k" });'], [1, 'fig.node({ by: "policy", width: 11,'], [1, '  fill: tokens.data.policy });    // #0f7bea #00c97a #ee9500'], [1, ''],
-        [2, `// ${c.s2}`], [2, 'fig.flow({ by: "policy", blend: "multiply",'], [2, '  fill: tokens.data.policyLight });   // #b7d7f9 #b3efd7 #fadfb3'], [2, 'fig.nodeLabel("people_k", { share: "ofPrevious" });'], [2, ''],
-        [3, `// ${c.s3}`], [3, 'fig.stopped({ fill: tokens.data.stopped,       // #d9dbe0'], [3, '  node: tokens.data.comparison });             // #8a8e97'], [3, ''],
-        [4, `// ${c.s4}`], [4, 'fig.stopped({ when: d => d.step < 3 && d.share < 0.85,'], [4, '  fill: tokens.data.attentionLight,            // #fbd0e1'], [4, '  node: tokens.data.attention,                 // #e00f68'], [4, '  label: d => `${d.policy} ${people(d.lost)}` });'], [4, ''],
+        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-1", {'], [1, '  surface: tokens.colors.page,               // #ffffff'], [1, '  columns: ["area", "policy", "status"],'], [1, '  size: "people_k" });'], [1, 'fig.node("area", { fill: tokens.colors.ink });      // #30333a'], [1, 'fig.node("policy", { fill: tokens.data.policy });   // #0f7bea #00c97a #ee9500'], [1, 'fig.node("status", { fill: tokens.data.comparison }); // #8a8e97'], [1, ''],
+        [2, `// ${c.s2}`], [2, 'fig.flow("area", "policy", { blend: "multiply",'], [2, '  fill: tokens.data.policyLight });   // #b7d7f9 #b3efd7 #fadfb3'], [2, ''],
+        [3, `// ${c.s3}`], [3, 'fig.flow("policy", "status", { when: d => d.used,'], [3, '  fill: tokens.data.policyLight });'], [3, ''],
+        [4, `// ${c.s4}`], [4, 'fig.flow("policy", "status", { when: d => !d.used,'], [4, '  fill: d => d.shareOfStepBefore < 0.85'], [4, '    ? tokens.data.attentionLight               // #fbd0e1'], [4, '    : tokens.data.stopped,                     // #d9dbe0'], [4, '  label: d => `${d.policy} ${people(d.people_k)}` });'], [4, ''],
         [5, `// ${c.s5}`], [5, `fig.title(${q(ttl)});`], [5, `fig.subtitle(${q(sub)});`]
       ]
     };
