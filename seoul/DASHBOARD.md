@@ -62,6 +62,7 @@ That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent ski
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/seoul/DASHBOARD.md
 - Package: [seoul-dashboard-style.zip](seoul-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [seoul.tps](seoul.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [flow.csv](flow.csv) (the data behind the sample's Figure 1)
+- Blog post: [English](https://www.vizney.com/style-seoul/) · [한국어](https://kr.vizney.com/style-seoul/)
 - Catalog: VIZNEY STYLES · 11 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official design of the Seoul Metropolitan Government, and not affiliated with or endorsed by it. A reference style read from what can be seen on its public website (seoul.go.kr) and public materials such as brochures; it includes no logos, typefaces, photos or data. Trademarks belong to their owners. The sample's city, Vizney City, its policies, areas and all its numbers are fictional.
