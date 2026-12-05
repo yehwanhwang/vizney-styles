@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Seoul style — DASHBOARD.md · Vizney Styles</title>
+<link rel="canonical" href="https://styles.vizney.com/seoul/DASHBOARD.html">
+<link rel="icon" href="/assets/brand/vizney-icon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/vz-sans-400.woff?v=1d2c1aa7de" as="font" type="font/woff" crossorigin>
+<!-- Built by tools/package.py from DASHBOARD.md with _layouts/spec.html. Layout for the site's Markdown pages (prompt.md, skill/SKILL.md: _config.yml defaults) and, through tools/package.py, <name>/DASHBOARD.html. Header, tabs and footer are the site's (index.html / 404.html). -->
+<style>
+@font-face{font-family:'VZ Sans';font-style:normal;font-weight:300;font-display:swap;src:url(/assets/fonts/vz-sans-300.woff?v=1d2c1aa7de) format('woff')}
+@font-face{font-family:'VZ Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/vz-sans-400.woff?v=1d2c1aa7de) format('woff')}
+@font-face{font-family:'VZ Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/vz-sans-500.woff?v=1d2c1aa7de) format('woff')}
+@font-face{font-family:'VZ Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/vz-sans-700.woff?v=1d2c1aa7de) format('woff')}
+:root{
+  /* Layout: the Vizney Blocks frame. One 1200px column with 40px gutters (16px on phones), left-aligned.
+     The blog's Vizney header (scrolls away) and the site's sticky tabs under it; a hero with a fact pill, two buttons and an AI hint; the catalog of brand
+     styles with a dashed slot for a company's own at the end; a soft rounded panel comparing two screens
+     built from one fictional brand guide; text grids; a closing panel; the Blocks footer.
+     Single light theme on purpose, like Blocks and the style screens. */
+  color-scheme: light;
+  --page:#ffffff;
+  --soft:#f4f5f7;
+  --tile:#f6f7f9;
+  --ink:#1b1b1b;
+  --ink-2:#4a4a4a;
+  --muted:#616771;
+  --line:#e6e8ec;
+  --line-2:#eceef2;
+  --rule:#cfd2d8;
+  --btn-line:#e3e5ea;
+  --ink-hover:#3a3a3a;
+  /* Top bar: the blog's (kr.vizney.com · www.vizney.com) black header, so moving between the two reads as one site. */
+  --top-bg:#1b1b1b;
+  --top-ink:#ffffff;
+  --top-ink-2:rgba(255,255,255,.78);
+  --top-line:rgba(255,255,255,.22);
+  --top-soft:rgba(255,255,255,.10);
+  --top-rule:hsla(0,0%,100%,.15);
+  /* The one UI accent: the yellow of the blog's post images (#ffcc00). Buttons, active states, focus. Never a data color. */
+  --accent:#ffcc00;
+  --accent-hover:#f2c200;
+  --accent-ink:#1b1b1b;
+  --yellow:#ffcc00;
+  --pink:#ff2d55;
+  --font:'VZ Sans','Spoqa Han Sans Neo','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Liberation Mono','VZ Sans',monospace;
+  --shadow:0 12px 32px -12px rgba(17,24,39,.28);
+  --shadow-sm:0 1px 2px rgba(17,24,39,.12);
+  --shadow-card:0 14px 30px -22px rgba(17,24,39,.32);
+
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.7 var(--font);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:41;background:var(--top-bg)}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+a{color:var(--ink);text-decoration-line:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:var(--ink)}
+/* Focus: the accent yellow as a halo around an ink ring, so it shows on white (yellow alone is 1.6:1 there) and on the black bar. */
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--accent);border-radius:4px}
+code{font-family:var(--mono);font-size:.88em;white-space:nowrap}
+svg.ic{flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--page);font-size:14px;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1280px;margin-inline:auto;padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}
+
+/* ---------- Vizney header (the common header of the blog, Vizney Blocks and Vizney Styles) ----------
+   Copied from the blog (kr.vizney.com · www.vizney.com): Ghost Casper, stacked navigation, with the blog's code injection
+   (black bar, Spoqa Han Sans Neo, globe language switch). 768px and up: two rows, wordmark centred over the menu.
+   767px and down: one row, wordmark left, globe · search · burger right, the menu as a full-screen sheet.
+   Not sticky: it scrolls away like the blog's. The site's own tabs stick below it. */
+.gh{position:relative;padding:0 max(4vmin, 20px);background:var(--top-bg);color:var(--top-ink);font-size:16px;line-height:1.3}
+.gh a{color:inherit;text-decoration:none}
+.gh-in{display:grid;grid-template-columns:1fr auto 1fr;grid-auto-flow:dense;column-gap:40px;align-items:center;max-width:1200px;margin:0 auto}
+.gh-brand{grid-row-start:1;grid-column-start:2;position:relative;display:flex;align-items:center;height:80px}
+.gh-logo{display:block}
+.gh-logo img{display:block;width:auto;max-height:40px}
+.gh-menu{grid-row-start:2;grid-column:1 / 4;display:flex;justify-content:center;align-items:center;height:56px;margin:0 48px;font-weight:500}
+.gh-menu::before{content:"";position:absolute;top:80px;left:0;width:100%;height:1px;background-color:var(--top-rule)}
+.gh-nav{display:inline-flex;flex-wrap:wrap;align-items:center;gap:32px;margin:0;padding:0;list-style:none}
+.gh-nav li{margin:0;padding:0}
+.gh-nav a{display:inline-flex;align-items:center;line-height:1.7}
+.gh-nav a:hover{opacity:.9}
+/* Where you are: aria-current on this site's item, with no underline (the blog and Vizney Blocks show none). */
+.gh-actions{grid-row-start:1;grid-column:1 / 4;display:flex;justify-content:flex-start;align-items:center;gap:8px}
+.gh-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;padding:0}
+.gh-icon svg{display:block}
+.gh-globe{opacity:.9;transition:opacity .2s ease}
+.gh-globe:hover{opacity:1}
+.gh-search:hover{opacity:.9}
+.gh-actions .gh-globe{margin-right:-4px}
+.gh-brand .gh-icon{display:none}
+/* The blog's overflow menu: items that do not fit on one line go under '…' (Casper's dropdown). */
+.gh-more{position:relative;display:inline-flex}
+.gh-more__toggle{position:relative;width:30px;height:30px;margin:0 -6px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.gh-more__toggle svg{display:block;width:24px;height:24px;margin:auto}
+.gh-dropdown{position:absolute;top:100%;right:-16px;z-index:90;width:200px;margin:24px 0 0;padding:12px 0;list-style:none;text-align:left;background:#fff;border-radius:5px;box-shadow:0 0 0 1px rgba(0,0,0,.04),0 7px 20px -5px rgba(0,0,0,.15);opacity:0;visibility:hidden;transform:translate3d(0,6px,0);transition:opacity .3s,transform .2s}
+.gh-more.is-open .gh-dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.gh-dropdown a{display:block;padding:6px 20px;color:#15171a;line-height:1.7}
+.gh-burger{position:relative;display:none;flex-shrink:0;width:30px;height:30px;margin-right:-3px;padding:0;border:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+.gh-burger::before,.gh-burger::after{content:"";position:absolute;left:3px;width:24px;height:1px;background:#fff;transition:all .2s cubic-bezier(.04,.04,.12,.96) .1008s}
+.gh-burger::before{top:11px}
+.gh-burger::after{bottom:11px}
+.gh-open .gh-burger::before{top:15px;transform:rotate(45deg)}
+.gh-open .gh-burger::after{bottom:14px;transform:rotate(-45deg)}
+.gh :focus-visible{outline-color:var(--accent);box-shadow:none}
+.gh-dropdown :focus-visible{outline-color:var(--ink)}
+@media (max-width:767px){
+  .gh{height:64px}
+  .gh-in{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:48px;height:100%}
+  .gh-brand{grid-column-start:1;width:100%;height:64px;flex-wrap:nowrap}
+  .gh-logo{margin-right:auto;flex-shrink:1}
+  .gh-brand .gh-icon{display:inline-flex}
+  .gh-brand .gh-globe{margin-right:8px}
+  .gh-brand .gh-search{margin-left:-6px;margin-right:8px}
+  .gh-burger{display:block}
+  .gh-menu,.gh-actions{grid-row-start:auto;grid-column:auto}
+  .gh-actions{display:none}
+  .gh-menu{position:fixed;justify-content:center;margin:0;visibility:hidden;opacity:0}
+  .gh-menu::before{content:none}
+  .gh-nav{gap:16px;line-height:1.4}
+  .gh-nav a{font-size:26px;font-weight:600}
+  .gh-nav li{opacity:0;transform:translateY(-4px)}
+  .gh-open .gh{position:fixed;inset:0;z-index:3999999;height:100%;overflow-y:auto;overscroll-behavior-y:contain}
+  .gh-open .gh-menu{position:static;visibility:visible;opacity:1}
+  .gh-open .gh-nav{display:flex;flex-direction:column}
+  .gh-open .gh-nav li{opacity:1;transform:translateY(0);transition:transform .2s,opacity .2s}
+  /* The blog keeps a footer row here for 'Sign in'; this site has no members, so the row stays empty to keep the menu where the blog's is. */
+  .gh-open .gh-actions{display:block;height:calc(max(4vmin, 20px) + max(4vmin, 28px) + 21px)}
+  .gh-open .gh-actions > *{display:none}
+}
+
+/* ---------- the site's tabs, under the Vizney header ---------- */
+.tabs{position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;padding:0 max(4vmin, 20px);background:var(--page);box-shadow:inset 0 -1px var(--line)}
+.tabs-in{display:flex;align-items:stretch;gap:28px;max-width:1200px;height:48px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs-in::-webkit-scrollbar{display:none}
+.tabs a{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding-top:2px;border-bottom:2px solid transparent;font-size:15px;font-weight:500;line-height:1;white-space:nowrap;color:var(--ink-2);text-decoration:none}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs .tabs__name{font-weight:700;color:var(--ink)}
+.tabs .tabs__git{margin-left:auto}
+.tabs :focus-visible{outline-offset:-2px;box-shadow:none}
+
+/* ---------- footer (as on Vizney Blocks) ---------- */
+.foot{margin-top:120px;border-top:1px solid var(--line-2)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-block:28px 40px;font-size:13px;color:var(--muted)}
+.foot-in nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot-in a{color:var(--ink-2);text-decoration-color:currentColor;text-decoration-thickness:auto;text-underline-offset:auto}
+
+/* ---------- the spec (DASHBOARD.md rendered by GitHub Pages) ---------- */
+.doc{max-width:880px;margin:0 auto;padding:56px max(4vmin, 20px) 0;font-size:16px;line-height:1.75}
+.doc h1{font-size:clamp(30px, 4vw, 40px);line-height:1.2;font-weight:700;letter-spacing:-.025em}
+.doc h2{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);font-size:26px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.doc h3{margin-top:36px;font-size:19px;line-height:1.4;font-weight:700}
+.doc h4{margin-top:28px;font-size:16px;font-weight:700}
+.doc p,.doc ul,.doc ol,.doc pre,.doc blockquote,.doc table,.doc .highlighter-rouge{margin-top:16px}
+.doc .highlighter-rouge pre{margin-top:0}
+.doc ul{padding-left:22px;list-style:disc}
+.doc ol{padding-left:24px;list-style:decimal}
+.doc li + li{margin-top:6px}
+.doc li > ul,.doc li > ol{margin-top:6px}
+.doc strong{font-weight:700}
+.doc hr{margin:40px 0;border:0;border-top:1px solid var(--line)}
+.doc blockquote{padding-left:16px;border-left:3px solid var(--line);color:var(--ink-2)}
+.doc code{padding:.12em .36em;border-radius:5px;background:var(--soft);white-space:normal;overflow-wrap:anywhere}
+.doc pre{padding:16px 18px;border-radius:12px;background:var(--soft);overflow-x:auto;font-size:13.5px;line-height:1.6}
+.doc pre code{padding:0;background:none;font-size:inherit;white-space:pre;overflow-wrap:normal}
+.doc table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:14px;line-height:1.55}
+.doc th,.doc td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.doc th{font-weight:700;border-bottom-color:var(--rule);white-space:nowrap}
+.doc img{max-width:100%;height:auto}
+@media (max-width:720px){
+  .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+  .doc{padding-top:36px;font-size:15px}
+  .doc h2{margin-top:48px;font-size:22px}
+  .foot-in nav{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body data-page="spec">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="gh" id="top">
+  <div class="gh-in">
+    <div class="gh-brand">
+      <a class="gh-logo" href="https://www.vizney.com/" data-href="v:home"><img src="/assets/brand/vizney-wordmark-white.png" width="106" height="40" alt="Vizney"></a>
+      <a class="gh-icon gh-globe" href="?lang=ko" data-href="lang" title="한글로 보기" aria-label="한글로 보기"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+      <a class="gh-icon gh-search" href="https://www.vizney.com/#/search" data-href="v:search" title="Search Vizney" aria-label="Search Vizney" data-i18n-aria="ghSearch"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></a>
+      <button class="gh-burger" type="button" aria-label="Main Menu" aria-expanded="false" aria-controls="ghMenu" data-i18n-aria="ghMenu"></button>
+    </div>
+    <nav class="gh-menu" id="ghMenu" aria-label="Vizney">
+      <ul class="gh-nav">
+        <li><a href="https://www.vizney.com/chart-guide/" data-href="v:chart-guide">Chart Guide</a></li>
+        <li><a href="https://blocks.vizney.com/" data-href="v:blocks">Blocks</a></li>
+        <li><a href="https://styles.vizney.com/" data-href="v:styles" aria-current="page">Styles</a></li>
+        <li><a href="https://www.vizney.com/tips/" data-href="v:tips">Tips &amp; Tricks</a></li>
+        <li><a href="https://www.vizney.com/kb/" data-href="v:kb">Knowledge Base</a></li>
+        <li><a href="https://www.vizney.com/contact-us/" data-href="v:contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="gh-actions">
+      <a class="gh-icon gh-globe" href="?lang=ko" data-href="lang" title="한글로 보기" aria-label="한글로 보기"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+      <a class="gh-icon gh-search" href="https://www.vizney.com/#/search" data-href="v:search" title="Search Vizney" aria-label="Search Vizney" data-i18n-aria="ghSearch"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></a>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Vizney Styles" data-i18n-aria="tabsAria">
+  <div class="tabs-in">
+    <a class="tabs__name" href="/" data-href="home" data-tab="top">Vizney Styles</a>
+    <a href="/#styles" data-href="home:styles" data-tab="styles" data-i18n="navStyles">Catalog</a>
+    <a href="/#custom" data-href="home:custom" data-tab="custom" data-i18n="navCustom">Your company</a>
+    <a href="https://github.com/yehwanhwang/vizney-styles/issues/new?template=request.yml" target="_blank" rel="noopener"><span data-i18n="navRequest">Request a brand</span><span aria-hidden="true">↗</span></a>
+    <a class="tabs__git" href="https://github.com/yehwanhwang/vizney-styles" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a>
+  </div>
+</nav>
+
+<main id="main" class="doc">
+<h1 id="seoul-style--dashboardmd">Seoul style — DASHBOARD.md</h1>
+<p><strong>Civic, Flow, Bright</strong> · 시정, 흐름, 산뜻함</p>
+<p>A dashboard design spec read from the way the city of Seoul presents itself in public: the city brand's tall, heavy, tightly set letters on white with one letter in a bright colour, its four bright colours and the yearly Seoul colour, and the city's own policy reports (target against result, by area, by age, budget spent). It turns those into a monthly policy report on a white page: ink numerals, one pink for what needs attention, each policy in its own colour, and a full-width flow of applicants from area to policy to where they are now. It carries the values, rules and checks an AI coding agent needs to rebuild it.</p>
+<pre><code>npx @vizney/styles@latest add seoul
+# or, without Node:
+curl -fsSL https://styles.vizney.com/install.sh | sh -s -- seoul
+</code></pre>
+<p>That puts <code>DASHBOARD.md</code> in the project root and the <code>dashboard-style</code> agent skill (build, restyle, review) in <code>.claude/skills/dashboard-style/</code>, together with <code>tokens.css</code>, <code>tokens.json</code>, <code>seoul.tps</code>, <code>powerbi-theme.json</code> and <code>prompt.md</code>. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow <code>DASHBOARD.md</code>.</p>
+<ul>
+<li>Live sample: https://styles.vizney.com/seoul/?lang=en (Korean <code>?lang=ko</code>; one policy <code>&amp;policy=transit</code>, <code>&amp;policy=walk</code> or <code>&amp;policy=care</code>)</li>
+<li>Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/seoul/DASHBOARD.md</li>
+<li>Package: <a href="seoul-dashboard-style.zip">seoul-dashboard-style.zip</a> (unzip in your project root) · the skill: <a href="skill/SKILL.md">skill/SKILL.md</a></li>
+<li>Files in this folder: <a href="tokens.json">tokens.json</a> (the source of every value here), <a href="tokens.css">tokens.css</a>, <a href="seoul.tps">seoul.tps</a> (Tableau), <a href="powerbi-theme.json">powerbi-theme.json</a>, <a href="prompt.md">prompt.md</a>, <a href="flow.csv">flow.csv</a> (the data behind the sample's Figure 1)</li>
+<li>Catalog: VIZNEY STYLES · 11 · https://styles.vizney.com (Vizney Styles is a line of <a href="https://www.vizney.com">Vizney</a>)</li>
+</ul>
+<p>Not an official design of the Seoul Metropolitan Government, and not affiliated with or endorsed by it. A reference style read from what can be seen on its public website (seoul.go.kr) and public materials such as brochures; it includes no logos, typefaces, photos or data. Trademarks belong to their owners. The sample's city, Vizney City, its policies, areas and all its numbers are fictional.</p>
+<h2 id="visual-theme--atmosphere">Visual Theme &amp; Atmosphere</h2>
+<p>A city report that talks to its citizens in plain, confident words. The page is white <code>#ffffff</code> with no cards and no painted backgrounds; everything is set in one heavy grotesque in a soft ink <code>#30333a</code>, never pure black. Big numbers stand in a tall condensed face, like the city brand's letters on a banner. Structure comes from rules, not boxes: a 2px ink rule under the header and above each section, a 1px ink rule above each figure.</p>
+<p>Colour is bright but rationed, and each colour has one job:</p>
+<ul>
+<li>Each policy has its own colour, used mostly in its light step: Transit Pass blue <code>#0f7bea</code>, Walk Rewards green <code>#00c97a</code>, Child Care yellow <code>#ee9500</code> (from the 2026 Seoul colour, Morning Yellow). Solid for what is done or named, light for the rest.</li>
+<li>Pink <code>#e00f68</code>, the brand's main colour, only marks what needs attention: the headline's key phrase, a stopped flow under 85%, the shortfall, a value below plan, ▼. Pink never names a policy.</li>
+<li>Yellow <code>#fabf13</code> is UI only: the primary button and the outer focus ring.</li>
+</ul>
+<p>Three devices carry the report, and each holds data:</p>
+<ul>
+<li><strong>Tall numeral monument (the first screen).</strong> People using the policies as one 124px condensed number (<code>128만 명</code> · <code>1.28M</code>), with a target bar under it split by policy, each part as wide as that policy's target: the solid step is what is used, the light step what is still to go, and the share, name and <code>used / target</code> under each part.</li>
+<li><strong>One pink among ink.</strong> Like one coloured letter in a black word: every figure is ink, grey and light policy steps, and the one thing the title names is pink.</li>
+<li><strong>The flow (Figure 1).</strong> A full-width Sankey in three columns: applicants by area (ink nodes) → policy (solid policy nodes) → where they are now (used again, used once, not started, not enrolled). Bands in each policy's light step gather at the policy and split again; bands to the two statuses before first use turn grey, and pink where that policy keeps under 85% of the step before.</li>
+</ul>
+<p>Measured in a browser on November 24, 2026 on seoul.go.kr (main page, the city brand page, the Seoul colour page) and english.seoul.go.kr: brand colours pink <code>#ff0a73</code>, yellow <code>#fabf13</code>, blue <code>#0082ff</code>, green <code>#00d778</code>; 2026 Seoul colour Morning Yellow <code>#fe9c00</code> (sRGB 254/156/0); the main page sets Pretendard at 16px with text <code>#222222</code>, second text <code>#616b7e</code>, lines <code>#dedede</code>, section titles 40px/700. The data colours sit one step off the brand values so they pass the checks below. The logo, the pictograms (heart, exclamation mark, smile) and any recombination of them, the mascots, the slogan, photos and the city's own typefaces are not used.</p>
+<h2 id="color-palette--roles">Color Palette &amp; Roles</h2>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>canvas</td>
+<td><code>#ffffff</code></td>
+<td>The page and every figure; no cards, no painted backgrounds</td>
+</tr>
+<tr>
+<td>ink</td>
+<td><code>#30333a</code></td>
+<td>Headline, numerals, titles, the 2px rules, the 1px rule above each figure, the selected tab's 3px underline, the 100% target line, area nodes and good changes ▲</td>
+</tr>
+<tr>
+<td>body</td>
+<td><code>#464a52</code></td>
+<td>Body text and table cells</td>
+</tr>
+<tr>
+<td>muted</td>
+<td><code>#6e727b</code></td>
+<td>Labels, subtitles, axis text, notes (4.8:1)</td>
+</tr>
+<tr>
+<td>line</td>
+<td><code>#cfd1d6</code></td>
+<td>Tab and window borders</td>
+</tr>
+<tr>
+<td>hair</td>
+<td><code>#e4e5e9</code></td>
+<td>Grid lines and table rules</td>
+</tr>
+<tr>
+<td>soft</td>
+<td><code>#f4f5f7</code></td>
+<td>Hover on tabs</td>
+</tr>
+<tr>
+<td>panel</td>
+<td><code>#f7f8fa</code></td>
+<td>The package and code panes of the workbench only</td>
+</tr>
+<tr>
+<td>pink</td>
+<td><code>#e00f68</code></td>
+<td>Attention only (text <code>#d10c60</code>, light <code>#fbd0e1</code>)</td>
+</tr>
+<tr>
+<td>yellow</td>
+<td><code>#fabf13</code></td>
+<td>UI only: primary button, outer focus ring</td>
+</tr>
+<tr>
+<td>row-hover</td>
+<td><code>#fff7da</code></td>
+<td>Table row hover</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-colors">Data Colors</h2>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Policies (categorical)</td>
+<td>Transit Pass <code>#0f7bea</code> (text <code>#0b6bd0</code>, light <code>#b7d7f9</code>), Walk Rewards <code>#00c97a</code> (text <code>#007d44</code>, light <code>#b3efd7</code>), Child Care <code>#ee9500</code> (text <code>#9a5a00</code>, light <code>#fadfb3</code>); other <code>#e3e5e9</code></td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>pink <code>#e00f68</code>, text <code>#d10c60</code>, light <code>#fbd0e1</code></td>
+</tr>
+<tr>
+<td>Stopped before first use (Figure 1)</td>
+<td>grey band <code>#d9dbe0</code> at 75%, node <code>#8a8e97</code></td>
+</tr>
+<tr>
+<td>Area bar, comparison</td>
+<td><code>#e3e5e9</code> for a whole area, <code>#b3b6bd</code> for the users bar in a table, <code>#8a8e97</code> for the comparison series</td>
+</tr>
+<tr>
+<td>Sequential (for your own heatmaps)</td>
+<td><code>#87b7f1</code> <code>#5a9deb</code> <code>#2f80e0</code> <code>#1266c4</code> <code>#0b4c98</code></td>
+</tr>
+<tr>
+<td>Diverging</td>
+<td><code>#b20a52</code> <code>#dc4a86</code> <code>#ee8fb5</code> <code>#e4e5e9</code> <code>#86b6f0</code> <code>#3f8ae4</code> <code>#0b56ac</code> (behind plan → ahead)</td>
+</tr>
+<tr>
+<td>Status text</td>
+<td>good ink <code>#30333a</code> with ▲, bad <code>#d10c60</code> with ▼</td>
+</tr>
+</tbody>
+</table>
+<p>Rules:</p>
+<ul>
+<li>A policy keeps its colour on every view; when one policy is filtered, the views keep that policy's colour and the others drop out.</li>
+<li>Solid step = done, named or the largest; light step = still to go or the rest. Never a third tint.</li>
+<li>Pink is not a series. Use it for at most one phrase per title and the values that miss a plan or a threshold. Good is ink ▲, never green, because green is a policy.</li>
+<li>Checked with the dataviz <code>validate_palette.js</code> (OKLab) on <code>#ffffff</code>: the three policies pass every check with <code>--pairs all</code> (worst colour-blind pair yellow↔green ΔE 9.9 deutan, normal vision 23.7); pink added as a fourth still passes. The brand values themselves fail (green <code>#00d778</code> sits above the lightness band). The light steps do not pass as a palette of their own and are never used alone: always beside the solid step and under a name. Sequential and both diverging arms pass <code>--ordinal</code>. Green and yellow are 2.2:1 and 2.4:1 on white, so their marks carry value labels or sit beside names, and every view has a table.</li>
+</ul>
+<h2 id="typography-rules">Typography Rules</h2>
+<ul>
+<li><strong>One heavy grotesque for every word.</strong> <strong>Wanted Sans Variable</strong> (SIL OFL, jsDelivr) in both English and Korean, weights 500–800; it reads as the city brand's bold letters. Titles and labels are 800.</li>
+<li><strong>One tall condensed face for big numbers.</strong> <strong>Anton</strong> (SIL OFL, Google Fonts), weight 400, only for the monument, KPI values, section numbers, the company name and the one or two values a figure names. Row labels, table shares and flow values stay in Wanted Sans 800 with tabular figures.</li>
+<li>The city's own typefaces (Seoul Hangang, Namsan, Alimche) are free to use but not to redistribute, so the sample and the package do not load them. Install them yourself if your organisation has them.</li>
+<li>Korean uses <code>word-break: keep-all</code>, a no-break space inside number + unit (<code>22만 명</code>) and inside a policy name in the headline.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Size and weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monument</td>
+<td>124px Anton, line-height .86 (112 / 104 / 88 at 1359 / 1199 / 639px); the unit <code>만 명</code> or <code>M</code> 26px/800 beside it</td>
+</tr>
+<tr>
+<td>Headline</td>
+<td>44px/1.17/800, −0.035em (English 36px); 42 / 38 / 28 at 1359 / 1199 / 639px; two sentences, the second's key phrase pink</td>
+</tr>
+<tr>
+<td>Kicker</td>
+<td>14px/800 <code>#6e727b</code>: what and when</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>label 13.5px/800 → value 46px Anton with the unit 15px/800 → change 13px/700</td>
+</tr>
+<tr>
+<td>Section</td>
+<td>number 56px Anton + title 32px/800, −0.035em</td>
+</tr>
+<tr>
+<td>Figure</td>
+<td>number 12px/800 letter-spaced .06em (<code>FIGURE 1</code> · <code>그림 1</code>) → title 20px/1.32/800 → subtitle 13.5px/600 <code>#6e727b</code> → keys 13px/700</td>
+</tr>
+<tr>
+<td>Table</td>
+<td>14px rows 52px tall; head 12.5px/800 <code>#6e727b</code> over a 1px ink rule; the share column 16px/800</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>company 27px Anton letter-spaced .03em, report 16px/800 after a 1px <code>#cfd1d6</code> divider, period 14px/600</td>
+</tr>
+</tbody>
+</table>
+<h2 id="numbers-dates--units">Numbers, Dates &amp; Units</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>English</th>
+<th>Korean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>People (large)</td>
+<td><code>1.28M</code>, <code>1.56M</code></td>
+<td><code>128만</code>, <code>155.5만</code></td>
+</tr>
+<tr>
+<td>People (thousands)</td>
+<td><code>141K</code>, <code>84K</code>, <code>10K</code></td>
+<td><code>14.1만</code>, <code>8.4만</code>, <code>1만</code></td>
+</tr>
+<tr>
+<td>People with unit</td>
+<td><code>1.28M</code></td>
+<td><code>128만 명</code> (unit after a no-break space)</td>
+</tr>
+<tr>
+<td>Table people</td>
+<td><code>372K</code></td>
+<td>always one decimal: <code>37.2만</code>, <code>31.0만</code></td>
+</tr>
+<tr>
+<td>Share</td>
+<td><code>72%</code>, <code>63%</code> (no decimals)</td>
+<td><code>72%</code></td>
+</tr>
+<tr>
+<td>Change in points</td>
+<td><code>5 pts</code>, <code>1 pt</code></td>
+<td><code>5%p</code></td>
+</tr>
+<tr>
+<td>Change in %</td>
+<td><code>▼ 12% below the 160K plan</code></td>
+<td><code>▼ 계획 16만보다 12%</code></td>
+</tr>
+<tr>
+<td>Money</td>
+<td><code>₩35.2B</code></td>
+<td><code>351.8억 원</code>, from 1,000억: <code>1,250억 원</code></td>
+</tr>
+<tr>
+<td>Period</td>
+<td><code>November 2026 · January to November</code></td>
+<td><code>2026년 11월호 · 1~11월 누적</code></td>
+</tr>
+<tr>
+<td>As of</td>
+<td><code>as of 2 December</code></td>
+<td><code>12월 2일 기준</code></td>
+</tr>
+<tr>
+<td>Age band</td>
+<td><code>10s</code> … <code>70+</code></td>
+<td><code>10대</code> … <code>70대 이상</code></td>
+</tr>
+</tbody>
+</table>
+<p>Minus is the true minus sign <code>−</code>. Changes carry ▲ or ▼ and say what they are against (plan, target, last month); the arrow and the colour follow whether the change is good for that measure, not its direction. Missing values are an em dash <code>—</code>.</p>
+<h2 id="layout-principles">Layout Principles</h2>
+<ul>
+<li>Width up to 1400px, 32px page padding (24 below 1360px, 16 below 640px), 28px gaps, 76px between sections, a 12-column grid. At most seven views per section.</li>
+<li><strong>Header (70px).</strong> Company in Anton, the report name, the period; on the right the policy tabs (All · Transit Pass · Walk Rewards · Child Care, each with its colour dot; the selected tab 800 with a 3px ink underline) and EN/KO. A 2px ink rule under it.</li>
+<li><strong>First screen (7 | 5), kept low so Figure 1 starts inside 810px.</strong> Left: the kicker, the result in two sentences, and under them the KPI row as a ruled table (new users this month against plan, used it again, satisfied, budget spent). Right: the monument with the target bar, its foot level with the KPI row's.</li>
+<li><strong>Figure 1, full width, 342px tall</strong> (its nodes and labels end inside 1440×810).</li>
+<li><strong>01 Where and who (7 | 5).</strong> Figure 2 share of target by area | Figure 3 users by age.</li>
+<li><strong>02 What December needs (5 | 7).</strong> Figure 4 a waterfall from what is still to go | Table 1 by area.</li>
+<li><strong>03 How it's built</strong> (the workbench), then the footer.</li>
+<li>Every card: figure number → finding title → subtitle → keys → view → note. No card exists only to show a colour or a typeface. Side-by-side cards end on one line.</li>
+</ul>
+<h2 id="component-stylings">Component Stylings</h2>
+<p><strong>Monument.</strong> Label <code>People using them</code> (14px/800) with <code>Target 1.5M</code> on the right in <code>#6e727b</code>; the number in 124px Anton and its unit; an 18px bar of three parts with 3px gaps, each part as wide as its policy's target, solid for used and light for still to go; under each part the share in 17px/800 in the policy's text colour (pink text when it is the furthest from target), the name 13px/800 and <code>used / target</code> 12.5px <code>#6e727b</code>.</p>
+<p><strong>KPI row.</strong> A 1px ink rule on top, four cells divided by 1px <code>#e4e5e9</code>, the first flush left. Label → value → change on a subgrid so the values line up. A bad change is pink text with ▼; a good one ink with ▲.</p>
+<p><strong>Flow (Figure 1).</strong> Three columns of nodes, 11px wide (9 below 1000px, 6 below 440px): areas in ink, policies in their solid colour, statuses ink for <code>Used again</code> and <code>#8a8e97</code> for the rest. Bands are cubic curves in the policy's light step with <code>mix-blend-mode: multiply</code> where they overlap. Bands to <code>Not started</code> and <code>Not enrolled</code> are grey <code>#d9dbe0</code> at 75%, and pink <code>#fbd0e1</code> with a <code>#e00f68</code> node segment where that policy keeps under 85% of the step before (first use ÷ enrolled, enrolled ÷ applied). Labels: column heads (13px/800) with the applicant total; area names left of their nodes with their applicants; policy names right of their nodes with their applicants; each status with its total and share, and the pink policy and value beside it (<code>Not started 164K · Walk 98K</code>). Below 720px policy names shorten (Transit, Walk, Care); below 440px values stay in the tooltip.</p>
+<p><strong>Area rows (Figure 2).</strong> One row per area, furthest from target first: name and share on the left (share in Anton, pink when below the month's plan), a <code>#e3e5e9</code> bar for the whole area, the three policies as 8px dots with a 2.5px white ring on the same 0–110% scale, the target as a solid 1.5px ink line labelled <code>Target</code>. Only the furthest dot gets its name and value, in pink text.</p>
+<p><strong>Age bars (Figure 3).</strong> Three small groups of columns on one scale, one per policy; only each policy's largest column is solid (with its value in Anton), the rest light. The share the title names sits above in the policy's text colour.</p>
+<p><strong>Waterfall (Figure 4).</strong> Still to go (<code>#8a8e97</code>) → December at last month's pace (<code>#d9dbe0</code>) → each action in its policy's solid colour, labelled with the policy's dot and name → the shortfall as a <code>#fbd0e1</code> box with a 2px <code>#e00f68</code> edge (or <code>Over</code> in ink). 1px <code>#b3b6bd</code> connectors. First and last values in Anton.</p>
+<p><strong>Table 1.</strong> No vertical rules, no zebra, no filled cells. Rows 52px, 1px <code>#e4e5e9</code> rules, a 1px ink rule under the head and above the total. Users as a number with a <code>#b3b6bd</code> bar that scales with the column; share of target 16px/800; values below plan in pink text; spending with its gap to plan in points. A one-line note under the table says what pink means.</p>
+<p><strong>Tooltip.</strong> White, 1px <code>#cfd1d6</code>, 3px corners, a soft shadow; head 14px/800, then rows of a colour key, value (800) and label; a miss in pink text.</p>
+<p><strong>Buttons.</strong> 2px corners, 42px tall; secondary 1px ink border on white; the one primary button yellow <code>#fabf13</code> with ink text. Focus is a 2px ink ring inside a 5px yellow ring.</p>
+<h2 id="charts">Charts</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Will we reach the year-end target, and who is behind?</td>
+<td>Headline + monument with the target bar by policy</td>
+</tr>
+<tr>
+<td>Is this month on plan?</td>
+<td>KPI row with the change against plan or target</td>
+</tr>
+<tr>
+<td>Where do applicants come from and where do they stop?</td>
+<td>Flow: area → policy → status</td>
+</tr>
+<tr>
+<td>Which area is furthest from its target, and which policy there?</td>
+<td>Area rows, furthest first, policies as dots</td>
+</tr>
+<tr>
+<td>Who uses each policy?</td>
+<td>Age columns, the largest solid</td>
+</tr>
+<tr>
+<td>How does the rest of the target get closed?</td>
+<td>Waterfall from what is still to go</td>
+</tr>
+<tr>
+<td>The detail by area, with spending</td>
+<td>Table with bars</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A title states the finding ('84K are waiting for a Child Care place'), never the chart type.</li>
+<li>Bars start at zero; dots and bars share one scale per view. Never a dual axis, pie, donut, gauge or 3D.</li>
+<li>A flow is for data that gathers and splits. If every band runs straight from one step to the next, draw bars instead.</li>
+<li>Do not repeat a figure's numbers in the table beside it beyond what the table is for (the detail and spending).</li>
+</ul>
+<h2 id="depth--elevation">Depth &amp; Elevation</h2>
+<p>Flat. No cards, no shadows, no gradients. Depth comes from the rules: 2px ink under the header and above sections, 1px ink above figures, hairlines in tables. The tooltip is the only element with a shadow.</p>
+<h2 id="interaction--motion">Interaction &amp; Motion</h2>
+<ul>
+<li>One filter: the policy tabs, kept in the URL (<code>?policy=transit|walk|care</code>), with <code>?lang=en|ko</code>. Every card follows it; arrow keys move between tabs.</li>
+<li>Every view has a tooltip on hover and focus, arrow-key and Home/End control with Esc to leave, a polite live region that reads the item, and a visually hidden data table. In the flow, focusing a node keeps its bands and fades the rest to 22%.</li>
+<li>Motion, eased <code>cubic-bezier(.2,.7,.2,1)</code>, under 1.2s, never repeating: bars grow from the axis (0.6s, 30–60ms apart); dots pop (0.45s); flow bands fade in column by column (0.4s, 0.22s apart).</li>
+<li><code>prefers-reduced-motion</code> shows the final state at once.</li>
+</ul>
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>Text ≥ 4.5:1: ink 12.7:1, body 8.9:1, muted 4.8:1, pink text 5.3:1, policy text steps <code>#0b6bd0</code> 5.2:1, <code>#007d44</code> 5.2:1, <code>#9a5a00</code> 5.5:1.</li>
+<li>Good and bad are never colour alone: ▲ ▼ and the words (<code>below the plan</code>, <code>short</code>).</li>
+<li>A policy is always named next to its colour; the light steps never stand alone.</li>
+<li>Each view's container is focusable with a label that states the finding; the hidden table carries the same values.</li>
+</ul>
+<h2 id="responsive-behavior">Responsive Behavior</h2>
+<table>
+<thead>
+<tr>
+<th>Width</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 1360px</td>
+<td>First screen 7 | 5, KPI row of four</td>
+</tr>
+<tr>
+<td>1200–1359px</td>
+<td>Smaller monument and headline</td>
+</tr>
+<tr>
+<td>1024–1199px</td>
+<td>KPI row 2 × 2</td>
+</tr>
+<tr>
+<td>900–1023px</td>
+<td>One column: headline, monument, KPIs; sections stack</td>
+</tr>
+<tr>
+<td>640–899px</td>
+<td>Figure 1 policy names shorten</td>
+</tr>
+<tr>
+<td>&lt; 640px</td>
+<td>Table 1 drops three columns; Figure 1 labels only statuses with values</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing overflows or overlaps at 390px.</p>
+<h2 id="tool-mapping">Tool Mapping</h2>
+<p><strong>Tableau.</strong> Paste the palettes from <code>seoul.tps</code> into <code>Preferences.tps</code>. Dashboard <code>#ffffff</code>, sheets on white with no borders, a 1px ink line above each sheet title. Monument: a BAN in Anton (if installed) with a stacked bar of used and still to go by policy under it. Flow: a Sankey from the extension gallery or a polygon-path sheet; areas → policy → status from <code>flow.csv</code>. Area rows: a bar of the whole area with a dual mark of policy circles on the same axis (same scale), a reference line at 100%. Fonts: Tableau Book unless Wanted Sans and Anton are installed on every viewing machine and the server.</p>
+<p><strong>Power BI.</strong> Import <code>powerbi-theme.json</code> (white visuals, no border, square corners, Wanted Sans with Segoe UI fallback). Flow: a Sankey custom visual or a Deneb (Vega-Lite) visual. Waterfall: the built-in waterfall with the shortfall as the total, coloured <code>#fbd0e1</code>. Misses: conditional font colour <code>#d10c60</code> with ▼; never a coloured cell background.</p>
+<p><strong>Web.</strong> <code>tokens.css</code> gives every value as CSS variables. Draw with SVG; keep numbers as text.</p>
+<h2 id="dos-and-donts">Do's and Don'ts</h2>
+<p><strong>Do</strong></p>
+<ul>
+<li>Keep the page white with rules, not cards.</li>
+<li>Put the one big number in Anton and everything else in one heavy grotesque.</li>
+<li>Give each policy one colour, mostly in its light step; solid for what the title names.</li>
+<li>Save pink for what needs attention; good changes are ink ▲.</li>
+<li>Write the finding as the title, in plain words.</li>
+</ul>
+<p><strong>Don't</strong></p>
+<ul>
+<li>Don't paint backgrounds, table cells or zones in any colour.</li>
+<li>Don't use pink as a series, and don't use green for 'good'.</li>
+<li>Don't use the city brand's logo, pictograms (heart, exclamation mark, smile) or any recombination of them, its mascots or slogan, photos or landmark outlines, or the city's own typefaces as web fonts.</li>
+<li>Don't use real policy names, places or figures.</li>
+<li>No dual axes, pies, donuts, gauges, gradients or shadows on cards.</li>
+</ul>
+<h2 id="agent-prompt-guide">Agent Prompt Guide</h2>
+<p>Start from the prompts in <code>prompt.md</code>. Before you finish, check:</p>
+<ol>
+<li>The page is white with a 2px ink rule under the header and above each section and a 1px ink rule above each figure; no cards or filled backgrounds.</li>
+<li>One big number in Anton with a target bar by policy (solid used, light still to go); KPI values in Anton, all other text in Wanted Sans.</li>
+<li>Each policy has one colour on every view; pink appears only for what needs attention and never names a policy; good is ink ▲.</li>
+<li>Titles state findings; every view has a figure number, title, subtitle and keys.</li>
+<li>The flow (if any) gathers and splits; stopped bands are grey, pink only past the threshold, with the policy and value named.</li>
+<li>Numbers follow "Numbers, Dates &amp; Units" in both languages.</li>
+<li>Text contrast ≥ 4.5:1; good and bad never rely on colour alone.</li>
+<li>Every view has a tooltip, keyboard control and a hidden data table; nothing overlaps at 390px.</li>
+<li>No city logo, pictogram, mascot, slogan, photo, landmark, own typeface, or real name or number.</li>
+</ol>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Vizney Styles · © 2026 <a href="https://www.vizney.com/" data-href="blog" target="_blank" rel="noopener">Vizney</a></span>
+    <span><span data-i18n="footFont">Font VZ Sans (subset of Spoqa Han Sans Neo)</span> · <a href="/OFL.txt">SIL Open Font License</a></span>
+    <nav aria-label="Footer" data-i18n-aria="footAria">
+      <a href="https://www.vizney.com/" data-href="blog" target="_blank" rel="noopener" data-i18n="footBlog">Blog</a>
+      <a href="https://www.vizney.com/contact-us/" data-href="contact" target="_blank" rel="noopener" data-i18n="navContact">Contact</a>
+      <a href="https://blocks.vizney.com/" target="_blank" rel="noopener">Vizney Blocks</a>
+      <a href="https://github.com/yehwanhwang/vizney-styles" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // The site's header, tabs and footer around a spec page. The spec itself is English; ?lang=ko switches the
+  // chrome (labels and Vizney links) like the other site pages. Same code as index.html / 404.html.
+  var STR = { "ko": {"skip": "본문으로 건너뛰기", "navStyles": "카탈로그", "navCustom": "우리 회사", "navRequest": "브랜드 요청", "navContact": "문의", "globeTitle": "Switch to English", "ghSearch": "Vizney 검색", "ghMenu": "메뉴", "ghMore": "더 보기", "tabsAria": "Vizney Styles 메뉴", "footFont": "글꼴 VZ Sans(Spoqa Han Sans Neo 부분 글꼴)", "footAria": "바닥글", "footBlog": "블로그"}, "en": {"skip": "Skip to content", "navStyles": "Catalog", "navCustom": "Your company", "navRequest": "Request a brand", "navContact": "Contact", "globeTitle": "한글로 보기", "ghSearch": "Search Vizney", "ghMenu": "Main Menu", "ghMore": "More", "tabsAria": "Vizney Styles menu", "footFont": "Font VZ Sans (subset of Spoqa Han Sans Neo)", "footAria": "Footer", "footBlog": "Blog"} };
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let params;
+  try { params = new URLSearchParams(location.search); } catch (e) { params = new URLSearchParams(''); }
+  const state = { lang: params.get('lang') === 'ko' ? 'ko' : 'en' };
+  const S = () => STR[state.lang];
+  const PAGE = 'spec';
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  // The Vizney header's menu, as on the blog (the same addresses on Vizney Blocks). Labels are English in both languages.
+  const VZ = {
+    ko: { home: 'https://kr.vizney.com/', 'chart-guide': 'https://kr.vizney.com/chart-guide/', blocks: 'https://blocks.vizney.com/ko/', styles: 'https://styles.vizney.com/?lang=ko', tips: 'https://kr.vizney.com/tips/', kb: 'https://kr.vizney.com/kb/', contact: 'https://kr.vizney.com/contact-us/', search: 'https://kr.vizney.com/#/search' },
+    en: { home: 'https://www.vizney.com/', 'chart-guide': 'https://www.vizney.com/chart-guide/', blocks: 'https://blocks.vizney.com/', styles: 'https://styles.vizney.com/', tips: 'https://www.vizney.com/tips/', kb: 'https://www.vizney.com/kb/', contact: 'https://www.vizney.com/contact-us/', search: 'https://www.vizney.com/#/search' }
+  };
+  function href(key) {
+    const L = state.lang;
+    const [kind, name] = key.split(':');
+    if (kind === 'home') return '/' + (L === 'ko' ? '?lang=ko' : '') + (name ? '#' + name : '');
+    if (kind === 'contact') return BLOG[L] + 'contact-us/';
+    if (kind === 'blog') return BLOG[L];
+    if (kind === 'v') return VZ[L][name];
+    if (kind === 'lang') {
+      try {
+        const u = new URL(location.href);
+        if (L === 'en') u.searchParams.set('lang', 'ko'); else u.searchParams.delete('lang');
+        return u.pathname + u.search + u.hash;
+      } catch (e) { return L === 'en' ? '?lang=ko' : '?'; }
+    }
+    return '#';
+  }
+  function applyLang() {
+    const s = S();
+    $$('[data-i18n]').forEach(el => { const v = s[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    $$('[data-i18n-aria]').forEach(el => { const v = s[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
+    $$('[data-href]').forEach(a => { a.href = href(a.dataset.href); });
+    applyHeader();
+  }
+  function setLang(L) {
+    if (L === state.lang) return;
+    state.lang = L;
+    applyLang();
+    try {
+      const u = new URL(location.href);
+      if (L === 'ko') u.searchParams.set('lang', 'ko'); else u.searchParams.delete('lang');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* the page still switches */ }
+  }
+  /* ---------- Vizney header: menu overflow, burger, globe; the site's tabs ---------- */
+  const PHONE = window.matchMedia('(max-width:767px)');
+  const ghMenu = $('.gh-menu'), ghNav = $('.gh-nav');
+  const GH_ITEMS = $$('li', ghNav);
+  const MORE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.333 16c0-1.473 1.194-2.667 2.667-2.667v0c1.473 0 2.667 1.194 2.667 2.667v0c0 1.473-1.194 2.667-2.667 2.667v0c-1.473 0-2.667-1.194-2.667-2.667v0zM13.333 16c0-1.473 1.194-2.667 2.667-2.667v0c1.473 0 2.667 1.194 2.667 2.667v0c0 1.473-1.194 2.667-2.667 2.667v0c-1.473 0-2.667-1.194-2.667-2.667v0zM5.333 16c0-1.473 1.194-2.667 2.667-2.667v0c1.473 0 2.667 1.194 2.667 2.667v0c0 1.473-1.194 2.667-2.667 2.667v0c-1.473 0-2.667-1.194-2.667-2.667v0z"/></svg>';
+  let ghMoreEl = null;
+
+  function closeMore() {
+    if (!ghMoreEl || !ghMoreEl.classList.contains('is-open')) return;
+    ghMoreEl.classList.remove('is-open');
+    $('.gh-more__toggle', ghMoreEl).setAttribute('aria-expanded', 'false');
+  }
+  // As on the blog (Casper): items that do not fit one line move, from the end, under a '…' toggle.
+  function layoutMenu() {
+    ghMoreEl = null;
+    ghNav.replaceChildren(...GH_ITEMS);
+    GH_ITEMS.forEach((li, i) => { li.style.transitionDelay = PHONE.matches ? (0.03 * (i + 1)) + 's' : ''; });
+    if (PHONE.matches) return;
+    const sub = [];
+    while (ghNav.offsetWidth + 64 > ghMenu.offsetWidth && ghNav.lastElementChild) {
+      sub.unshift(ghNav.lastElementChild);
+      ghNav.lastElementChild.remove();
+    }
+    if (!sub.length) return;
+    const li = document.createElement('li');
+    li.className = 'gh-more';
+    li.innerHTML = '<button class="gh-more__toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-label="' + esc(S().ghMore) + '">' + MORE_SVG + '</button><ul class="gh-dropdown"></ul>';
+    $('.gh-dropdown', li).append(...sub);
+    ghNav.append(li);
+    ghMoreEl = li;
+  }
+  document.addEventListener('click', e => {
+    if (!ghMoreEl) return;
+    const toggle = $('.gh-more__toggle', ghMoreEl);
+    if (ghMoreEl.classList.contains('is-open')) closeMore();
+    else if (toggle.contains(e.target)) { ghMoreEl.classList.add('is-open'); toggle.setAttribute('aria-expanded', 'true'); }
+  });
+
+  const burger = $('.gh-burger');
+  function setMenuOpen(open) {
+    document.body.classList.toggle('gh-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  burger.addEventListener('click', () => setMenuOpen(!document.body.classList.contains('gh-open')));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (ghMoreEl && ghMoreEl.classList.contains('is-open')) { closeMore(); $('.gh-more__toggle', ghMoreEl).focus(); }
+    else if (document.body.classList.contains('gh-open')) { setMenuOpen(false); burger.focus(); }
+  });
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (!PHONE.matches) setMenuOpen(false); layoutMenu(); }, 1);
+  });
+
+  // The globe opens this page in the other language; here it switches in place, keeping the address right.
+  $$('.gh-globe').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setLang(state.lang === 'ko' ? 'en' : 'ko');
+  }));
+
+  // Tabs: on the home page the tab follows the section in view; elsewhere none is current.
+  const TAB_SECTIONS = PAGE === 'home' ? ['custom', 'styles'].map(id => [id, document.getElementById(id)]) : [];
+  function markTab() {
+    if (PAGE !== 'home') return;
+    const line = $('.tabs').getBoundingClientRect().bottom + 8;
+    let cur = 'top';
+    for (const [id, el] of TAB_SECTIONS) {
+      const sec = el && (el.closest('section') || el);
+      if (sec && sec.getBoundingClientRect().top <= line) { cur = id; break; }
+    }
+    $$('.tabs [data-tab]').forEach(a => { if (a.dataset.tab === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  }
+  let tabFrame = 0;
+  window.addEventListener('scroll', () => { if (!tabFrame) tabFrame = requestAnimationFrame(() => { tabFrame = 0; markTab(); }); }, { passive: true });
+  markTab();
+
+  function applyHeader() {
+    const s = S();
+    $$('.gh-globe').forEach(a => { a.title = s.globeTitle; a.setAttribute('aria-label', s.globeTitle); });
+    $$('.gh-search').forEach(a => { a.title = s.ghSearch; });
+    layoutMenu();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutMenu);
+  window.addEventListener('load', layoutMenu);
+  applyLang();
+})();
+</script>
+</body>
+</html>
