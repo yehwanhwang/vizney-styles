@@ -1,0 +1,69 @@
+/* Seoul style — Civic, Flow, Bright · VIZNEY STYLES · 11
+   Generated from tokens.json by tools/package.py; edit the JSON, not this file. */
+:root{
+  --canvas:#ffffff; /* the page and every figure; no cards, no painted backgrounds */
+  --ink:#30333a; /* headline, numerals, titles, the 2px rule under the header and above each section, the 1px rule above each figure, the selected tab's 3px underline, the 100% target line */
+  --body:#464a52; /* body text and table cells */
+  --muted:#6e727b; /* labels, subtitles, axis text, notes (4.8:1) */
+  --text-2:#6e727b; /* secondary text (the same as muted) */
+  --line:#cfd1d6; /* tab and window borders */
+  --hair:#e4e5e9; /* grid lines and table rules */
+  --soft:#f4f5f7; /* hover on tabs */
+  --panel:#f7f8fa; /* the package and code panes of the workbench */
+  --yellow:#fabf13; /* UI only: the primary button and the outer focus ring. The brand yellow value; never a data colour */
+  --focus:#30333a; /* 2px focus ring inside a 5px yellow ring */
+  --pink:#e00f68; /* attention only: the headline's key phrase, the December shortfall, the stopped flows in Figure 1 that fall under 85% of the step before, values below the November plan, ▼. Text #d10c60, light #fbd0e1 */
+  --pink-text:#d10c60; /* pink for text: ▼ changes, values below plan, the named stopped flows (5.3:1) */
+  --pink-light:#fbd0e1; /* the light pink of a stopped flow under 85% and of the shortfall box */
+  --row-hover:#fff7da; /* table row hover */
+  --cat-1:#0f7bea; /* Transit Pass (blue) */
+  --cat-1-text:#0b6bd0; /* Transit Pass (blue) for labels and text */
+  --cat-2:#00c97a; /* Walk Rewards (green) */
+  --cat-2-text:#007d44; /* Walk Rewards (green) for labels and text */
+  --cat-3:#ee9500; /* Child Care (Morning Yellow) */
+  --cat-3-text:#9a5a00; /* Child Care (Morning Yellow) for labels and text */
+  --cat-other:#e3e5e9;
+  --comparison:#8a8e97;
+  --mark-area-bar:#e3e5e9;
+  --mark-table-bar:#b3b6bd;
+  --mark-target:#30333a;
+  --mark-stopped:#d9dbe0;
+  --mark-stopped-node:#8a8e97;
+  --mark-shortfall:#fbd0e1;
+  --mark-shortfall-edge:#e00f68;
+  --mark-connector:#b3b6bd;
+  --mark-row-hover:#fff7da;
+  --mark-light-transit:#b7d7f9;
+  --mark-light-walk:#b3efd7;
+  --mark-light-care:#fadfb3;
+  --seq-1:#87b7f1;
+  --seq-2:#5a9deb;
+  --seq-3:#2f80e0;
+  --seq-4:#1266c4;
+  --seq-5:#0b4c98;
+  --div-1:#b20a52;
+  --div-2:#dc4a86;
+  --div-3:#ee8fb5;
+  --div-4:#e4e5e9;
+  --div-5:#86b6f0;
+  --div-6:#3f8ae4;
+  --div-7:#0b56ac;
+  --font-sans:'Wanted Sans Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Anton',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'SFMono-Regular',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --radius-bar:0;
+  --radius-tab:2px;
+  --radius-button:2px;
+  --radius-tooltip:3px;
+  --radius-window:3px;
+  --radius-dot:50%;
+  --space-page:32px;
+  --space-page-mid:24px;
+  --space-page-phone:16px;
+  --space-gap:28px;
+  --space-section:76px;
+  --space-figure:12px;
+  --space-table-row:52px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html[lang="ko"]{--font-sans:'Wanted Sans Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--font-display:'Anton',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}

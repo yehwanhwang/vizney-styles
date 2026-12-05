@@ -79,6 +79,14 @@
       "words": "Technical, Exploded View, Clean",
       "words_ko": "테크니컬, 분해도, 말끔함",
       "sample": "https://styles.vizney.com/dyson/"
+    },
+    {
+      "number": 11,
+      "slug": "seoul",
+      "name": "Seoul style",
+      "words": "Civic, Flow, Bright",
+      "words_ko": "시정, 흐름, 산뜻함",
+      "sample": "https://styles.vizney.com/seoul/"
     }
   ]
 }
