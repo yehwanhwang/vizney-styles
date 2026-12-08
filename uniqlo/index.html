@@ -47,6 +47,7 @@
   .seg button:hover{color:var(--ink)}
   .seg button[aria-selected="true"]{color:var(--ink);font-weight:800}
   .seg button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  .lang{margin-left:auto}
   .co-r{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
   .co-r b{font-weight:700;color:var(--ink)}
   .lang{display:flex;align-items:center;font-family:var(--num);font-size:14px;letter-spacing:.04em}
@@ -58,7 +59,47 @@
   h1{margin-top:20px;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--ink);max-width:50em;text-wrap:balance}
   html[lang="ko"] h1{font-size:29px;letter-spacing:-.03em;max-width:36em}
   h1 em{font-style:normal;color:var(--red)}
-  .hero{display:grid;grid-template-columns:470px minmax(0,1fr);gap:var(--gap) 56px;margin-top:20px;align-items:stretch}
+  /* 맨 위 띠: uniqlo.com 머리 위의 가는 빨간 안내 띠. 보고서 이름과 기간한정가격의 끝날만 */
+  .strip{background:var(--red-d);color:#fff;font-size:13px;line-height:1.3}
+  .strip .wrap{display:flex;align-items:center;gap:4px 24px;min-height:32px;flex-wrap:wrap}
+  .strip b{font-weight:700}
+  .strip .strip-r{margin-left:auto;font-weight:700}
+  /* KPI: 가격처럼 세운 큰 숫자 셋. 줄자는 사이즈(그림 3)에만 쓴다 */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:22px}
+  .kp-row{display:flex;flex-wrap:wrap;gap:16px 0;padding:16px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kp{padding:0 44px;min-width:0}
+  .kp:first-child{padding-left:0}
+  .kp + .kp{border-left:1px solid var(--hair)}
+  .kp-top{display:flex;align-items:flex-end;gap:16px;margin-top:6px}
+  .kp-d{font-family:var(--num);font-size:14px;font-weight:500;line-height:1.35;color:var(--mute);white-space:nowrap}
+  html[lang="ko"] .kp-d{font-family:var(--font);font-size:13px}
+  .kp-d b{font-family:var(--num);font-weight:700;color:var(--ink)}
+  .kp-d .bad b{color:var(--red)}
+  /* 그림 5: 상품 목록. uniqlo.com 목록 칸의 순서(그림 → 색 칩 → 부문·사이즈 → 이름 → 가격 → 평점 자리)를 그대로 */
+  .pg{display:grid;grid-template-columns:repeat(var(--pc,4),minmax(0,1fr));gap:34px 24px;margin-top:14px;outline-offset:6px}
+  .pt{position:relative;display:flex;flex-direction:column;min-width:0}
+  .pt-img{position:relative;height:178px;background:#f4f4f4}
+  .pt-img svg{position:absolute;left:0;top:0;display:block}
+  .pt.on .pt-img{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .pt-sw{display:flex;flex-wrap:nowrap;gap:6px;height:15px;margin-top:11px;overflow:hidden}
+  .pt-sw li{position:relative;flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+  .pt-sw li.out{background:#fff;box-shadow:inset 0 0 0 1px var(--off)}
+  .pt-sw li.out::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;margin-left:-.75px;background:var(--red);transform:rotate(45deg)}
+  .pt-t{margin-top:9px;font-family:var(--num);font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--mute)}
+  .pt-n{margin-top:2px;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+  .pt-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;margin-top:4px}
+  .pt-p b{font-family:var(--num);font-size:23px;font-weight:700;color:var(--red);letter-spacing:-.005em}
+  .pt-p b sup{font-size:.52em;vertical-align:top;position:relative;top:.14em}
+  .pt-p s{font-family:var(--num);font-size:13px;color:var(--mute)}
+  .pt-p .pt-u{font-size:12px;font-weight:700;color:var(--red)}
+  .pt-m{margin-top:4px;font-size:13px;color:var(--mute)}
+  .pt-m b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink)}
+  .pt-m b.bad{color:var(--red)}
+  .pt-a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--hair);font-size:13px;color:var(--mute)}
+  .pt-a b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink)}
+  .pt-a b.bad{color:var(--red)}
+  .pt-act{font-style:normal;font-weight:600;color:var(--mute);white-space:nowrap}
+  .pt-act.on{padding:2px 9px;border:1px solid var(--ink);font-weight:700;color:var(--ink)}
   .tp-col{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
   .tp-l{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
   html[lang="ko"] .tp-l{font-size:13px;letter-spacing:0;font-weight:600}
@@ -98,8 +139,7 @@
   .note{margin-top:8px;font-size:12.5px;color:var(--mute)}
   #f1Plot{min-height:292px}
   #f2Plot{min-height:150px;flex:none;height:150px}
-  #f3Plot,#f4Plot{min-height:330px}
-  #f5Plot{min-height:380px}
+  #f3Plot,#f4Plot{min-height:400px}
   .f2h{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
   .f2h h3{margin:0}
   .f2h .sub{margin:0 0 0 auto}
@@ -114,33 +154,6 @@
 
   /* ---------- 표 1: 기간한정 품목. 내린 값만 빨강, 정가는 취소선 ---------- */
   .tb{position:relative;flex:1;margin-top:12px;outline-offset:4px}
-  .t1{width:100%;border-collapse:collapse;font-size:13.5px;color:var(--body)}
-  .t1 th{padding:0 8px 7px;font-family:var(--num);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:right;white-space:nowrap;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
-  html[lang="ko"] .t1 th{font-family:var(--font);font-size:12px;letter-spacing:0;font-weight:600}
-  .t1 th:first-child{text-align:left;padding-left:0}
-  .t1 td{padding:7px 8px;height:54px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap;vertical-align:middle}
-  .t1 td:first-child{padding-left:0;text-align:left;white-space:normal}
-  .t1 td:last-child,.t1 th:last-child{padding-right:0}
-  .t1 tbody tr.on td{border-bottom-color:var(--ink)}
-  .t1 .it-t{display:block;white-space:nowrap;font-family:var(--num);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--mute)}
-  .t1 .it-n{display:block;font-size:14px;font-weight:700;line-height:1.25;color:var(--ink)}
-  .t1 .pr b{font-family:var(--num);font-size:21px;font-weight:700;color:var(--red);letter-spacing:-.005em}
-  .t1 .pr b sup{font-size:.55em;vertical-align:top;position:relative;top:.12em}
-  .t1 .pr s{display:block;font-family:var(--num);font-size:12.5px;color:var(--mute)}
-  .t1 th.tu,.t1 td.tu{text-align:left}
-  .t1 th.tu{width:20%}
-  .t1 th:first-child{width:32%}
-  .t1 .u{display:flex;align-items:center;gap:9px}
-  .t1 .u b{min-width:3.1em;text-align:right;font-family:var(--num);font-size:16px;font-weight:700;color:var(--ink)}
-  .t1 .u .ub{position:relative;display:block;flex:1 1 60px;min-width:44px;height:12px;background:var(--soft)}
-  .t1 .u .ub i{position:absolute;left:0;top:0;bottom:0;background:var(--grey2)}
-  .t1 .u .ub i.top{background:var(--ink)}
-  .t1 .u .ub em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.4px dashed var(--ink)}
-  .t1 .nb{font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink)}
-  .t1 .bad{color:var(--red);font-weight:700}
-  @media (min-width:1360px){.t1 .it-n{white-space:nowrap}.t1 .u .ub{flex-basis:40px}}
-  .t1 .act{font-size:13px;font-weight:500;color:var(--mute)}
-  .t1 .act.bad{font-weight:700;color:var(--ink)}
 
   /* ---------- 툴팁 ---------- */
   .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:190px;max-width:320px;background:#fff;color:var(--body);border:1px solid var(--line);border-radius:3px;padding:10px 13px 11px;box-shadow:0 6px 22px rgba(30,33,40,.14);opacity:0;transition:opacity .12s ease}
@@ -296,23 +309,17 @@
   /* ---------- 반응형 ---------- */
   @media (max-width:1359px){
     :root{--pad:24px}
-    .hero{grid-template-columns:420px minmax(0,1fr);column-gap:44px}
+    .kp{padding:0 32px}
     .row{column-gap:44px}
     .tp-v{font-size:46px}
     .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
     .r75{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
-    .t1 th:nth-child(5),.t1 td:nth-child(5){display:none}
-    .t1 th:first-child{width:34%}
   }
   @media (max-width:1199px){
-    .hero{grid-template-columns:360px minmax(0,1fr);column-gap:36px}
     .row{column-gap:36px}
     .tp-v{font-size:42px}
     .tp-top{gap:10px}
     .r75{grid-template-columns:minmax(0,1fr)}
-    .t1 th:nth-child(5),.t1 td:nth-child(5){display:table-cell}
-    .t1 th:first-child{width:30%}
-    #f5Plot{flex:none;height:380px}
     .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .side{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
     .side-h{grid-column:1 / -1}
@@ -325,7 +332,8 @@
     .lang{order:3}
     .seg{order:4;flex:1 1 100%;gap:24px;overflow-x:auto;scrollbar-width:none}
     .seg button{min-height:44px}
-    .hero{grid-template-columns:minmax(0,1fr)}
+    .pg{--pc:2!important}
+    .kp{padding:0 24px}
     .tp-col{flex-direction:row;flex-wrap:wrap;gap:10px 28px}
     .tp-col > .tp{flex:1 1 0;min-width:0}
     .tp-k{flex:1 1 100%;margin-top:0}
@@ -352,16 +360,17 @@
     .seg{gap:20px}
     .seg button{font-size:14.5px}
     h1,html[lang="ko"] h1{font-size:23px}
+    .kp-row{flex-direction:column;gap:14px}
+    .kp{padding:0}
+    .kp + .kp{border-left:0;border-top:1px solid var(--hair);padding-top:12px}
+    .pg{--pc:1!important}
+    .strip .strip-r{margin-left:0}
     .tp-col{flex-direction:column;flex-wrap:nowrap;gap:18px}
     .tp-k{flex:none}
     .tp-top{flex-direction:row;align-items:flex-end;gap:14px}
     .fig h3{font-size:18px}
     .sh h2{font-size:22px}
     .sh .no{font-size:22px}
-    .t1 th:nth-child(4),.t1 td:nth-child(4),.t1 th:nth-child(5),.t1 td:nth-child(5),.t1 th:nth-child(6),.t1 td:nth-child(6){display:none}
-    .t1 .u .ub{display:none}
-    .t1 th.tu{width:auto}
-    .t1 .pr b{font-size:18px}
     .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
     .modes button{padding:0 8px;font-size:12.5px}
     .foot .wrap{flex-direction:column;align-items:flex-start}
@@ -369,18 +378,18 @@
 </style>
 </head>
 <body>
+<div class="strip"><div class="wrap"><span><b data-i18n="report"></b> · <span data-i18n="when"></span></span><span class="strip-r" data-i18n="stripR"></span></div></div>
 <header class="top">
   <div class="wrap hd">
     <span class="co-n">VIZNEY APPAREL</span>
     <div class="seg" id="deptSeg" role="tablist"></div>
-    <span class="co-r"><b data-i18n="report"></b> · <span data-i18n="when"></span></span>
     <div class="lang" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
   </div>
 </header>
 <main class="wrap" id="panel" role="tabpanel">
   <h1 id="h1"></h1>
   <section class="hero" aria-label="This week">
-    <div class="tp-col" id="tapes"></div>
+    <div class="kp-row" id="kpis"></div>
     <figure class="fig" id="f1" aria-labelledby="f1T">
       <p class="fn" data-i18n="f1.n"></p><h3 id="f1T"></h3><p class="sub" id="f1S"></p>
       <div class="plot" id="f1Plot" tabindex="0"></div><div class="sr-only" id="f1Sr"></div>
@@ -415,16 +424,11 @@
 
   <section class="sec" id="s2" aria-labelledby="s2T">
     <div class="sh"><span class="no">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
-    <div class="row r75">
+    <div class="row r1">
       <figure class="fig" id="f5" aria-labelledby="f5T">
         <p class="fn" data-i18n="f5.n"></p><h3 id="f5T"></h3><p class="sub" id="f5S"></p><ul class="key" id="f5K"></ul>
-        <div class="plot" id="f5Plot" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
-        <div class="tip" aria-hidden="true"></div>
-      </figure>
-      <figure class="fig" id="t1" aria-labelledby="t1T">
-        <p class="fn" data-i18n="t1.n"></p><h3 id="t1T"></h3><p class="sub" id="t1S"></p>
-        <div class="tb" id="t1Box" tabindex="0"></div>
-        <p class="note" id="t1N"></p>
+        <div class="pg" id="pgrid" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
+        <p class="note" id="f5N"></p>
         <div class="tip" aria-hidden="true"></div>
       </figure>
     </div>
@@ -510,7 +514,7 @@
      부문 넷(여성 · 남성 · 키즈 · 베이비). 판매량은 100장 단위 정수라 합계가 그대로 맞는다.
      Python(gen.py)으로 만들고 부문 필터의 모든 선택지에서 검산했다: 품목군 합 = 가격대 합, 매출 = 가격 × 판매량,
      재킷의 색상 합 = 사이즈 합 = 기간한정 품목의 판매량, 시즌 10주차 = 이번 주. 실제 회사의 제품 · 가격 · 숫자는 쓰지 않았다. */
-  const DATA = {"depts":[{"id":"W","en":"Women","ko":"여성","tab":"WOMEN","range":"XS-XXL"},{"id":"M","en":"Men","ko":"남성","tab":"MEN","range":"XS-3XL"},{"id":"K","en":"Kids","ko":"키즈","tab":"KIDS","range":"3-13Y"},{"id":"B","en":"Baby","ko":"베이비","tab":"BABY","range":"60-110"}],"lines":[{"id":"FL","en":"Fleece","ko":"플리스"},{"id":"TH","en":"Thermal innerwear","ko":"보온 내의"},{"id":"KN","en":"Knitwear","ko":"니트"},{"id":"OU","en":"Outerwear","ko":"아우터"},{"id":"BO","en":"Bottoms","ko":"하의"},{"id":"TO","en":"Tops","ko":"상의"},{"id":"LO","en":"Loungewear","ko":"라운지웨어"},{"id":"AC","en":"Accessories","ko":"잡화"}],"prices":[5.9,9.9,14.9,19.9,24.9,29.9,39.9,49.9,59.9,79.9,99.9,149.9],"prod":[{"id":"FJ","line":"FL","en":"Fleece full-zip jacket","ko":"플리스 풀집 재킷"},{"id":"TC","line":"TH","en":"Thermal crew neck T","ko":"보온 크루넥 T"},{"id":"DV","line":"OU","en":"Light down vest","ko":"라이트 다운 베스트"},{"id":"MS","line":"KN","en":"Merino crew neck sweater","ko":"메리노 크루넥 스웨터"},{"id":"WP","line":"BO","en":"Warm-lined pants","ko":"기모 안감 팬츠"},{"id":"FS","line":"TO","en":"Flannel checked shirt","ko":"플란넬 체크 셔츠"}],"colors":[{"no":"02","en":"OFF WHITE","ko":"오프 화이트","hex":"#ece8dd"},{"no":"04","en":"LIGHT GRAY","ko":"라이트 그레이","hex":"#cfcfcf"},{"no":"06","en":"GRAY","ko":"그레이","hex":"#959595"},{"no":"07","en":"DARK GRAY","ko":"다크 그레이","hex":"#5a5c60"},{"no":"10","en":"BLACK","ko":"블랙","hex":"#2e3034"},{"no":"13","en":"PINK","ko":"핑크","hex":"#eeb6c3"},{"no":"16","en":"RED","ko":"레드","hex":"#c9423d"},{"no":"19","en":"WINE","ko":"와인","hex":"#7d2a37"},{"no":"25","en":"ORANGE","ko":"오렌지","hex":"#e08a4a"},{"no":"30","en":"BEIGE","ko":"베이지","hex":"#d8c3a1"},{"no":"35","en":"BROWN","ko":"브라운","hex":"#74543f"},{"no":"41","en":"YELLOW","ko":"옐로","hex":"#e9c552"},{"no":"52","en":"GREEN","ko":"그린","hex":"#4d8259"},{"no":"56","en":"OLIVE","ko":"올리브","hex":"#666d45"},{"no":"60","en":"LIGHT BLUE","ko":"라이트 블루","hex":"#a3c6e6"},{"no":"64","en":"BLUE","ko":"블루","hex":"#446fb5"},{"no":"68","en":"NAVY","ko":"네이비","hex":"#2b3660"},{"no":"73","en":"PURPLE","ko":"퍼플","hex":"#75578f"}],"sizes":{"W":["XS","S","M","L","XL","XXL","3XL"],"M":["XS","S","M","L","XL","XXL","3XL"],"K":["3-4Y","5-6Y","7-8Y","9-10Y","11-12Y","13Y"],"B":["60","70","80","90","100","110"]},"target":[2,5,9,14,20,26,33,40,47,54,61,68,75,81,86,90],"dedup":0.74,"D":{"W":{"sales":36520,"salesLy":33321,"salesPlan":34323,"cust":780,"custLy":737,"custPlan":749,"lines":{"FL":{"v":2021,"plan":1677},"TH":{"v":2213,"plan":1941},"KN":{"v":1510,"plan":1416},"OU":{"v":1234,"plan":1091},"BO":{"v":1696,"plan":1793},"TO":{"v":1254,"plan":1515},"LO":{"v":835,"plan":788},"AC":{"v":1201,"plan":1144}},"ladder":{"v":[360,662,2254,1262,756,3366,1895,608,214,275,183,129],"n":[342,608,1479,1164,714,2104,1472,579,189,247,164,114],"o":[false,false,true,false,true,true,true,false,false,false,false,false]},"offers":[{"id":"481207","p":"FJ","line":"FL","price":29.9,"was":39.9,"sold":1480,"plan":1194,"normal":569,"left":250},{"id":"481344","p":"TC","line":"TH","price":14.9,"was":19.9,"sold":1310,"plan":1120,"normal":624,"left":2096},{"id":"481481","p":"DV","line":"OU","price":39.9,"was":59.9,"sold":520,"plan":430,"normal":274,"left":1248},{"id":"481618","p":"MS","line":"KN","price":29.9,"was":39.9,"sold":640,"plan":571,"normal":376,"left":1984},{"id":"481755","p":"WP","line":"BO","price":39.9,"was":49.9,"sold":430,"plan":402,"normal":307,"left":946},{"id":"481892","p":"FS","line":"TO","price":24.9,"was":29.9,"sold":262,"plan":320,"normal":238,"left":1703}],"colors":{"sold":[148,89,103,74,163,89,74,74,30,163,118,30,44,74,44,44,89,30],"left":[0,26,36,21,0,40,26,18,8,0,0,16,20,0,22,8,0,9]},"sizes":{"sold":[133,326,444,326,163,59,29],"left":[55,25,0,13,57,55,45]},"season":{"FL":{"wk":[303,364,457,564,661,728,775,883,1035,2021],"buy":11130},"TH":{"wk":[416,516,650,742,838,922,1115,1185,1310,2213],"buy":15979},"KN":{"wk":[351,460,526,642,716,891,965,1038,1201,1510],"buy":15091},"OU":{"wk":[260,350,410,485,563,672,730,821,898,1234],"buy":12594},"BO":{"wk":[479,604,674,865,969,1124,1242,1330,1564,1696],"buy":21524},"TO":{"wk":[374,482,559,714,762,883,1020,1135,1223,1254],"buy":19549},"LO":{"wk":[227,303,349,441,498,576,645,686,762,835],"buy":9676},"AC":{"wk":[345,455,517,649,728,841,886,1058,1182,1201],"buy":13793}}},"M":{"sales":31330,"salesLy":28770,"salesPlan":29810,"cust":611,"custLy":618,"custPlan":623,"lines":{"FL":{"v":1728,"plan":1399},"TH":{"v":1879,"plan":1613},"KN":{"v":1282,"plan":1200},"OU":{"v":1065,"plan":936},"BO":{"v":1507,"plan":1569},"TO":{"v":1031,"plan":1302},"LO":{"v":708,"plan":674},"AC":{"v":1075,"plan":1034}},"ladder":{"v":[323,587,1927,1086,577,2888,1680,533,179,233,154,108],"n":[312,537,1265,1001,557,1761,1290,499,157,213,142,98],"o":[false,false,true,false,true,true,true,false,false,false,false,false]},"offers":[{"id":"482207","p":"FJ","line":"FL","price":29.9,"was":39.9,"sold":1296,"plan":1020,"normal":480,"left":188},{"id":"482344","p":"TC","line":"TH","price":14.9,"was":19.9,"sold":1094,"plan":912,"normal":497,"left":1532},{"id":"482481","p":"DV","line":"OU","price":39.9,"was":59.9,"sold":468,"plan":393,"normal":260,"left":1217},{"id":"482618","p":"MS","line":"KN","price":29.9,"was":39.9,"sold":512,"plan":445,"normal":284,"left":1434},{"id":"482755","p":"WP","line":"BO","price":39.9,"was":49.9,"sold":386,"plan":351,"normal":257,"left":772},{"id":"482892","p":"FS","line":"TO","price":24.9,"was":29.9,"sold":148,"plan":251,"normal":148,"left":1332}],"colors":{"sold":[39,52,117,116,181,0,52,39,26,78,91,13,52,129,26,78,168,39],"left":[14,19,22,23,0,0,22,11,7,0,0,4,25,0,10,18,0,13]},"sizes":{"sold":[39,142,350,389,233,104,39],"left":[47,28,0,0,23,47,43]},"season":{"FL":{"wk":[242,317,391,474,502,621,641,715,864,1728],"buy":9148},"TH":{"wk":[324,416,528,618,724,855,950,1024,1164,1879],"buy":12852},"KN":{"wk":[295,385,458,528,597,717,778,916,1028,1282],"buy":12041},"OU":{"wk":[248,296,367,448,504,603,628,692,806,1065],"buy":10674},"BO":{"wk":[406,489,612,760,835,991,1041,1217,1366,1507],"buy":19217},"TO":{"wk":[306,390,490,600,673,773,876,957,1089,1031],"buy":17107},"LO":{"wk":[196,251,301,356,404,471,549,576,650,708],"buy":8749},"AC":{"wk":[311,392,474,588,658,776,818,934,1076,1075],"buy":13152}}},"K":{"sales":9643,"salesLy":9080,"salesPlan":9362,"cust":289,"custLy":277,"custPlan":284,"lines":{"FL":{"v":923,"plan":776},"TH":{"v":964,"plan":865},"KN":{"v":540,"plan":554},"OU":{"v":481,"plan":569},"BO":{"v":815,"plan":769},"TO":{"v":530,"plan":513},"LO":{"v":359,"plan":336},"AC":{"v":524,"plan":481}},"ladder":{"v":[856,1104,324,1642,420,426,98,125,83,58,0,0],"n":[792,775,292,1061,394,389,88,114,73,53,0,0],"o":[false,true,true,true,false,true,false,false,false,false,false,false]},"offers":[{"id":"483207","p":"FJ","line":"FL","price":19.9,"was":24.9,"sold":702,"plan":575,"normal":292,"left":234},{"id":"483344","p":"TC","line":"TH","price":9.9,"was":14.9,"sold":566,"plan":496,"normal":283,"left":1075},{"id":"483481","p":"DV","line":"OU","price":29.9,"was":39.9,"sold":156,"plan":200,"normal":130,"left":858},{"id":"483618","p":"MS","line":"KN","price":19.9,"was":29.9,"sold":152,"plan":141,"normal":95,"left":456},{"id":"483755","p":"WP","line":"BO","price":19.9,"was":24.9,"sold":244,"plan":220,"normal":163,"left":512},{"id":"483892","p":"FS","line":"TO","price":14.9,"was":19.9,"sold":112,"plan":107,"normal":86,"left":381}],"colors":{"sold":[35,0,49,0,85,77,92,0,42,0,0,56,49,0,56,70,70,21],"left":[19,0,31,0,0,56,0,0,13,0,0,22,35,0,24,24,0,10]},"sizes":{"sold":[84,126,155,169,112,56],"left":[70,47,12,0,47,58]},"season":{"FL":{"wk":[141,186,207,249,306,350,362,422,462,923],"buy":5082},"TH":{"wk":[177,237,287,319,374,426,498,522,621,964],"buy":7024},"KN":{"wk":[138,174,212,260,283,314,350,414,455,540],"buy":5509},"OU":{"wk":[126,159,186,242,266,310,329,373,419,481],"buy":5354},"BO":{"wk":[221,281,314,406,440,495,561,648,683,815],"buy":9927},"TO":{"wk":[162,188,246,277,337,379,422,473,499,530],"buy":8782},"LO":{"wk":[99,133,165,187,222,252,287,309,349,359],"buy":4542},"AC":{"wk":[151,195,236,286,325,356,400,431,479,524],"buy":6041}}},"B":{"sales":2733,"salesLy":2800,"salesPlan":2850,"cust":102,"custLy":107,"custPlan":108,"lines":{"FL":{"v":343,"plan":298},"TH":{"v":355,"plan":331},"KN":{"v":211,"plan":240},"OU":{"v":187,"plan":179},"BO":{"v":310,"plan":288},"TO":{"v":212,"plan":217},"LO":{"v":137,"plan":149},"AC":{"v":195,"plan":191}},"ladder":{"v":[739,220,523,225,104,37,48,32,22,0,0,0],"n":[605,171,367,190,99,34,44,30,20,0,0,0],"o":[true,true,true,true,false,false,false,false,false,false,false,false]},"offers":[{"id":"484207","p":"FJ","line":"FL","price":14.9,"was":19.9,"sold":254,"plan":215,"normal":115,"left":108},{"id":"484344","p":"TC","line":"TH","price":5.9,"was":9.9,"sold":208,"plan":191,"normal":116,"left":458},{"id":"484481","p":"DV","line":"OU","price":19.9,"was":24.9,"sold":64,"plan":60,"normal":43,"left":205},{"id":"484618","p":"MS","line":"KN","price":14.9,"was":19.9,"sold":58,"plan":68,"normal":53,"left":348},{"id":"484755","p":"WP","line":"BO","price":9.9,"was":14.9,"sold":96,"plan":86,"normal":60,"left":173},{"id":"484892","p":"FS","line":"TO","price":9.9,"was":14.9,"sold":42,"plan":40,"normal":32,"left":151}],"colors":{"sold":[36,0,20,0,0,36,18,0,0,30,0,25,15,0,33,23,0,18],"left":[16,0,17,0,0,0,9,0,0,0,0,15,10,0,13,17,0,11]},"sizes":{"sold":[20,41,66,61,41,25],"left":[32,27,0,6,16,27]},"season":{"FL":{"wk":[58,74,83,99,112,136,155,160,183,343],"buy":1922},"TH":{"wk":[68,85,110,123,142,176,193,207,223,355],"buy":2670},"KN":{"wk":[57,72,87,108,121,142,150,182,193,211],"buy":2405},"OU":{"wk":[46,61,72,88,95,109,125,146,158,187],"buy":2013},"BO":{"wk":[77,99,117,152,176,194,221,234,279,310],"buy":3873},"TO":{"wk":[60,80,99,113,132,154,159,186,211,212],"buy":3195},"LO":{"wk":[39,52,63,75,85,98,105,124,128,137],"buy":1776},"AC":{"wk":[57,68,88,101,117,136,142,166,183,195],"buy":2278}}}}};
+  const DATA = {"depts":[{"id":"W","en":"Women","ko":"여성","tab":"WOMEN","range":"XS-XXL"},{"id":"M","en":"Men","ko":"남성","tab":"MEN","range":"XS-3XL"},{"id":"K","en":"Kids","ko":"키즈","tab":"KIDS","range":"3-13Y"},{"id":"B","en":"Baby","ko":"베이비","tab":"BABY","range":"60-110"}],"lines":[{"id":"FL","en":"Fleece","ko":"플리스"},{"id":"TH","en":"Thermal innerwear","ko":"보온 내의"},{"id":"KN","en":"Knitwear","ko":"니트"},{"id":"OU","en":"Outerwear","ko":"아우터"},{"id":"BO","en":"Bottoms","ko":"하의"},{"id":"TO","en":"Tops","ko":"상의"},{"id":"LO","en":"Loungewear","ko":"라운지웨어"},{"id":"AC","en":"Accessories","ko":"잡화"}],"prices":[5.9,9.9,14.9,19.9,24.9,29.9,39.9,49.9,59.9,79.9,99.9,149.9],"prod":[{"id":"FJ","line":"FL","en":"Fleece full-zip jacket","ko":"플리스 풀집 재킷"},{"id":"TC","line":"TH","en":"Thermal crew neck T","ko":"보온 크루넥 T"},{"id":"DV","line":"OU","en":"Light down vest","ko":"라이트 다운 베스트"},{"id":"MS","line":"KN","en":"Merino crew neck sweater","ko":"메리노 크루넥 스웨터"},{"id":"WP","line":"BO","en":"Warm-lined pants","ko":"기모 안감 팬츠"},{"id":"FS","line":"TO","en":"Flannel checked shirt","ko":"플란넬 체크 셔츠"}],"colors":[{"no":"02","en":"OFF WHITE","ko":"오프 화이트","hex":"#ece8dd"},{"no":"04","en":"LIGHT GRAY","ko":"라이트 그레이","hex":"#cfcfcf"},{"no":"06","en":"GRAY","ko":"그레이","hex":"#959595"},{"no":"07","en":"DARK GRAY","ko":"다크 그레이","hex":"#5a5c60"},{"no":"10","en":"BLACK","ko":"블랙","hex":"#2e3034"},{"no":"13","en":"PINK","ko":"핑크","hex":"#eeb6c3"},{"no":"16","en":"RED","ko":"레드","hex":"#c9423d"},{"no":"19","en":"WINE","ko":"와인","hex":"#7d2a37"},{"no":"25","en":"ORANGE","ko":"오렌지","hex":"#e08a4a"},{"no":"30","en":"BEIGE","ko":"베이지","hex":"#d8c3a1"},{"no":"35","en":"BROWN","ko":"브라운","hex":"#74543f"},{"no":"41","en":"YELLOW","ko":"옐로","hex":"#e9c552"},{"no":"52","en":"GREEN","ko":"그린","hex":"#4d8259"},{"no":"56","en":"OLIVE","ko":"올리브","hex":"#666d45"},{"no":"60","en":"LIGHT BLUE","ko":"라이트 블루","hex":"#a3c6e6"},{"no":"64","en":"BLUE","ko":"블루","hex":"#446fb5"},{"no":"68","en":"NAVY","ko":"네이비","hex":"#2b3660"},{"no":"73","en":"PURPLE","ko":"퍼플","hex":"#75578f"}],"sizes":{"W":["XS","S","M","L","XL","XXL","3XL"],"M":["XS","S","M","L","XL","XXL","3XL"],"K":["3-4Y","5-6Y","7-8Y","9-10Y","11-12Y","13Y"],"B":["60","70","80","90","100","110"]},"target":[2,5,9,14,20,26,33,40,47,54,61,68,75,81,86,90],"dedup":0.74,"D":{"W":{"sales":36520,"salesLy":33321,"salesPlan":34323,"cust":780,"custLy":737,"custPlan":749,"lines":{"FL":{"v":2021,"plan":1677},"TH":{"v":2213,"plan":1941},"KN":{"v":1510,"plan":1416},"OU":{"v":1234,"plan":1091},"BO":{"v":1696,"plan":1793},"TO":{"v":1254,"plan":1515},"LO":{"v":835,"plan":788},"AC":{"v":1201,"plan":1144}},"ladder":{"v":[360,662,2254,1262,756,3366,1895,608,214,275,183,129],"n":[342,608,1479,1164,714,2104,1472,579,189,247,164,114],"o":[false,false,true,false,true,true,true,false,false,false,false,false]},"offers":[{"id":"481207","p":"FJ","line":"FL","price":29.9,"was":39.9,"sold":1480,"plan":1194,"normal":569,"left":250,"days":[219,165,172,170,209,256,289],"dplan":[203,132,131,143,155,191,239],"cols":[[0,0],[1,26],[2,36],[3,21],[4,0],[5,40],[6,26],[7,18],[8,8],[9,0],[10,0],[11,16],[12,20],[13,0],[14,22],[15,8],[16,0],[17,9]]},{"id":"481344","p":"TC","line":"TH","price":14.9,"was":19.9,"sold":1310,"plan":1120,"normal":624,"left":2096,"days":[237,148,129,150,181,222,243],"dplan":[191,123,123,134,146,179,224],"cols":[[0,444],[4,430],[6,387],[9,0],[14,835]]},{"id":"481481","p":"DV","line":"OU","price":39.9,"was":59.9,"sold":520,"plan":430,"normal":274,"left":1248,"days":[85,55,58,64,68,74,116],"dplan":[73,47,47,52,56,69,86],"cols":[[4,367],[10,177],[13,329],[15,186],[17,189]]},{"id":"481618","p":"MS","line":"KN","price":29.9,"was":39.9,"sold":640,"plan":571,"normal":376,"left":1984,"days":[99,76,69,77,80,106,133],"dplan":[97,63,63,69,74,91,114],"cols":[[1,312],[6,580],[9,361],[11,269],[13,462]]},{"id":"481755","p":"WP","line":"BO","price":39.9,"was":49.9,"sold":430,"plan":402,"normal":307,"left":946,"days":[77,45,44,56,53,67,88],"dplan":[69,44,44,48,52,64,81],"cols":[[3,193],[4,169],[6,239],[10,130],[14,215]]},{"id":"481892","p":"FS","line":"TO","price":24.9,"was":29.9,"sold":262,"plan":320,"normal":238,"left":1703,"days":[50,27,28,31,38,40,48],"dplan":[55,35,35,38,42,51,64],"cols":[[6,317],[7,567],[11,277],[13,542]]}],"colors":{"sold":[148,89,103,74,163,89,74,74,30,163,118,30,44,74,44,44,89,30],"left":[0,26,36,21,0,40,26,18,8,0,0,16,20,0,22,8,0,9]},"sizes":{"sold":[133,326,444,326,163,59,29],"left":[55,25,0,13,57,55,45]},"season":{"FL":{"wk":[303,364,457,564,661,728,775,883,1035,2021],"buy":11130},"TH":{"wk":[416,516,650,742,838,922,1115,1185,1310,2213],"buy":15979},"KN":{"wk":[351,460,526,642,716,891,965,1038,1201,1510],"buy":15091},"OU":{"wk":[260,350,410,485,563,672,730,821,898,1234],"buy":12594},"BO":{"wk":[479,604,674,865,969,1124,1242,1330,1564,1696],"buy":21524},"TO":{"wk":[374,482,559,714,762,883,1020,1135,1223,1254],"buy":19549},"LO":{"wk":[227,303,349,441,498,576,645,686,762,835],"buy":9676},"AC":{"wk":[345,455,517,649,728,841,886,1058,1182,1201],"buy":13793}}},"M":{"sales":31330,"salesLy":28770,"salesPlan":29810,"cust":611,"custLy":618,"custPlan":623,"lines":{"FL":{"v":1728,"plan":1399},"TH":{"v":1879,"plan":1613},"KN":{"v":1282,"plan":1200},"OU":{"v":1065,"plan":936},"BO":{"v":1507,"plan":1569},"TO":{"v":1031,"plan":1302},"LO":{"v":708,"plan":674},"AC":{"v":1075,"plan":1034}},"ladder":{"v":[323,587,1927,1086,577,2888,1680,533,179,233,154,108],"n":[312,537,1265,1001,557,1761,1290,499,157,213,142,98],"o":[false,false,true,false,true,true,true,false,false,false,false,false]},"offers":[{"id":"482207","p":"FJ","line":"FL","price":29.9,"was":39.9,"sold":1296,"plan":1020,"normal":480,"left":188,"days":[199,143,135,153,170,221,275],"dplan":[174,112,112,122,133,163,204],"cols":[[0,14],[1,19],[2,22],[3,23],[4,0],[6,22],[7,11],[8,7],[9,0],[10,0],[11,4],[12,25],[13,0],[14,10],[15,18],[16,0],[17,13]]},{"id":"482344","p":"TC","line":"TH","price":14.9,"was":19.9,"sold":1094,"plan":912,"normal":497,"left":1532,"days":[202,120,130,129,123,190,200],"dplan":[155,100,100,110,119,146,182],"cols":[[0,388],[4,281],[6,429],[9,434],[14,0]]},{"id":"482481","p":"DV","line":"OU","price":39.9,"was":59.9,"sold":468,"plan":393,"normal":260,"left":1217,"days":[77,47,51,61,69,75,88],"dplan":[67,43,43,47,51,63,79],"cols":[[4,313],[10,269],[13,268],[15,205],[17,162]]},{"id":"482618","p":"MS","line":"KN","price":29.9,"was":39.9,"sold":512,"plan":445,"normal":284,"left":1434,"days":[90,58,61,55,68,82,98],"dplan":[76,49,49,53,58,71,89],"cols":[[1,227],[6,250],[9,278],[11,311],[13,368]]},{"id":"482755","p":"WP","line":"BO","price":39.9,"was":49.9,"sold":386,"plan":351,"normal":257,"left":772,"days":[74,40,41,45,52,60,74],"dplan":[60,39,38,42,46,56,70],"cols":[[3,138],[4,114],[6,178],[10,200],[14,142]]},{"id":"482892","p":"FS","line":"TO","price":24.9,"was":29.9,"sold":148,"plan":251,"normal":148,"left":1332,"days":[25,17,18,17,19,25,27],"dplan":[43,28,27,30,33,40,50],"cols":[[6,280],[7,382],[11,239],[13,431]]}],"colors":{"sold":[39,52,117,116,181,0,52,39,26,78,91,13,52,129,26,78,168,39],"left":[14,19,22,23,0,0,22,11,7,0,0,4,25,0,10,18,0,13]},"sizes":{"sold":[39,142,350,389,233,104,39],"left":[47,28,0,0,23,47,43]},"season":{"FL":{"wk":[242,317,391,474,502,621,641,715,864,1728],"buy":9148},"TH":{"wk":[324,416,528,618,724,855,950,1024,1164,1879],"buy":12852},"KN":{"wk":[295,385,458,528,597,717,778,916,1028,1282],"buy":12041},"OU":{"wk":[248,296,367,448,504,603,628,692,806,1065],"buy":10674},"BO":{"wk":[406,489,612,760,835,991,1041,1217,1366,1507],"buy":19217},"TO":{"wk":[306,390,490,600,673,773,876,957,1089,1031],"buy":17107},"LO":{"wk":[196,251,301,356,404,471,549,576,650,708],"buy":8749},"AC":{"wk":[311,392,474,588,658,776,818,934,1076,1075],"buy":13152}}},"K":{"sales":9643,"salesLy":9080,"salesPlan":9362,"cust":289,"custLy":277,"custPlan":284,"lines":{"FL":{"v":923,"plan":776},"TH":{"v":964,"plan":865},"KN":{"v":540,"plan":554},"OU":{"v":481,"plan":569},"BO":{"v":815,"plan":769},"TO":{"v":530,"plan":513},"LO":{"v":359,"plan":336},"AC":{"v":524,"plan":481}},"ladder":{"v":[856,1104,324,1642,420,426,98,125,83,58,0,0],"n":[792,775,292,1061,394,389,88,114,73,53,0,0],"o":[false,true,true,true,false,true,false,false,false,false,false,false]},"offers":[{"id":"483207","p":"FJ","line":"FL","price":19.9,"was":24.9,"sold":702,"plan":575,"normal":292,"left":234,"days":[125,80,69,91,80,115,142],"dplan":[98,63,63,69,75,92,115],"cols":[[0,19],[2,31],[4,0],[5,56],[6,0],[8,13],[11,22],[12,35],[14,24],[15,24],[16,0],[17,10]]},{"id":"483344","p":"TC","line":"TH","price":9.9,"was":14.9,"sold":566,"plan":496,"normal":283,"left":1075,"days":[99,64,58,71,73,91,110],"dplan":[84,55,55,60,64,79,99],"cols":[[0,250],[4,222],[6,299],[9,304],[14,0]]},{"id":"483481","p":"DV","line":"OU","price":29.9,"was":39.9,"sold":156,"plan":200,"normal":130,"left":858,"days":[27,17,16,21,22,25,28],"dplan":[34,22,22,24,26,32,40],"cols":[[4,162],[10,174],[13,225],[15,136],[17,161]]},{"id":"483618","p":"MS","line":"KN","price":19.9,"was":29.9,"sold":152,"plan":141,"normal":95,"left":456,"days":[27,16,16,18,20,25,30],"dplan":[24,16,15,17,18,23,28],"cols":[[1,88],[6,118],[9,116],[11,64],[13,70]]},{"id":"483755","p":"WP","line":"BO","price":19.9,"was":24.9,"sold":244,"plan":220,"normal":163,"left":512,"days":[39,27,26,28,30,41,53],"dplan":[38,24,24,26,29,35,44],"cols":[[3,118],[4,94],[6,118],[10,116],[14,66]]},{"id":"483892","p":"FS","line":"TO","price":14.9,"was":19.9,"sold":112,"plan":107,"normal":86,"left":381,"days":[18,11,12,15,15,17,24],"dplan":[18,12,12,13,14,17,21],"cols":[[6,74],[7,99],[11,93],[13,115]]}],"colors":{"sold":[35,0,49,0,85,77,92,0,42,0,0,56,49,0,56,70,70,21],"left":[19,0,31,0,0,56,0,0,13,0,0,22,35,0,24,24,0,10]},"sizes":{"sold":[84,126,155,169,112,56],"left":[70,47,12,0,47,58]},"season":{"FL":{"wk":[141,186,207,249,306,350,362,422,462,923],"buy":5082},"TH":{"wk":[177,237,287,319,374,426,498,522,621,964],"buy":7024},"KN":{"wk":[138,174,212,260,283,314,350,414,455,540],"buy":5509},"OU":{"wk":[126,159,186,242,266,310,329,373,419,481],"buy":5354},"BO":{"wk":[221,281,314,406,440,495,561,648,683,815],"buy":9927},"TO":{"wk":[162,188,246,277,337,379,422,473,499,530],"buy":8782},"LO":{"wk":[99,133,165,187,222,252,287,309,349,359],"buy":4542},"AC":{"wk":[151,195,236,286,325,356,400,431,479,524],"buy":6041}}},"B":{"sales":2733,"salesLy":2800,"salesPlan":2850,"cust":102,"custLy":107,"custPlan":108,"lines":{"FL":{"v":343,"plan":298},"TH":{"v":355,"plan":331},"KN":{"v":211,"plan":240},"OU":{"v":187,"plan":179},"BO":{"v":310,"plan":288},"TO":{"v":212,"plan":217},"LO":{"v":137,"plan":149},"AC":{"v":195,"plan":191}},"ladder":{"v":[739,220,523,225,104,37,48,32,22,0,0,0],"n":[605,171,367,190,99,34,44,30,20,0,0,0],"o":[true,true,true,true,false,false,false,false,false,false,false,false]},"offers":[{"id":"484207","p":"FJ","line":"FL","price":14.9,"was":19.9,"sold":254,"plan":215,"normal":115,"left":108,"days":[42,28,28,32,34,37,53],"dplan":[36,24,24,26,28,34,43],"cols":[[0,16],[2,17],[5,0],[6,9],[9,0],[11,15],[12,10],[14,13],[15,17],[17,11]]},{"id":"484344","p":"TC","line":"TH","price":5.9,"was":9.9,"sold":208,"plan":191,"normal":116,"left":458,"days":[35,23,24,26,25,34,41],"dplan":[32,21,21,23,25,31,38],"cols":[[0,96],[4,115],[6,93],[9,94],[14,60]]},{"id":"484481","p":"DV","line":"OU","price":19.9,"was":24.9,"sold":64,"plan":60,"normal":43,"left":205,"days":[10,8,7,7,9,10,13],"dplan":[10,7,7,7,8,9,12],"cols":[[4,50],[10,55],[13,38],[15,26],[17,36]]},{"id":"484618","p":"MS","line":"KN","price":14.9,"was":19.9,"sold":58,"plan":68,"normal":53,"left":348,"days":[11,6,6,7,7,9,12],"dplan":[12,7,7,8,9,11,14],"cols":[[1,79],[6,85],[9,58],[11,45],[13,81]]},{"id":"484755","p":"WP","line":"BO","price":9.9,"was":14.9,"sold":96,"plan":86,"normal":60,"left":173,"days":[17,11,10,10,12,15,21],"dplan":[15,10,9,10,11,14,17],"cols":[[3,46],[4,0],[6,46],[10,50],[14,31]]},{"id":"484892","p":"FS","line":"TO","price":9.9,"was":14.9,"sold":42,"plan":40,"normal":32,"left":151,"days":[8,5,5,5,5,6,8],"dplan":[7,5,4,5,5,6,8],"cols":[[6,35],[7,30],[11,47],[13,39]]}],"colors":{"sold":[36,0,20,0,0,36,18,0,0,30,0,25,15,0,33,23,0,18],"left":[16,0,17,0,0,0,9,0,0,0,0,15,10,0,13,17,0,11]},"sizes":{"sold":[20,41,66,61,41,25],"left":[32,27,0,6,16,27]},"season":{"FL":{"wk":[58,74,83,99,112,136,155,160,183,343],"buy":1922},"TH":{"wk":[68,85,110,123,142,176,193,207,223,355],"buy":2670},"KN":{"wk":[57,72,87,108,121,142,150,182,193,211],"buy":2405},"OU":{"wk":[46,61,72,88,95,109,125,146,158,187],"buy":2013},"BO":{"wk":[77,99,117,152,176,194,221,234,279,310],"buy":3873},"TO":{"wk":[60,80,99,113,132,154,159,186,211,212],"buy":3195},"LO":{"wk":[39,52,63,75,85,98,105,124,128,137],"buy":1776},"AC":{"wk":[57,68,88,101,117,136,142,166,183,195],"buy":2278}}}}};
   const DIDS = DATA.depts.map(d => d.id), LIDS = DATA.lines.map(l => l.id);
   const VIEWS = ['ALL'].concat(DIDS);
   const PARAM = { ALL: null, W: 'women', M: 'men', K: 'kids', B: 'baby' };
@@ -661,6 +665,13 @@
 
   /* ================= 사실: 부문 필터마다 =================
      모든 카드는 부문 값을 더해 쓴다. Python 검산(gen.py)과 같은 식. 전체 보기의 객수는 두 부문에서 산 손님을 한 번만 센다(DATA.dedup). */
+  /* 사이즈 가이드 치수(cm, 가상): 여성 가슴둘레 · 남성 가슴둘레 · 키즈와 베이비 키. 영어 화면은 인치로 읽는다 */
+  const SG = {
+    W: { m: 'bust', r: [[78, 83], [83, 88], [88, 93], [93, 99], [99, 106], [106, 113], [113, 120]] },
+    M: { m: 'chest', r: [[80, 86], [86, 92], [92, 100], [100, 108], [108, 116], [116, 124], [124, 132]] },
+    K: { m: 'height', r: [[100, 110], [110, 120], [120, 130], [130, 140], [140, 150], [150, 160]] },
+    B: { m: 'height', r: [[55, 65], [65, 75], [75, 85], [85, 95], [95, 105], [105, 115]] }
+  };
   const FC = {};
   function facts(v = state.view) {
     if (FC[v]) return FC[v];
@@ -680,6 +691,14 @@
     const sizes = DATA.sizes[sds[0]].map((z, i) => { const sold = sum(sds.map(d => X(d).sizes.sold[i])), left = sum(sds.map(d => X(d).sizes.left[i])); return { z, sold, left, recv: sold + left }; });
     const zS = sum(sizes.map(s => s.sold)), zR = sum(sizes.map(s => s.recv));
     sizes.forEach(s => { s.ss = s.sold / zS; s.bs = s.recv / zR; s.d = Math.round(s.ss * 100) - Math.round(s.bs * 100); s.out = s.left === 0; });
+    // 그림 3: 부문마다 따로(전체 보기는 여성 · 남성 두 줄). 사이즈 가이드의 치수 범위 위에 놓는다
+    const srows = sds.map(d => {
+      const zs = DATA.sizes[d].map((z, i) => { const sold = X(d).sizes.sold[i], left = X(d).sizes.left[i]; return { z, i, d, sold, left, recv: sold + left, r: SG[d].r[i] }; });
+      const a = sum(zs.map(q => q.sold)), b = sum(zs.map(q => q.recv));
+      zs.forEach(q => { q.ss = q.sold / a; q.bs = q.recv / b; q.dd = Math.round(q.ss * 100) - Math.round(q.bs * 100); q.out = q.left === 0; });
+      return { d, zs };
+    });
+    const hot = srows.flatMap(r => r.zs.filter(q => q.dd >= 3));
     // 그림 4: 가격대
     const ladder = DATA.prices.map((p, j) => ({ p, j, v: S(x => x.ladder.v[j]), n: S(x => x.ladder.n[j]), o: ds.some(d => X(d).ladder.o[j]) })).filter(r => r.v > 0);
     const top2 = ladder.slice().sort((a, b) => b.v - a.v).slice(0, 2).sort((a, b) => a.p - b.p);
@@ -697,7 +716,7 @@
     });
     const ahead = season.reduce((a, b) => (b.d10 > a.d10 ? b : a)), behind = season.reduce((a, b) => (b.d10 < a.d10 ? b : a));
     return (FC[v] = { v, ds, sales, salesLy, salesPlan, cust, custLy, custPlan, avg, avgLy, avgPlan, lines, pieces, short, colors, fjSold, fjLeft, outs,
-      sizes, sizeAdult: v === 'ALL', ladder, top2, top2Share, offers, nOffers: all.length, nBeat: all.filter(o => Math.round(o.perf * 100) >= 0).length, worst, season, ahead, behind });
+      sizes, sizeAdult: v === 'ALL', srows, hot, ladder, top2, top2Share, offers, nOffers: all.length, nBeat: all.filter(o => Math.round(o.perf * 100) >= 0).length, worst, season, ahead, behind });
   }
 
   /* ================= 문구 ================= */
@@ -705,7 +724,7 @@
   const T = {
     ko: {
       docTitle: 'Uniqlo 스타일 · 비즈니 어패럴 겨울 세일 주간 보고',
-      report: '겨울 세일 주간 보고', when: '2026년 12월 6일 ~ 12일',
+      report: '겨울 세일 주간 보고', when: '2026년 12월 6일 ~ 12일', stripR: '기간한정가격 12월 12일까지',
       viewLabel: '부문', views: { ALL: '전체', W: 'WOMEN', M: 'MEN', K: 'KIDS', B: 'BABY' },
       head: F => {
         const d = F.sales / F.salesLy - 1, who = F.v === 'ALL' ? '' : nm(deptOf(F.v)) + ' ', n = F.outs.length;
@@ -737,10 +756,11 @@
       s1: '사이즈와 가격',
       f3: {
         n: '그림 3',
-        title: F => { const f = F.sizes.filter(s => s.d >= 4).map(s => s.z); return f.length ? `${f.join(' · ')} 사이즈가 들여온 비중보다 많이 팔렸습니다` : '사이즈별 판매가 들여온 비중과 비슷합니다'; },
-        sub: F => '플리스 풀집 재킷 사이즈별 비중' + (F.sizeAdult ? ' · 여성과 남성' : '') + ' · 채운 칩이 품절',
-        kSold: '판매 비중', kBuy: '들여온 비중', sold: '판매', buy: '들여옴', left: '남은 재고', out: '품절',
-        sr: ['사이즈', '판매 비중', '들여온 비중', '남은 재고'], srCap: '그림 3을 표로: 사이즈별 판매 비중과 들여온 비중'
+        title: F => F.hot.length ? `${listKo(F.hot.map(q => (F.sizeAdult ? nm(deptOf(q.d)) + ' ' : '') + q.z))} 사이즈가 들여온 비중보다 많이 팔렸습니다` : '사이즈별 판매가 들여온 비중과 비슷합니다',
+        sub: '플리스 풀집 재킷 · 사이즈 가이드 줄자 위에 사이즈별 판매 비중 · 채운 칩이 품절',
+        kSold: '판매 비중', kHot: '들여온 것보다 많이 팔린 사이즈', kBuy: '들여온 비중', sold: '판매', buy: '들여옴', left: '남은 재고', out: '품절',
+        m: { bust: '가슴둘레', chest: '가슴둘레', height: '키' }, unit: 'cm',
+        sr: ['부문', '사이즈', '치수', '판매 비중', '들여온 비중', '남은 재고'], srCap: '그림 3을 표로: 사이즈별 판매 비중과 들여온 비중'
       },
       f4: {
         n: '그림 4',
@@ -750,27 +770,24 @@
         sold: '판매', norm: '평소 주', share: '전체 판매량의', up: '평소 주의',
         sr: ['가격대', '판매', '평소 주', '기간한정'], srCap: '그림 4를 표로: 가격대별 판매량', yes: '있음', no: '없음'
       },
-      s2: '시즌과 다음 주',
+      s2: '기간한정 품목',
       f5: {
         n: '그림 5',
-        title: F => `${jo(ln(F.ahead.id), '은')} 시즌 물량의 ${Math.round(F.ahead.st[9])}%를 팔아 계획보다 ${pts(F.ahead.d10)} 앞섰고, ${jo(ln(F.behind.id), '은')} ${pts(F.behind.d10)} 뒤졌습니다`,
-        sub: '주차별 시즌 물량 소진율 · 박음질 선이 계획',
-        plan: '계획', now: '이번 주', gone: w => `이 속도면 ${w}주차에 소진`, kOther: '다른 품목군', kPlan: '계획',
-        wk: w => `${w}주차`, wkD: ['1주차 · 10/4', '10주차 · 12/6', '16주차 · 1/17'], thisWk: '이번 주 판매',
-        sr: ['품목군', '소진율', '계획 대비'], srCap: '그림 5를 표로: 10주차 품목군별 시즌 물량 소진율'
-      },
-      t1: {
-        n: '표 1',
         title: F => F.nBeat === F.nOffers ? `기간한정 ${F.nOffers}개 품목이 모두 계획을 넘었습니다` : `기간한정 ${F.nOffers}개 품목 가운데 ${F.nBeat}개가 계획을 넘었고, ${jo(prodOf(F.worst.p).ko, '은')} ${Math.round(-F.worst.perf * 100)}% 모자랐습니다`,
-        sub: '12월 12일까지의 기간한정 품목, 많이 팔린 순',
-        cols: ['품목', '가격', '판매 · 계획', '계획 대비', '평소 주의', '남은 재고', '다음 주'],
+        sub: '12월 12일까지의 기간한정 품목, 많이 팔린 순 · 칸마다 일별 판매량(일~토)',
+        kUp: '계획 이상인 날', kDown: '계획 미만인 날', kPlan: '일별 계획', kOut: '품절 색',
+        days: ['일', '월', '화', '수', '목', '금', '토'], dayL: ['12/6 일', '12/7 월', '12/8 화', '12/9 수', '12/10 목', '12/11 금', '12/12 토'],
+        sold: '판매', until: '12/12까지',
+        m: (a, b) => ['계획 대비 ', a, ' · 평소 주의 ', b],
+        stock: w => ['재고 ', w],
         act: { re: '재주문', end: '기간한정 종료', keep: '12/19까지 연장' },
-        note: F => '남은 재고 = 재고 ÷ 이번 주 판매량. 1주 미만이면 재주문, 계획 미달이면 기간한정 종료.' + (F.v === 'ALL' ? ' 24개 품목 가운데 많이 팔린 일곱과 가장 부진한 하나.' : ''),
-        tip: { plan: '계획', norm: '평소 주', left: '남은 재고', until: '12/12까지', id: '품번' }
+        note: F => '재고 = 남은 수량 ÷ 이번 주 판매량. 1주 미만이면 재주문, 계획 미달이면 기간한정 종료.' + (F.v === 'ALL' ? ' 24개 품목 가운데 많이 팔린 일곱과 가장 부진한 하나.' : ''),
+        tip: { plan: '계획', norm: '평소 주', left: '남은 재고', outs: '품절 색', day: '이날 판매', dplan: '이날 계획' },
+        sr: ['품목', '가격', '판매', '계획', '계획 대비', '재고', '다음 주'], srCap: '그림 5를 표로: 기간한정 품목'
       },
       build: {
         t: '만드는 법',
-        p: 'DASHBOARD.md에는 줄자와 옷걸이 레일, 줄무늬 원단을 그리는 법, 내린 값에만 쓰는 빨강, .90으로 끝나는 가격과 숫자 표기가 적혀 있습니다. 이 명세를 읽은 에이전트가 그림 2를 이렇게 그립니다.',
+        p: 'DASHBOARD.md에는 옷걸이 레일, 줄무늬 원단, 사이즈 가이드 줄자, 상품 목록 칸을 그리는 법, 내린 값에만 쓰는 빨강, .90으로 끝나는 가격과 숫자 표기가 적혀 있습니다. 이 명세를 읽은 에이전트가 그림 2를 이렇게 그립니다.',
         spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
         steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '보고서와 질문을 적으면 에이전트가 명세대로 카드를 짭니다.'], ['명세로 점검하기', '그림 아래 점검 목록이 DASHBOARD.md에서 나옵니다.']],
         pkg: '받는 것', pkgSub: '',
@@ -791,7 +808,7 @@
     },
     en: {
       docTitle: 'Uniqlo style · Vizney Apparel winter sale week report',
-      report: 'Winter sale week report', when: 'Dec 6–12, 2026',
+      report: 'Winter sale week report', when: 'Dec 6–12, 2026', stripR: 'Limited-time offers until Dec 12',
       viewLabel: 'Department', views: { ALL: 'ALL', W: 'WOMEN', M: 'MEN', K: 'KIDS', B: 'BABY' },
       head: F => {
         const d = F.sales / F.salesLy - 1, who = { ALL: 'Sale week', W: 'Women’s sale week', M: 'Men’s sale week', K: 'Kids’ sale week', B: 'Baby sale week' }[F.v], n = F.outs.length;
@@ -824,10 +841,11 @@
       s1: 'Sizes and prices',
       f3: {
         n: 'FIGURE 3',
-        title: F => { const f = F.sizes.filter(s => s.d >= 4).map(s => s.z); return f.length ? `${andList(f)} ${f.length > 1 ? 'sell faster than they were' : 'sells faster than it was'} bought` : 'Sizes sold in line with what was bought'; },
-        sub: F => 'Share of pieces by size, fleece full-zip jacket' + (F.sizeAdult ? ' · women and men' : '') + ' · filled chips are sold out',
-        kSold: 'Share sold', kBuy: 'Share bought', sold: 'sold', buy: 'bought', left: 'left', out: 'Sold out',
-        sr: ['Size', 'Share sold', 'Share bought', 'Left'], srCap: 'Figure 3 as a table: share sold and share bought by size'
+        title: F => { const f = F.hot.map(q => F.sizeAdult ? `${{ W: 'women’s', M: 'men’s' }[q.d]} ${q.z}` : q.z); return f.length ? `${cap(andList(f))} ${f.length > 1 ? 'sell faster than they were' : 'sells faster than it was'} bought` : 'Sizes sold in line with what was bought'; },
+        sub: 'Fleece full-zip jacket · share of pieces by size, laid on the size guide tape · filled chips are sold out',
+        kSold: 'Share sold', kHot: 'Sold ahead of what was bought', kBuy: 'Share bought', sold: 'sold', buy: 'bought', left: 'left', out: 'Sold out',
+        m: { bust: 'Bust', chest: 'Chest', height: 'Height' }, unit: 'in',
+        sr: ['Department', 'Size', 'Measurement', 'Share sold', 'Share bought', 'Left'], srCap: 'Figure 3 as a table: share sold and share bought by size'
       },
       f4: {
         n: 'FIGURE 4',
@@ -837,27 +855,24 @@
         sold: 'sold', norm: 'in a normal week', share: 'of all pieces', up: 'a normal week',
         sr: ['Price point', 'Sold', 'Normal week', 'Limited offer'], srCap: 'Figure 4 as a table: pieces sold by price point', yes: 'yes', no: 'no'
       },
-      s2: 'The season and next week',
+      s2: 'Limited-time offers',
       f5: {
         n: 'FIGURE 5',
-        title: F => `${cap(ln(F.ahead.id))} has sold ${Math.round(F.ahead.st[9])}% of its season stock, ${pts(F.ahead.d10)} ahead of plan; ${low(ln(F.behind.id))} is ${pts(F.behind.d10)} behind`,
-        sub: 'Share of season stock sold, week by week · the stitched line is the plan',
-        plan: 'plan', now: 'this week', gone: w => `gone by week ${w} at this pace`, kOther: 'Other lines', kPlan: 'Plan',
-        wk: w => `Week ${w}`, wkD: ['Wk 1 · Oct 4', 'Wk 10 · Dec 6', 'Wk 16 · Jan 17'], thisWk: 'sold this week',
-        sr: ['Line', 'Sold through', 'vs plan'], srCap: 'Figure 5 as a table: share of season stock sold by line at week 10'
-      },
-      t1: {
-        n: 'TABLE 1',
         title: F => F.nBeat === F.nOffers ? `All ${NUMW[F.nOffers] || F.nOffers} limited offers beat plan` : `${F.nBeat} of ${F.nOffers} limited offers beat plan; the ${low(prodOf(F.worst.p).en)} sold ${Math.round(-F.worst.perf * 100)}% under`,
-        sub: 'Limited offers through Dec 12, most pieces first',
-        cols: ['Item', 'Price', 'Sold · plan', 'vs plan', '× normal', 'Stock left', 'Next week'],
+        sub: 'Limited offers through Dec 12, most pieces first · each tile shows pieces sold per day, Sun–Sat',
+        kUp: 'Day at or above plan', kDown: 'Day below plan', kPlan: 'Daily plan', kOut: 'Sold-out color',
+        days: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], dayL: ['Sun, Dec 6', 'Mon, Dec 7', 'Tue, Dec 8', 'Wed, Dec 9', 'Thu, Dec 10', 'Fri, Dec 11', 'Sat, Dec 12'],
+        sold: 'sold', until: 'until 12/12',
+        m: (a, b) => [a, ' vs plan · ', b, ' a normal week'],
+        stock: w => [w, ' of stock'],
         act: { re: 'Reorder', end: 'End offer', keep: 'Keep to Dec 19' },
-        note: F => 'Stock left is pieces on hand divided by this week’s pieces. Under one week: reorder. Under plan: end the offer.' + (F.v === 'ALL' ? ' Seven best sellers and the weakest of 24 offers.' : ''),
-        tip: { plan: 'plan', norm: 'in a normal week', left: 'left', until: 'until Dec 12', id: 'Item' }
+        note: F => 'Stock is pieces on hand divided by this week’s pieces. Under one week: reorder. Under plan: end the offer.' + (F.v === 'ALL' ? ' Seven best sellers and the weakest of 24 offers.' : ''),
+        tip: { plan: 'plan', norm: 'in a normal week', left: 'left', outs: 'Sold out', day: 'sold that day', dplan: 'plan that day' },
+        sr: ['Item', 'Price', 'Sold', 'Plan', 'vs plan', 'Stock', 'Next week'], srCap: 'Figure 5 as a table: limited offers'
       },
       build: {
         t: 'How it’s built',
-        p: 'DASHBOARD.md writes down how to draw the tape measure, the rail and the striped cloth, the red kept for marked-down prices, the .90 price endings and how numbers are written. An agent that reads it draws Figure 2 like this.',
+        p: 'DASHBOARD.md writes down how to draw the rail, the striped cloth, the size guide tape and the product tiles, the red kept for marked-down prices, the .90 price endings and how numbers are written. An agent that reads it draws Figure 2 like this.',
         spec: 'Read DASHBOARD.md', cta: 'Commission one for your company',
         steps: [['Add the package', 'One command puts DASHBOARD.md and the skill in your project.'], ['Ask in plain words', 'Describe the report and its questions; the agent builds the cards from the spec.'], ['Check against the spec', 'The checklist under the figure comes from DASHBOARD.md.']],
         pkg: 'What’s in the box', pkgSub: '',
@@ -889,6 +904,7 @@
     else if (kind === 'tip') { s.setAttribute('width', 8); s.setAttribute('viewBox', '0 0 8 12'); s.append(sv('rect', { x: 2.5, y: 0, width: 3, height: 12, fill: a })); }
     else if (kind === 'tri') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('path', { d: 'M1 10h8L5 4z', fill: a })); }
     else if (kind === 'none') { s.setAttribute('width', 0); }
+    else if (kind === 'out') { s.setAttribute('width', 14); s.setAttribute('viewBox', '0 0 14 14'); s.setAttribute('height', 14); s.append(sv('circle', { cx: 7, cy: 7, r: 6.5, fill: '#fff', stroke: C.off }), sv('line', { x1: 2.5, y1: 11.5, x2: 11.5, y2: 2.5, stroke: C.red, 'stroke-width': 1.5 })); }
     return s;
   }
   const keys = (sel, list) => $(sel).replaceChildren(...list.map(([kind, a, label, cls]) => h('li', { class: cls || null }, keyIcon(kind, a), label)));
@@ -898,54 +914,26 @@
   const lum = hex => { const n = parseInt(hex.slice(1), 16), f = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
   const T11 = { 'font-size': 11, 'font-weight': 500, fill: C.mute };
 
-  /* ================= 첫 화면: 결과 문장과 줄자 셋 =================
-     줄자: 재단 줄자를 이번 주 값만큼 뽑아 놓는다. 빨간 끝이 이번 주, 박음질 선이 계획, 아래 세모가 지난해. 눈금은 0에서 시작한다 */
-  let TAPES = [];
+  /* ================= 첫 화면: 결과 문장과 KPI 셋 =================
+     KPI는 매장 가격 표기처럼 큰 숫자에 작은 통화 기호와 위첨자 소수. 지난해 대비와 계획 대비를 옆에 둔다 */
   function renderHead() {
     const t = L(), F = facts(), ko = KO();
     $('#h1').replaceChildren(...t.head(F).map(x => typeof x === 'string' ? glue(x) : h('em', { text: glue(x[1]) })));
     const dec = v => NF(2).format(v).split('.');
-    TAPES = [
-      { k: 'sales', v: F.sales, ly: F.salesLy, pl: F.salesPlan, txt: usd, big: ko ? [null, N0(F.sales / 10), null, '만 달러'] : ['$', NF(1).format(F.sales / 1000), null, 'M'], lab: x => ko ? N0(x / 10) : trim(NF(1).format(x / 1000)) },
-      { k: 'cust', v: F.cust, ly: F.custLy, pl: F.custPlan, txt: ppl, big: ko ? [null, trim(NF(1).format(F.cust / 10)), null, '만 명'] : (F.cust >= 1000 ? [null, trim(NF(2).format(F.cust / 1000)), null, 'M'] : [null, N0(F.cust), null, 'K']), lab: x => ko ? trim(NF(1).format(x / 10)) : (F.cust >= 1000 ? trim(NF(2).format(x / 1000)) : N0(x)) },
-      { k: 'avg', v: F.avg, ly: F.avgLy, pl: F.avgPlan, txt: price, big: ko ? [null, dec(F.avg)[0], '.' + dec(F.avg)[1], '달러'] : ['$', dec(F.avg)[0], '.' + dec(F.avg)[1], null], lab: x => String(x) }
+    const K = [
+      { k: 'sales', v: F.sales, ly: F.salesLy, pl: F.salesPlan, txt: usd, big: ko ? [null, N0(F.sales / 10), null, '만 달러'] : ['$', NF(1).format(F.sales / 1000), null, 'M'] },
+      { k: 'cust', v: F.cust, ly: F.custLy, pl: F.custPlan, txt: ppl, big: ko ? [null, trim(NF(1).format(F.cust / 10)), null, '만 명'] : (F.cust >= 1000 ? [null, trim(NF(2).format(F.cust / 1000)), null, 'M'] : [null, N0(F.cust), null, 'K']) },
+      { k: 'avg', v: F.avg, ly: F.avgLy, pl: F.avgPlan, txt: price, big: ko ? [null, dec(F.avg)[0], '.' + dec(F.avg)[1], '달러'] : ['$', dec(F.avg)[0], '.' + dec(F.avg)[1], null] }
     ];
     const tone = r => Math.round(r * 1000) < 0 ? 'bad' : null;
-    const els = TAPES.map(d => {
+    $('#kpis').replaceChildren(...K.map(d => {
       const a = d.v / d.ly - 1, b = d.v / d.pl - 1;
-      return h('div', { class: 'tp', role: 'group', 'aria-label': t.tape.aria(t.tape[d.k], d.txt(d.v), chg(a), chg(b)).replace(/[▲]/g, '+').replace(/[▼]/g, '−') },
+      return h('div', { class: 'kp', role: 'group', 'aria-label': t.tape.aria(t.tape[d.k], d.txt(d.v), chg(a), chg(b)).replace(/[▲]/g, '+').replace(/[▼]/g, '−') },
         h('p', { class: 'tp-l', text: t.tape[d.k] }),
-        h('div', { class: 'tp-top', 'aria-hidden': 'true' },
+        h('div', { class: 'kp-top', 'aria-hidden': 'true' },
           h('p', { class: 'tp-v' }, d.big[0] ? h('span', { class: 'cur', text: d.big[0] }) : null, d.big[1], d.big[2] ? h('span', { class: 'dec', text: d.big[2] }) : null, d.big[3] ? h('span', { class: 'un', text: d.big[3] }) : null),
-          h('p', { class: 'tp-d' }, h('span', { class: tone(a) }, h('b', { text: chg(a) }), ' ' + t.tape.ly), h('br'), h('span', { class: tone(b) }, h('b', { text: chg(b) }), ' ' + t.tape.plan))),
-        h('div', { class: 'tp-s', 'data-k': d.k }));
-    });
-    els.push(h('ul', { class: 'key tp-k', 'aria-hidden': 'true' },
-      h('li', null, keyIcon('tip', C.red), ko ? '이번 주' : 'This week'), h('li', null, keyIcon('vdash', C.ink), cap(t.tape.mPlan)), h('li', null, keyIcon('tri', C.mute), cap(t.tape.mLy))));
-    $('#tapes').replaceChildren(...els);
-    drawTapes();
-  }
-  function drawTapes() {
-    const t = L().tape;
-    const host = $('#tapes'); host._w = Math.round(host.clientWidth);
-    for (const d of TAPES) {
-      const el = $(`.tp-s[data-k="${d.k}"]`); if (!el) continue;
-      const W = Math.max(120, Math.round(el.clientWidth)), T0 = 4, HH = 22, m = Math.max(d.v, d.ly, d.pl) * 1.06, X = x => x / m * (W - 2);
-      const minor = niceStep(m / (W < 330 ? 34 : 52)), n = Math.floor(d.v / minor + 1e-9);
-      const svg = sv('svg', { width: W, height: 44, viewBox: `0 0 ${W} 44`, role: 'img', 'aria-hidden': 'true' },
-        sv('title', { text: `${d.txt(d.v)} · ${t.mPlan} ${d.txt(d.pl)} · ${t.mLy} ${d.txt(d.ly)}` }));
-      svg.append(sv('line', { x1: 0, x2: Math.min(W, X(Math.max(d.v, d.pl, d.ly)) + 8), y1: T0 + HH, y2: T0 + HH, stroke: C.line }));
-      svg.append(sv('rect', { x: 0, y: T0, width: X(d.v), height: HH, fill: C.tape, stroke: C.tapeL, 'stroke-width': .8 }));
-      for (let i = 0; i <= n; i++) {
-        const v = i * minor, maj = i % 10 === 0, mid = i % 5 === 0;
-        svg.append(sv('line', { x1: X(v), x2: X(v), y1: T0 + HH, y2: T0 + HH - (maj ? 11 : mid ? 8 : 4.5), stroke: C.ink, 'stroke-width': maj ? 1.1 : .7 }));
-        if (maj && i > 0) { const s = d.lab(Math.round(v * 1000) / 1000); if (X(v) + 4 + s.length * 6.4 < X(d.v) - 4) svg.append(sv('text', { x: X(v) + 3.5, y: T0 + 10.5, 'font-size': 11, 'font-weight': 700, fill: C.ink, text: s })); }
-      }
-      svg.append(sv('line', { x1: X(d.pl), x2: X(d.pl), y1: T0 - 3, y2: T0 + HH + 5, stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' }));
-      svg.append(sv('path', { d: `M${X(d.ly) - 4.5} ${T0 + HH + 11}h9l-4.5 -7z`, fill: C.mute }));
-      svg.append(sv('rect', { x: X(d.v) - 1.5, y: T0 - 3, width: 3.2, height: HH + 6, fill: C.red }));
-      el.replaceChildren(svg);
-    }
+          h('p', { class: 'kp-d' }, h('span', { class: tone(a) }, h('b', { text: chg(a) }), ' ' + t.tape.ly), h('br'), h('span', { class: tone(b) }, h('b', { text: chg(b) }), ' ' + t.tape.plan))));
+    }));
   }
 
   /* ================= 그림 1: 옷걸이 레일. 품목군이 레일에 걸려 있고 막대 길이가 판매량, 박음질 테두리가 계획 ================= */
@@ -1056,45 +1044,61 @@
     $('#f2Sr').replaceChildren(srTable(t.srCap, t.sr, F.colors.map(c => [`${c.no} ${colName(c)}`, pcsL(c.sold), c.left ? pcsL(c.left) : t.out])));
   }
 
-  /* ================= 그림 3: 사이즈 곡선. 판 비중(면)과 들여온 비중(박음질 선), 축 이름표는 사이즈 칩 ================= */
+  /* ================= 그림 3: 사이즈 가이드 줄자. 치수 범위마다 판 비중 막대, 들여온 비중은 박음질 테두리, 아래에 사이즈 칩 =================
+     uniqlo.com 사이즈 가이드처럼 사이즈를 몸 치수 범위로 읽는다. 영어 화면은 인치(½인치 눈금), 한국어는 cm(1cm 눈금). 전체 보기는 여성 · 남성 두 줄이 같은 눈금을 쓴다 */
   const F3 = { i: 0 };
-  const smooth = pts => { let d = 'M' + pts[0][0] + ' ' + pts[0][1]; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + p2[1]; } return d; };
   function renderF3(animate) {
-    const F = facts(), t = L().f3, ko = KO(), host = $('#f3'), plot = $('#f3Plot'), zs = F.sizes, n = zs.length;
+    const F = facts(), t = L().f3, ko = KO(), host = $('#f3'), plot = $('#f3Plot'), rows = F.srows, two = rows.length > 1;
     $('#f3T').textContent = glue(t.title(F));
-    $('#f3S').textContent = t.sub(F);
-    keys('#f3K', [['area', null, t.kSold], ['dash', C.ink, t.kBuy]]);
+    $('#f3S').textContent = t.sub;
+    keys('#f3K', [['sq', C.ink, t.kHot], ['sq', C.grey2, t.kSold], ['dash', C.ink, t.kBuy]]);
     const { W, H } = box(plot); mark(plot);
-    const T0 = 26, BOT = 78, B = H - BOT, PH = B - T0, side = Math.min(56, W * .09), X = i => side + (W - side * 2) / (n - 1) * i;
-    const top = Math.max(...zs.map(s => Math.max(s.ss, s.bs))) * 1.2, Y = v => B - v / top * PH;
+    const IN = !ko, u = v => IN ? v / 2.54 : v;
+    const lo = Math.min(...rows.map(r => r.zs[0].r[0])) - 2, hi = Math.max(...rows.map(r => r.zs[r.zs.length - 1].r[1])) + 2;
+    const X = v => (v - lo) / (hi - lo) * W;
+    const rowH = H / rows.length, TAPE = 24, CHIP = 28, top = Math.max(...rows.flatMap(r => r.zs.map(q => Math.max(q.ss, q.bs)))) * 1.08;
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
-    for (let v = .1; v < top; v += .1) svg.append(sv('line', { x1: 0, x2: W, y1: Y(v), y2: Y(v), stroke: C.hair }), W < 460 ? null : sv('text', { x: 0, y: Y(v) - 5, ...T11, text: pct(v) }));
-    const ext = k => [[0, Y(zs[0][k] * .45)]].concat(zs.map((s, i) => [X(i), Y(s[k])]), [[W, Y(zs[n - 1][k] * .45)]]);
-    const ps = ext('ss'), pb = ext('bs');
-    svg.append(sv('path', { d: smooth(ps) + ` L${W} ${B} L0 ${B}Z`, fill: C.grey2, class: anim(animate) ? 'fade' : null }));
-    svg.append(sv('path', { d: smooth(ps), fill: 'none', stroke: C.ink, 'stroke-width': 2 }));
-    svg.append(sv('path', { d: smooth(pb), fill: 'none', stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
-    svg.append(sv('line', { x1: 0, x2: W, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1.5 }));
-    const guide = sv('line', { x1: 0, x2: 0, y1: T0 - 8, y2: B, stroke: C.ink, 'stroke-width': 1, opacity: 0 });
-    svg.append(guide);
-    const small = W < 460, cwMax = (W - side * 2) / (n - 1) - 6;
-    zs.forEach((s, i) => {
-      const x = X(i), cwd = Math.min(cwMax, Math.max(small ? 34 : 40, textW(s.z, small ? 13 : 15, 700, true) + (small ? 10 : 18)));
-      svg.append(sv('circle', { cx: x, cy: Y(s.ss), r: 4, fill: '#fff', stroke: C.ink, 'stroke-width': 2 }));
-      svg.append(sv('text', { x, y: Y(Math.max(s.ss, s.bs)) - 14, 'text-anchor': 'middle', 'font-size': small ? 14 : 16, 'font-weight': 700, fill: C.ink, text: pct(s.ss) }));
-      svg.append(sv('rect', { x: x - cwd / 2, y: B + 13, width: cwd, height: 36, fill: s.out ? C.ink : '#fff', stroke: s.out ? C.ink : C.mute, 'stroke-width': 1.2 }));
-      svg.append(sv('text', { x, y: B + 36.5, 'text-anchor': 'middle', 'font-size': small ? 13 : 15, 'font-weight': 700, fill: s.out ? '#fff' : C.ink, text: s.z }));
-      svg.append(sv('text', { x, y: B + 68, 'text-anchor': 'middle', 'font-size': small ? 12 : 13.5, 'font-weight': s.d >= 4 ? 800 : 600, fill: s.d >= 4 ? C.ink : C.mute, text: s.d === 0 ? '0' : (s.d > 0 ? '+' : '−') + pts(s.d) }));
+    const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0 });
+    const items = [];
+    rows.forEach((r, ri) => {
+      const y0 = ri * rowH, lab = two ? 22 : 4, ty = y0 + rowH - TAPE - CHIP - 34, PH = ty - y0 - lab - 26;
+      const m = t.m[SG[r.d].m];
+      if (two) svg.append(sv('text', { x: 0, y: y0 + 12, 'font-size': 12, 'font-weight': 700, 'letter-spacing': ko ? null : '.08em', fill: C.ink, class: 'kt', text: `${deptOf(r.d).tab} · ${ko ? m : m.toUpperCase()}` }));
+      // 막대: 치수 범위 폭, 높이는 판 비중. 들여온 비중은 박음질 테두리
+      r.zs.forEach((q, i) => {
+        const x0 = X(q.r[0]) + 1.5, x1 = X(q.r[1]) - 1.5, w = x1 - x0, hS = q.ss / top * PH, hB = q.bs / top * PH, hotq = q.dd >= 3;
+        svg.append(sv('rect', { x: x0, y: ty - hS, width: w, height: hS, fill: hotq ? C.ink : C.grey2, class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${i * .04}s` } : null }));
+        svg.append(sv('rect', { x: x0 + 2, y: ty - hB, width: w - 4, height: hB, fill: 'none', stroke: C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+        if (w > 26) svg.append(sv('text', { x: (x0 + x1) / 2, y: ty - Math.max(hS, hB) - 7, 'text-anchor': 'middle', 'font-size': w > 44 ? 15 : 12.5, 'font-weight': 700, fill: C.ink, text: pct(q.ss) }));
+        // 사이즈 칩과 차이
+        const cy = ty + TAPE + 8, cwd = Math.min(w - 2, Math.max(34, textW(q.z, 14, 700, true) + 16)), cx = (x0 + x1) / 2;
+        svg.append(sv('rect', { x: cx - cwd / 2, y: cy, width: cwd, height: CHIP, fill: q.out ? C.ink : '#fff', stroke: q.out ? C.ink : C.mute, 'stroke-width': 1.1 }));
+        svg.append(sv('text', { x: cx, y: cy + 19, 'text-anchor': 'middle', 'font-size': cwd < 40 ? 12 : 14, 'font-weight': 700, fill: q.out ? '#fff' : C.ink, text: q.z }));
+        if (w > 30) svg.append(sv('text', { x: cx, y: cy + CHIP + 17, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': hotq ? 800 : 500, fill: hotq ? C.ink : C.mute, text: q.dd === 0 ? '0' : (q.dd > 0 ? '+' : '−') + pts(q.dd) }));
+        items.push({ q, r, x0, x1, y0, y1: y0 + rowH, ty, top: ty - Math.max(hS, hB) - 24, m });
+      });
+      // 줄자: 크림색 띠, 짧은 눈금과 긴 눈금, 숫자는 긴 눈금마다
+      svg.append(sv('rect', { x: 0, y: ty, width: W, height: TAPE, fill: C.tape, stroke: C.tapeL, 'stroke-width': .8 }));
+      const step = IN ? .5 : 1, s0 = Math.ceil(u(lo) / step) * step, majEvery = IN ? 2 : 10, minPx = (X(lo + (IN ? 2.54 : 1) * step) - X(lo));
+      for (let v = s0; v <= u(hi) + 1e-9; v += step) {
+        const cm = IN ? v * 2.54 : v, x = X(cm), maj = Math.abs(v / majEvery - Math.round(v / majEvery)) < 1e-6, mid = Math.abs(v / (majEvery / 2) - Math.round(v / (majEvery / 2))) < 1e-6;
+        if (!maj && !mid && minPx < 3.5) continue;
+        svg.append(sv('line', { x1: x, x2: x, y1: ty, y2: ty + (maj ? 11 : mid ? 7.5 : 4), stroke: C.ink, 'stroke-width': maj ? 1.1 : .7 }));
+        if (maj && x > 8 && x < W - 30) svg.append(sv('text', { x: x + 3, y: ty + TAPE - 5, 'font-size': 10.5, 'font-weight': 700, fill: C.ink, text: String(Math.round(v)) }));
+      }
+      svg.append(sv('text', { x: W - 4, y: ty + TAPE - 5, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: C.ink, class: 'kt', text: (two ? '' : m + ' · ') + t.unit }));
     });
+    svg.append(hl);
     plot.replaceChildren(svg);
+    const rng = q => { const a = IN ? q.r[0] / 2.54 : q.r[0], b = IN ? q.r[1] / 2.54 : q.r[1], f = v => IN ? trim(NF(1).format(Math.round(v * 2) / 2)) : String(v); return `${f(a)}–${f(b)} ${t.unit}`; };
     const show = i => {
-      const s = zs[i], o = offsetIn(host, plot);
-      guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('opacity', .5);
-      placeTip(host, tipNodes(s.z, [{ key: C.grey2, kind: 'sq', value: pct(s.ss), label: `${t.sold} · ${pcsL(s.sold)}` }, { key: C.ink, kind: 'ln', value: pct(s.bs), label: `${t.buy} · ${pcsL(s.recv)}` }, s.out ? { value: t.out, label: '', tone: 'bad' } : { value: pcsL(s.left), label: t.left }]), o.x + X(i), o.y + Y(Math.max(s.ss, s.bs)) - 30, o.y + B);
+      const it = items[i], q = it.q, o = offsetIn(host, plot);
+      hl.setAttribute('x', it.x0 - 3); hl.setAttribute('y', it.top); hl.setAttribute('width', it.x1 - it.x0 + 6); hl.setAttribute('height', it.ty + TAPE + CHIP + 14 - it.top); hl.setAttribute('opacity', .45);
+      placeTip(host, tipNodes(`${two ? deptOf(q.d).tab + ' ' : ''}${q.z}`, [{ key: q.dd >= 3 ? C.ink : C.grey2, kind: 'sq', value: pct(q.ss), label: `${t.sold} · ${pcsL(q.sold)}` }, { key: C.ink, kind: 'ln', value: pct(q.bs), label: `${t.buy} · ${pcsL(q.recv)}` }, q.out ? { value: t.out, label: '', tone: 'bad' } : { value: pcsL(q.left), label: t.left }], `${it.m} ${rng(q)}`), o.x + (it.x0 + it.x1) / 2, o.y + it.top, o.y + it.ty);
     };
-    F3.say = i => sayRows(zs[i].z, [{ value: pct(zs[i].ss), label: t.sold }, { value: pct(zs[i].bs), label: t.buy }]);
-    wireItems(host, plot, n, F3, px => Math.max(0, Math.min(n - 1, Math.round((px - side) / ((W - side * 2) / (n - 1))))), show, () => guide.setAttribute('opacity', 0));
-    $('#f3Sr').replaceChildren(srTable(t.srCap, t.sr, zs.map(s => [s.z, pct(s.ss), pct(s.bs), s.out ? t.out : pcsL(s.left)])));
+    F3.say = i => sayRows(`${two ? deptOf(items[i].q.d).tab + ' ' : ''}${items[i].q.z}`, [{ value: pct(items[i].q.ss), label: t.sold }, { value: pct(items[i].q.bs), label: t.buy }]);
+    wireItems(host, plot, items.length, F3, (px, py) => { const ri = Math.min(rows.length - 1, Math.max(0, Math.floor(py / rowH))); let best = 0, bd = 1e9; items.forEach((it, k) => { if (it.r !== rows[ri]) return; const dd = Math.abs((it.x0 + it.x1) / 2 - px); if (dd < bd) { bd = dd; best = k; } }); return best; }, show, () => hl.setAttribute('opacity', 0));
+    $('#f3Sr').replaceChildren(srTable(t.srCap, t.sr, items.map(it => [deptOf(it.q.d).tab, it.q.z, `${it.m} ${rng(it.q)}`, pct(it.q.ss), pct(it.q.bs), it.q.out ? t.out : pcsL(it.q.left)])));
   }
 
   /* ================= 그림 4: 가격 사다리. .90으로 끝나는 가격대마다 판매량, 박음질 눈금이 평소 주, 기간한정이 있는 가격은 빨강 ================= */
@@ -1132,80 +1136,59 @@
     $('#f4Sr').replaceChildren(srTable(t.srCap, t.sr, rows.map(r => [price(r.p), pcsL(r.v), pcsL(r.n), r.o ? t.yes : t.no])));
   }
 
-  /* ================= 그림 5: 시즌 소진 곡선. 주차별 시즌 물량 소진율. 박음질 선이 계획, 가장 앞선 품목군은 먹 면, 가장 뒤진 품목군은 빨간 선 ================= */
-  const F5 = { i: 9 };
+  /* ================= 그림 5: 상품 목록. uniqlo.com 목록 칸의 해부를 그대로 쓰고, 사진 자리에는 일별 판매량을 그린다 =================
+     칸: 일별 막대(계획 이상은 먹, 미만은 회색, 박음질 선이 일별 계획) → 색 칩(품절은 빨간 사선) → 부문 · 사이즈 → 이름 → 빨간 기간한정가격과 취소선 정가
+     → 평점 자리에 계획 대비 · 평소 주 대비 → 재고와 다음 주에 할 일 */
+  const F5 = { i: 0 };
+  const priceNode = p => { const [a, b] = NF(2).format(p).split('.'); return KO() ? h('b', null, a, h('sup', { text: '.' + b }), h('sup', { style: { fontFamily: 'var(--font)', fontWeight: 600 }, text: '달러' })) : h('b', null, h('sup', { text: '$' }), a, h('sup', { text: '.' + b })); };
+  const actOf = o => o.wk < 1 ? ['re', 1] : Math.round(o.perf * 100) < 0 ? ['end', 1] : ['keep', 0];
+  function drawTile(el, o, animate, n) {
+    const t = L().f5, W = Math.max(160, Math.round(el.clientWidth)), H = Math.round(el.clientHeight) || 178;
+    const pad = 14, T0 = 58, B = H - 26, mx = Math.max(...o.days, ...o.dplan) * 1.08, Y = v => B - v / mx * (B - T0), cw = (W - pad * 2) / 7, bw = Math.min(26, cw * .56);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+    const hd = sv('text', { x: pad, y: 34, 'font-size': 26, 'font-weight': 700, fill: C.ink }, pcs(o.sold));
+    hd.append(sv('tspan', { dx: 6, 'font-size': 12.5, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.sold }));
+    svg.append(hd);
+    let d = '';
+    o.days.forEach((v, k) => {
+      const cx = pad + cw * k + cw / 2, up = v >= o.dplan[k];
+      svg.append(sv('rect', { x: cx - bw / 2, y: Y(v), width: bw, height: B - Y(v), fill: up ? C.ink : C.grey2, class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${n * .03 + k * .02}s` } : null }));
+      d += `${k ? 'L' : 'M'}${cx - cw / 2 + 2} ${Y(o.dplan[k])}H${cx + cw / 2 - 2}`;
+      svg.append(sv('text', { x: cx, y: H - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.days[k] }));
+    });
+    svg.append(sv('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }));
+    svg.append(sv('line', { x1: pad, x2: W - pad, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1 }));
+    el.replaceChildren(svg);
+    el._w = Math.round(el.clientWidth);
+  }
   function renderF5(animate) {
-    const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), plot = $('#f5Plot'), A = F.ahead, Bh = F.behind;
+    const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), grid = $('#pgrid'), offers = F.offers;
     $('#f5T').textContent = glue(t.title(F));
     $('#f5S').textContent = t.sub;
-    keys('#f5K', [['line', C.ink, ln(A.id)], ['line', C.redD, ln(Bh.id)], ['line', C.grey3, t.kOther], ['dash', C.ink, t.kPlan]]);
-    const { W, H } = box(plot); mark(plot);
-    const padL = 34, padR = 12, T0 = 14, BOT = 30, B = H - BOT, X = w => padL + (W - padL - padR) / 15 * (w - 1), Y = v => B - v / 100 * (B - T0);
-    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
-    [25, 50, 75, 100].forEach(v => svg.append(sv('line', { x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: C.hair }), sv('text', { x: padL - 8, y: Y(v) + 4, 'text-anchor': 'end', ...T11, text: v + '%' })));
-    const path = st => st.map((v, i) => (i ? 'L' : 'M') + X(i + 1) + ' ' + Y(v)).join('');
-    svg.append(sv('path', { d: path(A.st) + DATA.target.slice(0, 10).map((v, i) => `L${X(i + 1)} ${Y(v)}`).reverse().join('') + 'Z', fill: C.grey2, opacity: .7, class: anim(animate) ? 'fade' : null }));
-    F.season.filter(s => s !== A && s !== Bh).forEach(s => svg.append(sv('path', { d: path(s.st), fill: 'none', stroke: C.grey3, 'stroke-opacity': .7, 'stroke-width': 1.2 })));
-    svg.append(sv('path', { d: DATA.target.map((v, i) => (i ? 'L' : 'M') + X(i + 1) + ' ' + Y(v)).join(''), fill: 'none', stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
-    svg.append(sv('text', { x: X(16), y: Y(DATA.target[15]) - 9, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.ink, class: 'kt', text: `${t.plan} ${DATA.target[15]}%` }));
-    svg.append(sv('path', { d: path(Bh.st), fill: 'none', stroke: C.redD, 'stroke-width': 2 }));
-    svg.append(sv('path', { d: path(A.st), fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }));
-    svg.append(sv('line', { x1: padL, x2: W - padR, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1.5 }));
-    // 이 속도면 언제 다 팔리나: 가장 앞선 품목군만
-    if (A.out <= 16) {
-      svg.append(sv('line', { x1: X(10), y1: Y(A.st[9]), x2: X(A.out), y2: Y(100), stroke: C.ink, 'stroke-width': 1.6, 'stroke-dasharray': '1.5 4', 'stroke-linecap': 'round' }));
-      svg.append(sv('circle', { cx: X(A.out), cy: Y(100), r: 4, fill: '#fff', stroke: C.ink, 'stroke-width': 1.8 }));
-      const gs = t.gone(Math.ceil(A.out)), right = X(A.out) + 12 + textW(gs, 12.5, 700, !ko) <= W - padR;
-      svg.append(sv('text', { x: X(A.out) + (right ? 12 : -12), y: Y(100) + 4.5, 'text-anchor': right ? 'start' : 'end', 'font-size': 12.5, 'font-weight': 700, fill: C.ink, class: 'kt', text: gs }));
-    }
-    [[A, C.ink], [Bh, C.redD]].forEach(([s, col]) => svg.append(sv('circle', { cx: X(10), cy: Y(s.st[9]), r: 4.5, fill: col, stroke: '#fff', 'stroke-width': 1.5 })));
-    const small = W < 460;
-    svg.append(sv('text', { x: X(10) - 9, y: Y(A.st[9]) - 9, 'text-anchor': 'end', 'font-size': small ? 13 : 15, 'font-weight': 700, fill: C.ink, class: 'kt', text: `${ln(A.id)} ${Math.round(A.st[9])}%` }));
-    svg.append(sv('text', { x: X(10) + 10, y: Y(Bh.st[9]) + 16, 'font-size': small ? 13 : 15, 'font-weight': 700, fill: C.red, class: 'kt', text: `${ln(Bh.id)} ${Math.round(Bh.st[9])}%` }));
-    [[1, 0, 'start'], [10, 1, 'middle'], [16, 2, 'end']].forEach(([w, k, an]) => svg.append(sv('text', { x: X(w), y: B + 19, 'text-anchor': an, 'font-size': 11.5, 'font-weight': w === 10 ? 700 : 500, fill: w === 10 ? C.ink : C.mute, class: 'kt', text: small && w !== 10 ? t.wkD[k].split(' · ')[0] : t.wkD[k] })));
-    range(16).forEach(i => svg.append(sv('line', { x1: X(i + 1), x2: X(i + 1), y1: B, y2: B + 4, stroke: C.ink, 'stroke-width': 1 })));
-    const guide = sv('line', { x1: X(10), x2: X(10), y1: T0, y2: B, stroke: C.ink, 'stroke-width': 1, opacity: 0 });
-    svg.append(guide);
-    plot.replaceChildren(svg);
-    const show = i => {
-      const w = i + 1, o = offsetIn(host, plot);
-      guide.setAttribute('x1', X(w)); guide.setAttribute('x2', X(w)); guide.setAttribute('opacity', .5);
-      const rows = [{ key: C.ink, kind: 'sq', value: Math.round(A.st[i]) + '%', label: `${ln(A.id)} · ${t.thisWk} ${pcs(A.wk[i])}` }, { key: C.redD, kind: 'sq', value: Math.round(Bh.st[i]) + '%', label: `${ln(Bh.id)} · ${t.thisWk} ${pcs(Bh.wk[i])}` }, { key: C.ink, kind: 'ln', value: DATA.target[i] + '%', label: t.plan }];
-      placeTip(host, tipNodes(t.wk(w), rows), o.x + X(w), o.y + Y(Math.max(A.st[i], DATA.target[i])) - 6, o.y + B);
-    };
-    F5.say = i => sayRows(t.wk(i + 1), [{ value: Math.round(A.st[i]) + '%', label: ln(A.id) }, { value: Math.round(Bh.st[i]) + '%', label: ln(Bh.id) }, { value: DATA.target[i] + '%', label: t.plan }]);
-    wireItems(host, plot, 10, F5, px => Math.max(0, Math.min(9, Math.round((px - padL) / ((W - padL - padR) / 15)))), show, () => guide.setAttribute('opacity', 0));
-    $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, F.season.slice().sort((a, b) => b.d10 - a.d10).map(s => [ln(s.id), Math.round(s.st[9]) + '%', (s.d10 < 0 ? '−' : '+') + pts(s.d10)])));
-  }
-
-  /* ================= 표 1: 기간한정 품목. 내린 값은 빨강, 정가는 취소선, 판매 옆 막대와 계획 눈금, 다음 주에 할 일 ================= */
-  const T1 = { i: 0 };
-  function renderT1() {
-    const F = facts(), t = L().t1, ko = KO(), host = $('#t1'), boxEl = $('#t1Box');
-    $('#t1T').textContent = glue(t.title(F));
-    $('#t1S').textContent = t.sub;
-    $('#t1N').textContent = glue(t.note(F));
-    const mx = Math.max(...F.offers.map(o => Math.max(o.sold, o.plan)));
-    const priceNode = p => { const [a, b] = NF(2).format(p).split('.'); return ko ? h('b', null, a, h('sup', { text: '.' + b }), h('sup', { style: { fontFamily: 'var(--font)', fontWeight: 600 }, text: '달러' })) : h('b', null, h('sup', { text: '$' }), a, h('sup', { text: '.' + b })); };
-    const act = o => o.wk < 1 ? ['re', 1] : Math.round(o.perf * 100) < 0 ? ['end', 1] : ['keep', 0];
-    const body = F.offers.map((o, i) => {
-      const d = deptOf(o.d), bad = Math.round(o.perf * 100) < 0, [ak, ab] = act(o);
-      return h('tr', { 'data-say': `${d.tab} ${nm(prodOf(o.p))}: ${price(o.price)}, ${pcsL(o.sold)}, ${t.act[ak]}` },
-        h('td', null, h('span', { class: 'it-t', text: `${d.tab}, ${d.range}` }), h('span', { class: 'it-n', text: nm(prodOf(o.p)) })),
-        h('td', { class: 'pr' }, priceNode(o.price), h('s', { text: price(o.was) })),
-        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pcs(o.sold) }), h('span', { class: 'ub' }, h('i', { class: i === 0 ? 'top' : null, style: { width: (o.sold / mx * 100).toFixed(1) + '%' } }), h('em', { style: { left: (o.plan / mx * 100).toFixed(1) + '%' } })))),
-        h('td', { class: 'nb' + (bad ? ' bad' : ''), text: chg0(o.perf) }),
-        h('td', { class: 'nb', text: NF(1).format(o.up) + '×' }),
-        h('td', { class: 'nb' + (o.wk < 1 ? ' bad' : ''), text: wks(o.wk) }),
-        h('td', { class: 'act' + (ab ? ' bad' : ''), text: t.act[ak] }));
+    $('#f5N').textContent = glue(t.note(F));
+    keys('#f5K', [['sq', C.ink, t.kUp], ['sq', C.grey2, t.kDown], ['dash', C.ink, t.kPlan], ['out', null, t.kOut]]);
+    grid.style.setProperty('--pc', offers.length % 4 === 0 ? 4 : 3);
+    const tiles = offers.map(o => {
+      const d = deptOf(o.d), pr = prodOf(o.p), bad = Math.round(o.perf * 100) < 0, [ak, ab] = actOf(o);
+      const m = t.m(h('b', { class: bad ? 'bad' : null, text: chg0(o.perf) }), h('b', { text: KO() ? NF(1).format(o.up) + '배' : NF(1).format(o.up) + '×' }));
+      return h('div', { class: 'pt', 'data-say': `${d.tab} ${nm(pr)}: ${price(o.price)}, ${pcsL(o.sold)}, ${chg0(o.perf).replace('▼', '−').replace('▲', '+')}, ${t.act[ak]}` },
+        h('div', { class: 'pt-img' }),
+        h('ul', { class: 'pt-sw', 'aria-hidden': 'true' }, o.cols.slice().sort((x, y) => (x[1] ? 1 : 0) - (y[1] ? 1 : 0)).map(([ci, left]) => h('li', { class: left ? null : 'out', style: { '--c': DATA.colors[ci].hex } }))),
+        h('p', { class: 'pt-t', text: `${d.tab}, ${d.range.replace('-', '–')}` }),
+        h('p', { class: 'pt-n', text: nm(pr) }),
+        h('p', { class: 'pt-p' }, priceNode(o.price), h('s', { text: price(o.was) }), h('span', { class: 'pt-u', text: t.until })),
+        h('p', { class: 'pt-m' }, ...m),
+        h('p', { class: 'pt-a' }, h('span', null, ...t.stock(h('b', { class: o.wk < 1 ? 'bad' : null, text: wks(o.wk) }))), h('em', { class: 'pt-act' + (ab ? ' on' : ''), text: t.act[ak] })));
     });
-    const table = h('table', { class: 't1' }, h('caption', { class: 'sr-only', text: t.title(F) }),
-      h('thead', null, h('tr', null, t.cols.map((c, i) => h('th', { scope: 'col', class: i === 2 ? 'tu' : null, text: c })))), h('tbody', null, body));
-    boxEl.replaceChildren(table);
-    wireRows(host, boxEl, 'tbody tr', T1, (i, row) => {
-      const o = F.offers[i], r = offsetIn(host, row);
-      placeTip(host, tipNodes(nm(prodOf(o.p)), [{ value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` }, { value: pcsL(o.normal), label: t.tip.norm }, { value: pcsL(o.left), label: t.tip.left }, { value: price(o.price), label: `${t.tip.until} · ${price(o.was)}` }], `${deptOf(o.d).tab}, ${deptOf(o.d).range} · ${t.tip.id} ${o.id}`), r.x + r.w * .5, r.y, r.y + r.h);
+    grid.replaceChildren(...tiles);
+    tiles.forEach((el, i) => drawTile($('.pt-img', el), offers[i], animate, i));
+    grid._w = Math.round(grid.clientWidth);
+    wireRows(host, grid, '.pt', F5, (i, el) => {
+      const o = offers[i], r = offsetIn(host, $('.pt-img', el)), outs = o.cols.filter(c => !c[1]).map(c => `${DATA.colors[c[0]].no} ${colName(DATA.colors[c[0]])}`);
+      const best = o.days.indexOf(Math.max(...o.days));
+      placeTip(host, tipNodes(nm(prodOf(o.p)), [{ value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` }, { value: pcsL(o.normal), label: t.tip.norm }, { value: pcsL(o.left), label: t.tip.left }, { value: pcs(o.days[best]), label: `${t.dayL[best]} · ${t.tip.day}` }, outs.length ? { value: outs.join(', '), label: t.tip.outs, tone: 'bad' } : null], `${deptOf(o.d).tab}, ${deptOf(o.d).range} · ${price(o.price)} · ${t.until}`), r.x + r.w / 2, r.y, r.y + r.h);
     });
+    $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, offers.map(o => [`${deptOf(o.d).tab} ${nm(prodOf(o.p))}`, price(o.price), pcsL(o.sold), pcsL(o.plan), chg0(o.perf).replace('▼', '−').replace('▲', '+'), wks(o.wk), t.act[actOf(o)[0]]])));
   }
 
   /* ================= 만드는 법: 그림 2를 다시 그린다 ================= */
@@ -1262,23 +1245,23 @@
     };
     const J = {
       prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '12월 6~12일 겨울 세일 주간 보고 대시보드를 만들어 줘. 매출과 품목군, 기간한정 품목이 어떻게 팔렸는지 보는 보고서야.'], [0, ''],
-        [0, '첫 화면: 결과를 말하는 머리 문장, 줄자 셋(매출 · 객수 · 객단가, 계획과 지난해 표시), 그림 1 품목군별 판매량을 옷걸이 레일로. 그 아래 그림 2 플리스 재킷의 색상별 판매량과 남은 재고를 줄무늬로.'], [0, ''],
-        [0, '01 사이즈와 가격: 그림 3 사이즈 곡선(판 비중 대 들여온 비중), 그림 4 가격대별 판매량.'], [0, '02 시즌과 다음 주: 그림 5 시즌 물량 소진율과 계획, 표 1 기간한정 품목과 다음 주에 할 일.'], [0, ''],
+        [0, '첫 화면: 결과를 말하는 머리 문장, 가격처럼 세운 KPI 셋(매출 · 객수 · 객단가, 지난해와 계획 대비), 그림 1 품목군별 판매량을 옷걸이 레일로. 그 아래 그림 2 플리스 재킷의 색상별 판매량과 남은 재고를 줄무늬로.'], [0, ''],
+        [0, '01 사이즈와 가격: 그림 3 사이즈 가이드 줄자 위의 판매 비중 대 들여온 비중, 그림 4 가격대별 판매량.'], [0, '02 기간한정 품목: 그림 5 상품 목록 칸마다 일별 판매량, 가격, 재고와 다음 주에 할 일.'], [0, ''],
         [0, '위에 부문 탭(전체 · WOMEN · MEN · KIDS · BABY)을 두고 모든 카드에 적용해 줘. 그림 2의 데이터는 colors.csv야.']]
         : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our winter sale week report for December 6–12: how sales, the product lines and the limited offers did.'], [0, ''],
-        [0, 'First screen: a headline that states the result, three tape measures (net sales, customers, average purchase, with plan and last year marked), and Figure 1: pieces sold by line on a rail. Below, Figure 2: the fleece jacket’s pieces sold and stock left by color, as stripes.'], [0, ''],
-        [0, '01 Sizes and prices: Figure 3 the size curve (share sold against share bought), Figure 4 pieces sold by price point.'], [0, '02 The season and next week: Figure 5 season stock sold against plan, Table 1 the limited offers and what to do next week.'], [0, ''],
+        [0, 'First screen: a headline that states the result, three KPIs set like price tags (net sales, customers, average purchase, against last year and plan), and Figure 1: pieces sold by line on a rail. Below, Figure 2: the fleece jacket’s pieces sold and stock left by color, as stripes.'], [0, ''],
+        [0, '01 Sizes and prices: Figure 3 share sold against share bought by size, on the size guide tape, Figure 4 pieces sold by price point.'], [0, '02 Limited-time offers: Figure 5 a product tile per offer with pieces per day, price, stock and next week’s action.'], [0, ''],
         [0, 'Put the department tabs (ALL, WOMEN, MEN, KIDS, BABY) at the top and apply them to every card. Figure 2 reads colors.csv.']],
       plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사 이름 옆에 부문 탭'], [0, kv('부문 탭', '전체 · WOMEN · MEN · KIDS · BABY, 고른 탭은 먹 #33363b 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
-        [0, '# 첫 화면 · 세일 주간이 계획대로였나'], [0, kv('결과 문장', '품절 소식만 빨강 #ee0000')], [0, kv('줄자 셋', '값만큼 뽑은 줄자, 빨간 끝이 이번 주, 박음질이 계획, 세모가 지난해')], [0, kv('그림 1', '옷걸이 레일: 막대 길이가 판매량, 박음질 테두리가 계획')],
+        [0, '# 첫 화면 · 세일 주간이 계획대로였나'], [0, kv('결과 문장', '품절 소식만 빨강 #ee0000')], [0, kv('KPI 셋', '가격표처럼 큰 숫자, 소수는 위첨자, 지난해 · 계획 대비')], [0, kv('그림 1', '옷걸이 레일: 막대 길이가 판매량, 박음질 테두리가 계획')],
         [0, kv('그림 2', '줄무늬 원단: 색상별 판매량과 남은 재고, 품절은 빨간 글자')], [0, ''],
-        [0, '# 01 · 사이즈와 가격'], [0, kv('그림 3', '사이즈 곡선: 판 비중은 면, 들여온 비중은 박음질 선, 축은 사이즈 칩')], [0, kv('그림 4', '가격 사다리: 가격대별 막대, 기간한정 가격은 빨강')], [0, ''],
-        [0, '# 02 · 시즌과 다음 주'], [0, kv('그림 5', '시즌 소진 곡선: 앞선 품목군은 면, 뒤진 품목군은 빨간 선')], [0, kv('표 1', '기간한정 품목: 내린 값 빨강, 정가 취소선, 다음 주에 할 일')]]
+        [0, '# 01 · 사이즈와 가격'], [0, kv('그림 3', '사이즈 가이드 줄자: 치수 범위마다 판 비중 막대, 들여온 비중은 박음질 테두리, 아래 사이즈 칩')], [0, kv('그림 4', '가격 사다리: 가격대별 막대, 기간한정 가격은 빨강')], [0, ''],
+        [0, '# 02 · 기간한정 품목'], [0, kv('그림 5', '상품 목록 칸: 일별 막대 → 색 칩 → 부문 · 사이즈 → 이름 → 빨간 가격 → 계획 대비 → 재고와 할 일')]]
         : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, department tabs beside the company name'], [0, kv('Tabs', 'ALL · WOMEN · MEN · KIDS · BABY, the chosen one underlined in ink #33363b')], [0, kv('EN/KO', 'far right')], [0, ''],
-        [0, '# First screen · did sale week go to plan'], [0, kv('Headline', 'only the sold-out news in red #ee0000')], [0, kv('Three tapes', 'a tape pulled out to the value, red tip is this week, stitch is plan, triangle is last year')], [0, kv('Figure 1', 'the rail: bar length is pieces sold, stitched outline is plan')],
+        [0, '# First screen · did sale week go to plan'], [0, kv('Headline', 'only the sold-out news in red #ee0000')], [0, kv('Three KPIs', 'big numbers set like price tags, decimals raised, vs last year and plan')], [0, kv('Figure 1', 'the rail: bar length is pieces sold, stitched outline is plan')],
         [0, kv('Figure 2', 'striped cloth: pieces sold and stock left by color, sold out in red text')], [0, ''],
-        [0, '# 01 · Sizes and prices'], [0, kv('Figure 3', 'size curve: share sold as an area, share bought as a stitched line, size chips on the axis')], [0, kv('Figure 4', 'price ladder: a bar per price point, limited-offer prices in red')], [0, ''],
-        [0, '# 02 · The season and next week'], [0, kv('Figure 5', 'season curve: the line ahead as an area, the line behind in red')], [0, kv('Table 1', 'limited offers: marked-down price in red, regular price struck through, next week’s action')]],
+        [0, '# 01 · Sizes and prices'], [0, kv('Figure 3', 'size guide tape: a bar of share sold over each size’s range, share bought as a stitched outline, size chips below')], [0, kv('Figure 4', 'price ladder: a bar per price point, limited-offer prices in red')], [0, ''],
+        [0, '# 02 · Limited-time offers'], [0, kv('Figure 5', 'product tiles: daily bars → color chips → department and sizes → name → red price → vs plan → stock and action')]],
       js: [
         [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
         [0, `const dept = ${q(dept)};${' '.repeat(Math.max(1, 12 - dept.length))}// ${c.filter}`], [0, 'const rows = await load("colors.csv", { dept });'], [0, ''],
@@ -1507,7 +1490,7 @@
     syncTabs(); renderBuildStatic();
   }
   function renderAll(animate) {
-    renderHead(); renderF1(animate); renderF2(animate); renderF3(animate); renderF4(animate); renderF5(animate); renderT1(); renderBench();
+    renderHead(); renderF1(animate); renderF2(animate); renderF3(animate); renderF4(animate); renderF5(animate); renderBench();
   }
   function keepInUrl() {
     try {
@@ -1533,7 +1516,7 @@
   }
   // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
   const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
-  const redraws = [['#tapes', drawTapes], ['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())], ['#wbPlot', drawBench]];
+  const redraws = [['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#pgrid', () => renderF5(early())], ['#wbPlot', drawBench]];
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(entries => {
       for (const en of entries) {
