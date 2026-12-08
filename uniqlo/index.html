@@ -128,18 +128,19 @@
   .t1 .pr b sup{font-size:.55em;vertical-align:top;position:relative;top:.12em}
   .t1 .pr s{display:block;font-family:var(--num);font-size:12.5px;color:var(--mute)}
   .t1 th.tu,.t1 td.tu{text-align:left}
-  .t1 th.tu{width:22%}
-  .t1 th:first-child{width:30%}
+  .t1 th.tu{width:20%}
+  .t1 th:first-child{width:32%}
   .t1 .u{display:flex;align-items:center;gap:9px}
   .t1 .u b{min-width:3.1em;text-align:right;font-family:var(--num);font-size:16px;font-weight:700;color:var(--ink)}
   .t1 .u .ub{position:relative;display:block;flex:1 1 60px;min-width:44px;height:12px;background:var(--soft)}
   .t1 .u .ub i{position:absolute;left:0;top:0;bottom:0;background:var(--grey2)}
-  .t1 .u .ub i.hero{background:var(--ink)}
+  .t1 .u .ub i.top{background:var(--ink)}
   .t1 .u .ub em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.4px dashed var(--ink)}
   .t1 .nb{font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink)}
   .t1 .bad{color:var(--red);font-weight:700}
-  .t1 .act{font-size:13px;font-weight:700;color:var(--ink)}
-  .t1 .act.bad{color:var(--red)}
+  @media (min-width:1360px){.t1 .it-n{white-space:nowrap}.t1 .u .ub{flex-basis:40px}}
+  .t1 .act{font-size:13px;font-weight:500;color:var(--mute)}
+  .t1 .act.bad{font-weight:700;color:var(--ink)}
 
   /* ---------- 툴팁 ---------- */
   .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:190px;max-width:320px;background:#fff;color:var(--body);border:1px solid var(--line);border-radius:3px;padding:10px 13px 11px;box-shadow:0 6px 22px rgba(30,33,40,.14);opacity:0;transition:opacity .12s ease}
@@ -496,7 +497,7 @@
 
   /* 색: uniqlo.com에서 읽은 값(2026-12-06)은 글자 #000000 · 보조 #6a6a6a · 선 #dadada · 면 #f4f4f4, 내린 값과 주목의 빨강 #ee0000.
      화면에서는 검정을 한 단계 옅은 먹 #33363b로 쓰고, 빨강 #ee0000은 글자와 가는 표식(줄자 끝, 가격, 품절, 계획 미달)에만 쓴다. 면으로 칠하지 않는다.
-     그림의 주인공은 먹 #33363b, 나머지는 회색 #c9ccd2다(무채색 둘이라 밝기 차이로 구분: 흰 바탕 12.2:1 대 1.6:1, 늘 값 라벨과 함께).
+     그림의 주인공은 먹 #33363b, 나머지는 회색 #c9ccd2다(무채색 둘이라 밝기 차이로 구분: 흰 바탕 12.1:1 대 1.6:1, 늘 값 라벨과 함께).
      그림 5의 뒤진 품목군 선은 데이터용 빨강 #d92b25(UI 값에서 한 단계. validate_palette.js: 먹 · 회색과 색각 이상 ΔE 21 이상, 일반 28 이상).
      그림 2의 줄무늬는 옷의 실제 색이다. 범주 색이 아니라 상품 속성이라 색 검사 대상이 아니고, 줄마다 번호 · 이름 · 값이 붙는다. */
   const C = {
@@ -716,7 +717,7 @@
       f1: {
         n: '그림 1',
         title: F => `${jo(ln(F.lines[0].id), '과')} ${jo(ln(F.lines[1].id), '이')} 가장 많이 팔렸고, ` + (F.short.length ? `${jo(listKo(F.short.slice(0, 2).map(l => ln(l.id))), '은')} 계획에 못 미쳤습니다` : '모든 품목군이 계획을 넘었습니다'),
-        sub: '품목군별 이번 주 판매량 · 박음질 테두리가 계획',
+        sub: '품목군별 이번 주 판매량 · 박음질 테두리가 계획 · ▲▼는 계획 대비',
         sold: '판매', plan: '계획', vs: '계획 대비', share: '전체 판매량의',
         sr: ['품목군', '판매', '계획', '계획 대비'], srCap: '그림 1을 표로: 품목군별 판매량과 계획'
       },
@@ -754,7 +755,7 @@
         n: '그림 5',
         title: F => `${jo(ln(F.ahead.id), '은')} 시즌 물량의 ${Math.round(F.ahead.st[9])}%를 팔아 계획보다 ${pts(F.ahead.d10)} 앞섰고, ${jo(ln(F.behind.id), '은')} ${pts(F.behind.d10)} 뒤졌습니다`,
         sub: '주차별 시즌 물량 소진율 · 박음질 선이 계획',
-        plan: '계획', now: '이번 주', gone: w => `이 속도면 ${w}주차에 소진`, kOther: '다른 품목군',
+        plan: '계획', now: '이번 주', gone: w => `이 속도면 ${w}주차에 소진`, kOther: '다른 품목군', kPlan: '계획',
         wk: w => `${w}주차`, wkD: ['1주차 · 10/4', '10주차 · 12/6', '16주차 · 1/17'], thisWk: '이번 주 판매',
         sr: ['품목군', '소진율', '계획 대비'], srCap: '그림 5를 표로: 10주차 품목군별 시즌 물량 소진율'
       },
@@ -802,7 +803,7 @@
       f1: {
         n: 'FIGURE 1',
         title: F => `${cap(ln(F.lines[0].id))} and ${low(ln(F.lines[1].id))} sold the most; ` + (F.short.length ? `${andList(F.short.slice(0, 2).map(l => low(ln(l.id))))} fell short of plan` : 'every line beat plan'),
-        sub: 'Pieces sold this week by line · the stitched outline is the plan',
+        sub: 'Pieces sold this week by line · the stitched outline is the plan · ▲▼ is vs plan',
         sold: 'sold', plan: 'plan', vs: 'vs plan', share: 'of all pieces',
         sr: ['Line', 'Sold', 'Plan', 'vs plan'], srCap: 'Figure 1 as a table: pieces sold and plan by line'
       },
@@ -841,7 +842,7 @@
         n: 'FIGURE 5',
         title: F => `${cap(ln(F.ahead.id))} has sold ${Math.round(F.ahead.st[9])}% of its season stock, ${pts(F.ahead.d10)} ahead of plan; ${low(ln(F.behind.id))} is ${pts(F.behind.d10)} behind`,
         sub: 'Share of season stock sold, week by week · the stitched line is the plan',
-        plan: 'plan', now: 'this week', gone: w => `gone by week ${w} at this pace`, kOther: 'Other lines',
+        plan: 'plan', now: 'this week', gone: w => `gone by week ${w} at this pace`, kOther: 'Other lines', kPlan: 'Plan',
         wk: w => `Week ${w}`, wkD: ['Wk 1 · Oct 4', 'Wk 10 · Dec 6', 'Wk 16 · Jan 17'], thisWk: 'sold this week',
         sr: ['Line', 'Sold through', 'vs plan'], srCap: 'Figure 5 as a table: share of season stock sold by line at week 10'
       },
@@ -929,16 +930,16 @@
     const host = $('#tapes'); host._w = Math.round(host.clientWidth);
     for (const d of TAPES) {
       const el = $(`.tp-s[data-k="${d.k}"]`); if (!el) continue;
-      const W = Math.max(120, Math.round(el.clientWidth)), T0 = 4, HH = 20, m = Math.max(d.v, d.ly, d.pl) * 1.06, X = x => x / m * (W - 2);
+      const W = Math.max(120, Math.round(el.clientWidth)), T0 = 4, HH = 22, m = Math.max(d.v, d.ly, d.pl) * 1.06, X = x => x / m * (W - 2);
       const minor = niceStep(m / (W < 330 ? 34 : 52)), n = Math.floor(d.v / minor + 1e-9);
-      const svg = sv('svg', { width: W, height: 42, viewBox: `0 0 ${W} 42`, role: 'img', 'aria-hidden': 'true' },
+      const svg = sv('svg', { width: W, height: 44, viewBox: `0 0 ${W} 44`, role: 'img', 'aria-hidden': 'true' },
         sv('title', { text: `${d.txt(d.v)} · ${t.mPlan} ${d.txt(d.pl)} · ${t.mLy} ${d.txt(d.ly)}` }));
-      svg.append(sv('line', { x1: 0, x2: W, y1: T0 + HH, y2: T0 + HH, stroke: C.hair }));
+      svg.append(sv('line', { x1: 0, x2: Math.min(W, X(Math.max(d.v, d.pl, d.ly)) + 8), y1: T0 + HH, y2: T0 + HH, stroke: C.line }));
       svg.append(sv('rect', { x: 0, y: T0, width: X(d.v), height: HH, fill: C.tape, stroke: C.tapeL, 'stroke-width': .8 }));
       for (let i = 0; i <= n; i++) {
         const v = i * minor, maj = i % 10 === 0, mid = i % 5 === 0;
         svg.append(sv('line', { x1: X(v), x2: X(v), y1: T0 + HH, y2: T0 + HH - (maj ? 11 : mid ? 8 : 4.5), stroke: C.ink, 'stroke-width': maj ? 1.1 : .7 }));
-        if (maj && i > 0) { const s = d.lab(Math.round(v * 1000) / 1000); if (X(v) + 4 + s.length * 5.6 < X(d.v) - 4) svg.append(sv('text', { x: X(v) + 3, y: T0 + 9.5, 'font-size': 9.5, 'font-weight': 700, fill: C.ink, text: s })); }
+        if (maj && i > 0) { const s = d.lab(Math.round(v * 1000) / 1000); if (X(v) + 4 + s.length * 6.4 < X(d.v) - 4) svg.append(sv('text', { x: X(v) + 3.5, y: T0 + 10.5, 'font-size': 11, 'font-weight': 700, fill: C.ink, text: s })); }
       }
       svg.append(sv('line', { x1: X(d.pl), x2: X(d.pl), y1: T0 - 3, y2: T0 + HH + 5, stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' }));
       svg.append(sv('path', { d: `M${X(d.ly) - 4.5} ${T0 + HH + 11}h9l-4.5 -7z`, fill: C.mute }));
@@ -968,7 +969,7 @@
       if (textW(name, fs, 700, !ko) > cw - 6 && words.length > 1) {
         svg.append(sv('text', { x: cx, y: RY - 25, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: words[0] }), sv('text', { x: cx, y: RY - 10, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: words.slice(1).join(' ') }));
       } else svg.append(sv('text', { x: cx, y: RY - 12, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: name }));
-      svg.append(sv('path', { d: `M${cx} ${B0} V${RY + 4} a4.5 4.5 0 1 0 -4.5 -4.5`, fill: 'none', stroke: C.mute, 'stroke-width': 1.4, 'stroke-linecap': 'round' }));
+      svg.append(sv('path', { d: `M${cx} ${B0} V${RY + 5} a5.5 5.5 0 1 0 -5.5 -5.5`, fill: 'none', stroke: C.ink, 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
       svg.append(sv('rect', { x, y: B0, width: bw, height: Math.max(2, len(l.v)), fill: hero ? C.ink : C.grey2, class: anim(animate) ? 'grow yt' : null, style: anim(animate) ? { animationDelay: `${i * .04}s` } : null }));
       svg.append(sv('rect', { x: x - 4, y: B0, width: bw + 8, height: len(l.plan), fill: 'none', stroke: C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
       const yb = B0 + Math.max(len(l.v), len(l.plan)) + 21;
@@ -1006,7 +1007,8 @@
       cs.forEach((c, i) => {
         const w = c.sold * px, cx = x + w / 2, light = lum(c.hex) > .32, name = colName(c);
         if (w >= (compact ? 13 : 17)) g1.append(sv('text', { x: cx, y: T0 - (compact ? 7 : 22), 'text-anchor': 'middle', 'font-size': compact ? 11 : 15, 'font-weight': 700, fill: C.ink, text: c.no }));
-        if (!compact && w > textW(name, ko ? 11 : 10, 500, !ko) * (ko ? 1 : 1.07) + 8) g1.append(sv('text', { x: cx, y: T0 - 8, 'text-anchor': 'middle', 'font-size': ko ? 11 : 10, 'font-weight': 500, 'letter-spacing': ko ? null : '.06em', fill: C.mute, class: 'kt', text: name }));
+        { const fsN = ko ? 11 : 10, fit = q => w > textW(q, fsN, 500, !ko) * (ko ? 1 : 1.07) + 8, nt = (q, y) => sv('text', { x: cx, y, 'text-anchor': 'middle', 'font-size': fsN, 'font-weight': 500, 'letter-spacing': ko ? null : '.06em', fill: C.mute, class: 'kt', text: q }), ws = name.split(' ');
+          if (!compact && fit(name)) g1.append(nt(name, T0 - 8)); }
         g2.append(sv('rect', { x, y: T0, width: Math.max(1, w), height: HS, fill: c.hex, class: opt.animate ? 'grow y' : null, style: opt.animate ? { animationDelay: `${i * .025}s` } : null }));
         const big = w > 46 && !compact, s = pcs(c.sold), sw = textW(s, big ? 17 : 12, 700, true);
         if (w > sw + 6) g2.append(sv('text', { x: cx, y: T0 + HS - 9, 'text-anchor': 'middle', 'font-size': big ? 17 : 12, 'font-weight': 700, fill: light ? C.ink : '#fff', text: s }));
@@ -1064,7 +1066,7 @@
     keys('#f3K', [['area', null, t.kSold], ['dash', C.ink, t.kBuy]]);
     const { W, H } = box(plot); mark(plot);
     const T0 = 26, BOT = 78, B = H - BOT, PH = B - T0, side = Math.min(56, W * .09), X = i => side + (W - side * 2) / (n - 1) * i;
-    const top = Math.max(...zs.map(s => Math.max(s.ss, s.bs))) * 1.16, Y = v => B - v / top * PH;
+    const top = Math.max(...zs.map(s => Math.max(s.ss, s.bs))) * 1.2, Y = v => B - v / top * PH;
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
     for (let v = .1; v < top; v += .1) svg.append(sv('line', { x1: 0, x2: W, y1: Y(v), y2: Y(v), stroke: C.hair }), W < 460 ? null : sv('text', { x: 0, y: Y(v) - 5, ...T11, text: pct(v) }));
     const ext = k => [[0, Y(zs[0][k] * .45)]].concat(zs.map((s, i) => [X(i), Y(s[k])]), [[W, Y(zs[n - 1][k] * .45)]]);
@@ -1079,10 +1081,10 @@
     zs.forEach((s, i) => {
       const x = X(i), cwd = Math.min(cwMax, Math.max(small ? 34 : 40, textW(s.z, small ? 13 : 15, 700, true) + (small ? 10 : 18)));
       svg.append(sv('circle', { cx: x, cy: Y(s.ss), r: 4, fill: '#fff', stroke: C.ink, 'stroke-width': 2 }));
-      svg.append(sv('text', { x, y: Y(Math.max(s.ss, s.bs)) - 11, 'text-anchor': 'middle', 'font-size': small ? 14 : 16, 'font-weight': 700, fill: C.ink, text: pct(s.ss) }));
+      svg.append(sv('text', { x, y: Y(Math.max(s.ss, s.bs)) - 14, 'text-anchor': 'middle', 'font-size': small ? 14 : 16, 'font-weight': 700, fill: C.ink, text: pct(s.ss) }));
       svg.append(sv('rect', { x: x - cwd / 2, y: B + 13, width: cwd, height: 36, fill: s.out ? C.ink : '#fff', stroke: s.out ? C.ink : C.mute, 'stroke-width': 1.2 }));
       svg.append(sv('text', { x, y: B + 36.5, 'text-anchor': 'middle', 'font-size': small ? 13 : 15, 'font-weight': 700, fill: s.out ? '#fff' : C.ink, text: s.z }));
-      svg.append(sv('text', { x, y: B + 67, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': s.d >= 4 ? 700 : 500, fill: s.d >= 4 ? C.red : C.mute, text: s.d === 0 ? '0' : (s.d > 0 ? '+' : '−') + pts(s.d) }));
+      svg.append(sv('text', { x, y: B + 68, 'text-anchor': 'middle', 'font-size': small ? 12 : 13.5, 'font-weight': s.d >= 4 ? 800 : 600, fill: s.d >= 4 ? C.ink : C.mute, text: s.d === 0 ? '0' : (s.d > 0 ? '+' : '−') + pts(s.d) }));
     });
     plot.replaceChildren(svg);
     const show = i => {
@@ -1136,14 +1138,14 @@
     const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), plot = $('#f5Plot'), A = F.ahead, Bh = F.behind;
     $('#f5T').textContent = glue(t.title(F));
     $('#f5S').textContent = t.sub;
-    keys('#f5K', [['area', null, ln(A.id)], ['line', C.redD, ln(Bh.id)], ['line', C.grey2, t.kOther], ['dash', C.ink, t.plan]]);
+    keys('#f5K', [['line', C.ink, ln(A.id)], ['line', C.redD, ln(Bh.id)], ['line', C.grey3, t.kOther], ['dash', C.ink, t.kPlan]]);
     const { W, H } = box(plot); mark(plot);
     const padL = 34, padR = 12, T0 = 14, BOT = 30, B = H - BOT, X = w => padL + (W - padL - padR) / 15 * (w - 1), Y = v => B - v / 100 * (B - T0);
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
     [25, 50, 75, 100].forEach(v => svg.append(sv('line', { x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: C.hair }), sv('text', { x: padL - 8, y: Y(v) + 4, 'text-anchor': 'end', ...T11, text: v + '%' })));
     const path = st => st.map((v, i) => (i ? 'L' : 'M') + X(i + 1) + ' ' + Y(v)).join('');
-    svg.append(sv('path', { d: path(A.st) + `L${X(10)} ${B}L${X(1)} ${B}Z`, fill: C.grey2, opacity: .55, class: anim(animate) ? 'fade' : null }));
-    F.season.filter(s => s !== A && s !== Bh).forEach(s => svg.append(sv('path', { d: path(s.st), fill: 'none', stroke: C.grey2, 'stroke-width': 1.5 })));
+    svg.append(sv('path', { d: path(A.st) + DATA.target.slice(0, 10).map((v, i) => `L${X(i + 1)} ${Y(v)}`).reverse().join('') + 'Z', fill: C.grey2, opacity: .7, class: anim(animate) ? 'fade' : null }));
+    F.season.filter(s => s !== A && s !== Bh).forEach(s => svg.append(sv('path', { d: path(s.st), fill: 'none', stroke: C.grey3, 'stroke-opacity': .7, 'stroke-width': 1.2 })));
     svg.append(sv('path', { d: DATA.target.map((v, i) => (i ? 'L' : 'M') + X(i + 1) + ' ' + Y(v)).join(''), fill: 'none', stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
     svg.append(sv('text', { x: X(16), y: Y(DATA.target[15]) - 9, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.ink, class: 'kt', text: `${t.plan} ${DATA.target[15]}%` }));
     svg.append(sv('path', { d: path(Bh.st), fill: 'none', stroke: C.redD, 'stroke-width': 2 }));
@@ -1191,7 +1193,7 @@
       return h('tr', { 'data-say': `${d.tab} ${nm(prodOf(o.p))}: ${price(o.price)}, ${pcsL(o.sold)}, ${t.act[ak]}` },
         h('td', null, h('span', { class: 'it-t', text: `${d.tab}, ${d.range}` }), h('span', { class: 'it-n', text: nm(prodOf(o.p)) })),
         h('td', { class: 'pr' }, priceNode(o.price), h('s', { text: price(o.was) })),
-        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pcs(o.sold) }), h('span', { class: 'ub' }, h('i', { class: i === 0 ? 'hero' : null, style: { width: (o.sold / mx * 100).toFixed(1) + '%' } }), h('em', { style: { left: (o.plan / mx * 100).toFixed(1) + '%' } })))),
+        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pcs(o.sold) }), h('span', { class: 'ub' }, h('i', { class: i === 0 ? 'top' : null, style: { width: (o.sold / mx * 100).toFixed(1) + '%' } }), h('em', { style: { left: (o.plan / mx * 100).toFixed(1) + '%' } })))),
         h('td', { class: 'nb' + (bad ? ' bad' : ''), text: chg0(o.perf) }),
         h('td', { class: 'nb', text: NF(1).format(o.up) + '×' }),
         h('td', { class: 'nb' + (o.wk < 1 ? ' bad' : ''), text: wks(o.wk) }),
