@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Uniqlo style · Vizney Apparel winter sale week report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Sofia+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.lang = new URLSearchParams(location.search).get("lang") === "ko" ? "ko" : "en";</script>
+<script src="/lib/embed.js" defer></script>
+<style>
+  /* Uniqlo 스타일(VIZNEY STYLES · 12). uniqlo.com에서 읽은 것: 흰 바탕, 굵기를 아낀 검정 글자, 정사각 사이즈 칩, 두 자리 컬러 번호,
+     .90으로 끝나는 가격과 내린 값에만 쓰는 빨강. 그림은 옷 가게의 도구로 그린다: 줄자(KPI), 옷걸이 레일, 줄무늬 원단, 사이즈 곡선, 가격 사다리.
+     로고 · 워드마크 · UniqloPro 서체 · 사진 · 제품 이름은 쓰지 않는다. 숫자와 대문자 라벨은 Sofia Sans(OFL), 본문은 Arimo(영어) · Pretendard(한국어).
+     빨강 #ee0000은 실측값 그대로 글자와 가는 표식에만 쓰고 면으로 칠하지 않는다. 먹은 #000 대신 한 단계 옅은 #33363b. */
+  :root{
+    --page:#ffffff; --ink:#33363b; --body:#4a4d53; --mute:#6b6e74; --off:#a9acb1; --line:#d3d5d9; --hair:#e6e7ea; --soft:#f5f5f6; --panel:#f6f6f7;
+    --grey:#d9dbe0; --grey2:#c9ccd2; --grey3:#8d9097;
+    --red:#ee0000; --red-d:#d92b25; --pink-t:#ee0000;
+    --tape:#f6f1df; --tape-l:#bdb596; --yellow:#33363b;
+    --font:"Arimo",Arial,"Helvetica Neue",Helvetica,sans-serif;
+    --num:"Sofia Sans","Arimo",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --pad:32px; --gap:48px; --sec:64px; --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  html[lang="ko"]{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--num:"Sofia Sans","Pretendard Variable",Pretendard,sans-serif}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--body);font-family:var(--font);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+
+  /* ---------- 머리: 매장 사이트처럼 이름 옆에 부문 탭 ---------- */
+  .top{border-bottom:1px solid var(--line)}
+  .top .wrap.hd{display:flex;align-items:center;gap:8px 40px;min-height:60px;flex-wrap:wrap}
+  .co-n{font-family:var(--num);font-size:22px;font-weight:800;line-height:1;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+  .seg{display:flex;align-self:stretch;gap:28px}
+  .seg button{position:relative;display:flex;align-items:center;min-height:60px;padding:0;border:0;background:none;font-family:var(--num);font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--mute);cursor:pointer;white-space:nowrap}
+  html[lang="ko"] .seg button{font-size:15px;letter-spacing:0}
+  .seg button:hover{color:var(--ink)}
+  .seg button[aria-selected="true"]{color:var(--ink);font-weight:800}
+  .seg button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  .co-r{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+  .co-r b{font-weight:700;color:var(--ink)}
+  .lang{display:flex;align-items:center;font-family:var(--num);font-size:14px;letter-spacing:.04em}
+  .lang button{height:36px;padding:0 5px;border:0;background:none;font-weight:600;color:var(--mute);cursor:pointer}
+  .lang button + button::before{content:"/";margin-right:9px;color:var(--off);font-weight:400}
+  .lang button[aria-pressed="true"]{color:var(--ink);font-weight:800}
+
+  /* ---------- 첫 화면: 결과 문장 → 줄자 셋 | 그림 1 레일 → 그림 2 줄무늬 ---------- */
+  h1{margin-top:20px;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:var(--ink);max-width:50em;text-wrap:balance}
+  html[lang="ko"] h1{font-size:29px;letter-spacing:-.03em;max-width:36em}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero{display:grid;grid-template-columns:470px minmax(0,1fr);gap:var(--gap) 56px;margin-top:20px;align-items:stretch}
+  .tp-col{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
+  .tp-l{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+  html[lang="ko"] .tp-l{font-size:13px;letter-spacing:0;font-weight:600}
+  .tp-top{display:flex;align-items:flex-end;gap:14px;margin-top:5px}
+  .tp-v{display:flex;align-items:flex-start;font-family:var(--num);font-weight:700;font-size:50px;line-height:.86;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+  .tp-v .cur{font-size:.45em;margin:.1em 1px 0 0}
+  .tp-v .dec{font-size:.45em;margin:.1em 0 0 1px}
+  .tp-v .un{align-self:flex-end;font-size:.5em;margin-left:2px}
+  html[lang="ko"] .tp-v .un{font-family:var(--font);font-size:.34em;font-weight:700;margin:0 0 .28em 4px}
+  .tp-d{font-family:var(--num);font-size:14px;font-weight:500;line-height:1.3;color:var(--mute);white-space:nowrap}
+  html[lang="ko"] .tp-d{font-family:var(--font);font-size:13px}
+  .tp-d b{font-family:var(--num);font-weight:700;color:var(--ink)}
+  .tp-d .bad b{color:var(--red)}
+  .tp-s{position:relative;height:42px;margin-top:8px}
+  .tp-k{margin-top:-4px}
+  .tp-s svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+  .tp-s text,.plot text{font-family:var(--num)}
+  html[lang="ko"] .plot text.kt,html[lang="ko"] .tp-s text.kt{font-family:var(--font)}
+
+  /* ---------- 그림: 그림 번호 → 제목 → 부제 → 범례 → 그림 → 주석. 테두리와 판 없이 흰 바탕 ---------- */
+  .row{display:grid;gap:var(--gap) 56px;margin-top:24px;align-items:stretch}
+  .r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .r75{grid-template-columns:minmax(0,6fr) minmax(0,7fr)}
+  .r1{grid-template-columns:minmax(0,1fr)}
+  .fig{position:relative;display:flex;flex-direction:column;min-width:0}
+  .fn{font-family:var(--num);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+  html[lang="ko"] .fn{letter-spacing:.02em}
+  .fig h3{margin-top:4px;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+  html[lang="ko"] .fig h3{letter-spacing:-.025em}
+  .sub{margin-top:3px;font-size:13px;color:var(--mute)}
+  .key{display:flex;flex-wrap:wrap;gap:3px 18px;margin-top:8px;font-size:12.5px;color:var(--mute)}
+  .key li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .key li.red{color:var(--red);font-weight:700}
+  .key svg{flex:none}
+  .plot{position:relative;flex:1;min-height:260px;margin-top:10px;outline-offset:4px}
+  .plot > svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+  .note{margin-top:8px;font-size:12.5px;color:var(--mute)}
+  #f1Plot{min-height:292px}
+  #f2Plot{min-height:150px;flex:none;height:150px}
+  #f3Plot,#f4Plot{min-height:330px}
+  #f5Plot{min-height:380px}
+  .f2h{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+  .f2h h3{margin:0}
+  .f2h .sub{margin:0 0 0 auto}
+
+  /* ---------- 절 ---------- */
+  .sec{margin-top:var(--sec)}
+  .sh{display:flex;align-items:baseline;gap:14px;border-top:1.5px solid var(--ink);padding-top:15px}
+  .sh .no{font-family:var(--num);font-size:26px;font-weight:800;line-height:1;color:var(--grey3)}
+  .sh h2{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+  html[lang="ko"] .sh h2{letter-spacing:-.03em}
+  .sec > .row:first-of-type{margin-top:22px}
+
+  /* ---------- 표 1: 기간한정 품목. 내린 값만 빨강, 정가는 취소선 ---------- */
+  .tb{position:relative;flex:1;margin-top:12px;outline-offset:4px}
+  .t1{width:100%;border-collapse:collapse;font-size:13.5px;color:var(--body)}
+  .t1 th{padding:0 8px 7px;font-family:var(--num);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:right;white-space:nowrap;border-bottom:1.5px solid var(--ink);vertical-align:bottom}
+  html[lang="ko"] .t1 th{font-family:var(--font);font-size:12px;letter-spacing:0;font-weight:600}
+  .t1 th:first-child{text-align:left;padding-left:0}
+  .t1 td{padding:7px 8px;height:54px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap;vertical-align:middle}
+  .t1 td:first-child{padding-left:0;text-align:left;white-space:normal}
+  .t1 td:last-child,.t1 th:last-child{padding-right:0}
+  .t1 tbody tr.on td{border-bottom-color:var(--ink)}
+  .t1 .it-t{display:block;white-space:nowrap;font-family:var(--num);font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--mute)}
+  .t1 .it-n{display:block;font-size:14px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .t1 .pr b{font-family:var(--num);font-size:21px;font-weight:700;color:var(--red);letter-spacing:-.005em}
+  .t1 .pr b sup{font-size:.55em;vertical-align:top;position:relative;top:.12em}
+  .t1 .pr s{display:block;font-family:var(--num);font-size:12.5px;color:var(--mute)}
+  .t1 th.tu,.t1 td.tu{text-align:left}
+  .t1 th.tu{width:22%}
+  .t1 th:first-child{width:30%}
+  .t1 .u{display:flex;align-items:center;gap:9px}
+  .t1 .u b{min-width:3.1em;text-align:right;font-family:var(--num);font-size:16px;font-weight:700;color:var(--ink)}
+  .t1 .u .ub{position:relative;display:block;flex:1 1 60px;min-width:44px;height:12px;background:var(--soft)}
+  .t1 .u .ub i{position:absolute;left:0;top:0;bottom:0;background:var(--grey2)}
+  .t1 .u .ub i.hero{background:var(--ink)}
+  .t1 .u .ub em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.4px dashed var(--ink)}
+  .t1 .nb{font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink)}
+  .t1 .bad{color:var(--red);font-weight:700}
+  .t1 .act{font-size:13px;font-weight:700;color:var(--ink)}
+  .t1 .act.bad{color:var(--red)}
+
+  /* ---------- 툴팁 ---------- */
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:190px;max-width:320px;background:#fff;color:var(--body);border:1px solid var(--line);border-radius:3px;padding:10px 13px 11px;box-shadow:0 6px 22px rgba(30,33,40,.14);opacity:0;transition:opacity .12s ease}
+  .tip.on{opacity:1}
+  .tip-h{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:3px}
+  .tip-s{font-size:12.5px;color:var(--mute);margin:-1px 0 5px;white-space:normal}
+  .tip-r{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.6}
+  .tip-r i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--c)}
+  .tip-r i.sq{border-radius:1px}
+  .tip-r i.ln{width:14px;height:0;border-radius:0;background:none;border-top:2px dashed var(--c)}
+  .tip-r b{font-size:14.5px;font-weight:800;color:var(--ink)}
+  .tip-r span{color:var(--mute)}
+  .tip-r .bad{color:var(--pink-t);font-weight:700}
+  /* ---------- 만드는 법 ---------- */
+  .build-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;align-items:end;margin-top:22px}
+  .build-intro p{max-width:46em;font-size:16px;line-height:1.6;color:var(--body)}
+  .build-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border:1px solid var(--ink);border-radius:2px;background:#fff;font-size:14.5px;font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+  .btn:hover{background:var(--soft)}
+  .btn-p{background:var(--yellow);border-color:var(--yellow)}
+  .btn-p:hover{background:#f0b400;border-color:#f0b400}
+  .btn-sm{height:32px;padding:0 12px;font-size:13px}
+  .btn svg{width:14px;height:14px}
+  .btn-icon{width:32px;padding:0}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:22px}
+  .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:16px;padding-top:14px;border-top:1px solid var(--hair)}
+  .steps .bn{grid-row:span 2;align-self:start;font-size:28px;font-weight:800;line-height:1;color:var(--ink)}
+  .steps b{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink)}
+  .steps p{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--mute)}
+  .win{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.05fr);margin-top:28px;border:1px solid var(--line);border-radius:3px;background:#fff;overflow:hidden}
+  .side{padding:16px 14px;background:var(--panel);border-right:1px solid var(--line);font-size:14px}
+  .side-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 6px 8px}
+  .side-h b{font-size:15px;font-weight:800;color:var(--ink)}
+  .side-h span{font-size:12.5px;color:var(--mute)}
+  .tree li{display:block}
+  .tree a,.tree .fi{display:grid;grid-template-columns:minmax(0,1fr);padding:4px 6px;border-radius:2px;text-decoration:none;color:inherit}
+  .tree a:hover{background:var(--soft)}
+  .tree b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tree a b{text-decoration:underline;text-decoration-color:var(--grey2);text-decoration-thickness:1px;text-underline-offset:3px}
+  .tree span{display:block;font-size:12px;line-height:1.35;color:var(--mute)}
+  .tree .root b{font-weight:400;color:var(--body)}
+  .tree .in{padding-left:12px} .tree .in2{padding-left:24px} .tree .in3{padding-left:36px}
+  .get{margin-top:12px;padding:12px 6px 0;border-top:1px solid var(--line)}
+  .get-h{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  .cmds{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
+  .cmd{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 10px;border:1px solid var(--line);border-radius:2px;background:#fff}
+  .cmd code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--ink);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cmd code::-webkit-scrollbar{display:none}
+  .cmd code.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .cmd button{flex:none;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:2px;background:none;color:var(--mute);cursor:pointer}
+  .cmd button:hover{background:var(--soft);color:var(--ink)}
+  .cmd button svg{width:13px;height:13px}
+  .get-note{margin:6px 0 10px;font-size:12px;line-height:1.45;color:var(--mute)}
+  .figpane{position:relative;display:flex;flex-direction:column;min-width:0;padding:16px 18px 18px;border-right:1px solid var(--line)}
+  .figbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .modes{display:inline-flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+  .modes button{position:relative;height:32px;padding:0 12px;border:0;background:#fff;font-size:13.5px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+  .modes button + button{border-left:1px solid var(--line)}
+  .modes button[aria-selected="true"]{color:var(--ink);font-weight:800}
+  .modes button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink)}
+  .modes button:focus-visible{outline-offset:-4px}
+  .scope{display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid var(--line);border-radius:2px;font-family:var(--mono);font-size:11.5px;color:var(--body);white-space:nowrap}
+  .wb-t{font-size:16px;font-weight:800;line-height:1.35;color:var(--ink)}
+  .wb-s{margin:2px 0 10px;font-size:13px;color:var(--mute)}
+  .wb-scr{flex:1;display:flex;flex-direction:column}
+  #wbPlot{flex:1;min-height:330px}
+  .wb-n{margin-top:6px;font-size:12px;color:var(--mute)}
+  .checks{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+  .checks-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;font-weight:800;color:var(--ink)}
+  .checks-h .ok{color:var(--ink)}
+  .checks-h .ok.bad{color:var(--pink-t)}
+  .checks ul{display:grid;gap:3px}
+  .checks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;color:var(--body)}
+  .checks li svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--ink)}
+  .checks li.no svg{color:var(--pink-t)}
+  .checks code{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
+  .codepane{display:flex;flex-direction:column;min-width:0;background:var(--panel);contain:size;container-type:inline-size}
+  .cbar{display:flex;align-items:center;gap:10px;height:48px;padding:0 12px 0 16px;border-bottom:1px solid var(--line);background:#fff}
+  .ctabs{flex:1;min-width:0;align-self:stretch;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+  .ctabs::-webkit-scrollbar{display:none}
+  @container (max-width:600px){
+    .cbar{flex-wrap:wrap;height:auto;padding:0 12px}
+    .cbtns{order:1;margin-left:auto;padding-top:8px}
+    .ctabs{order:2;flex:1 1 100%;height:44px;gap:16px}
+  }
+  .cbtns{flex:none;display:flex;gap:6px}
+  .ctab{position:relative;flex:none;display:flex;align-items:center;border:0;background:none;padding:0;font-size:14.5px;font-weight:600;color:var(--mute);cursor:pointer;white-space:nowrap}
+  .ctab[aria-selected="true"]{color:var(--ink);font-weight:800}
+  .ctab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink)}
+  .ctab:focus-visible{outline-offset:-3px}
+  .code{position:relative;flex:1;margin:0;padding:10px 0;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.62;color:var(--ink);counter-reset:ln;tab-size:2;scrollbar-width:thin;scrollbar-color:var(--grey2) transparent}
+  .code .ln{display:block;position:relative;min-height:1.62em;padding:0 16px 0 46px;white-space:pre;transition:background-color .2s ease}
+  .code.wrap .ln{white-space:pre-wrap}
+  .code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:30px;text-align:right;color:var(--mute)}
+  .code .ln.hl{background:#fff1c2}
+  .building .code .ln:not(.shown){visibility:hidden}
+  .code .caret::after{content:"";display:inline-block;width:7px;height:1.2em;margin-left:1px;vertical-align:-.22em;background:var(--ink);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  /* 코드 색: 모두 #f7f8fa에서 4.5:1 이상 */
+  .tk-c{color:var(--mute)} .tk-s{color:#2f6b4f} .tk-n{color:#8a5200} .tk-k{color:#6d3fa6} .tk-f{color:#a33a5a} .tk-p{color:#2f5aa8;font-weight:500}
+  .code .kv{display:inline-block;min-width:15ch;color:var(--mute)}
+  .tk-hex::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:4px;border-radius:2px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);vertical-align:-.04em}
+  .cstat{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);background:#fff}
+  .cstat .dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--ink);vertical-align:1px}
+  .layer{transition:opacity .3s ease}
+  .building .layer:not(.on){opacity:0}
+  .focus-step .layer:not(.focus){opacity:.18}
+  .focus-step .layer[data-step="1"]:not(.focus){opacity:.5}
+  .build-cap{margin-top:12px;max-width:64em;font-size:13px;line-height:1.5;color:var(--mute)}
+  .btn{border-radius:999px;font-weight:700}
+  .btn-p{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn-p:hover{background:#4a4d53;border-color:#4a4d53}
+  .steps .bn{font-family:var(--num)}
+  .win{border-radius:0}
+  .tip{border-radius:0}
+  .tip-r i{border-radius:0}
+  .tip-h,.tip-r b{font-family:var(--num)}
+  html[lang="ko"] .tip-h{font-family:var(--font)}
+  .tip-r b{font-size:15px;font-weight:700}
+  .toast{border-radius:999px}
+  /* ---------- 바닥 ---------- */
+  .foot{margin-top:80px;border-top:1px solid var(--ink);color:var(--body);font-size:13px;line-height:1.65}
+  .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:22px;padding-bottom:36px}
+  .foot .back{flex:none;font-weight:800;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--grey2);text-decoration-thickness:1px;text-underline-offset:4px}
+  .foot .back:hover{text-decoration-color:var(--ink)}
+  .foot p{max-width:108ch}
+  .foot p + p{margin-top:6px}
+  .foot .cat{font-weight:800;color:var(--ink)}
+  .foot .cat a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--grey2)}
+  .foot .cat a:hover{text-decoration-color:var(--ink)}
+  .foot .cat .ser{font-size:12px;font-weight:800;letter-spacing:.08em;margin-right:10px}
+  .foot .cat .w{font-weight:500;color:var(--body);margin-left:6px}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:9px 18px;border-radius:2px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  /* ---------- 움직임 ---------- */
+  .fade{animation:fade .4s ease both}
+  @keyframes fade{from{opacity:0}}
+  .grow{transform-box:fill-box;animation:grow .6s var(--ease) both}
+  .grow.x{transform-origin:left} .grow.y{transform-origin:bottom} .grow.yt{transform-origin:top}
+  @keyframes grow{from{transform:scale(0,1)}}
+  .grow.y,.grow.yt{animation-name:growy}
+  @keyframes growy{from{transform:scale(1,0)}}
+  .pop{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--ease) both}
+  @keyframes pop{from{transform:scale(0);opacity:0}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ---------- 임베드(?embed=1 · lib/embed.js): 고지는 포스트가 싣는다 ---------- */
+  html.vz-embed .foot{display:none}
+  html.vz-embed main{padding-bottom:24px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.cbtns,.build-cta,.foot .back{display:none}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.fig{break-inside:avoid}}
+  .grow.yt{transform-origin:top}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:1359px){
+    :root{--pad:24px}
+    .hero{grid-template-columns:420px minmax(0,1fr);column-gap:44px}
+    .row{column-gap:44px}
+    .tp-v{font-size:46px}
+    .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
+    .r75{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+    .t1 th:nth-child(5),.t1 td:nth-child(5){display:none}
+    .t1 th:first-child{width:34%}
+  }
+  @media (max-width:1199px){
+    .hero{grid-template-columns:360px minmax(0,1fr);column-gap:36px}
+    .row{column-gap:36px}
+    .tp-v{font-size:42px}
+    .tp-top{gap:10px}
+    .r75{grid-template-columns:minmax(0,1fr)}
+    .t1 th:nth-child(5),.t1 td:nth-child(5){display:table-cell}
+    .t1 th:first-child{width:30%}
+    #f5Plot{flex:none;height:380px}
+    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .side{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+    .side-h{grid-column:1 / -1}
+    .get{margin-top:0;border-top:0;padding-top:0}
+    .codepane{contain:none;min-height:440px}
+  }
+  @media (max-width:1023px){
+    .top .wrap.hd{gap:0 24px;padding-top:10px}
+    .co-r{order:2}
+    .lang{order:3}
+    .seg{order:4;flex:1 1 100%;gap:24px;overflow-x:auto;scrollbar-width:none}
+    .seg button{min-height:44px}
+    .hero{grid-template-columns:minmax(0,1fr)}
+    .tp-col{flex-direction:row;flex-wrap:wrap;gap:10px 28px}
+    .tp-col > .tp{flex:1 1 0;min-width:0}
+    .tp-k{flex:1 1 100%;margin-top:0}
+    .tp-top{flex-direction:column;align-items:flex-start;gap:6px}
+    .r2{grid-template-columns:minmax(0,1fr)}
+    .f2h .sub{margin-left:0;flex:1 1 100%}
+    .build-intro{grid-template-columns:minmax(0,1fr)}
+    .build-cta{justify-content:flex-start}
+    .steps{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:899px){
+    .win{grid-template-columns:minmax(0,1fr)}
+    .side{grid-template-columns:minmax(0,1fr)}
+    .figpane{border-right:0;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:699px){
+    #f2Plot{height:auto;min-height:0}
+  }
+  @media (max-width:639px){
+    :root{--pad:16px;--sec:48px;--gap:36px}
+    .co-n{font-size:19px}
+    .co-r{flex:1 1 auto;font-size:12px;margin-left:0;order:5;padding-bottom:8px}
+    .lang{margin-left:auto}
+    .seg{gap:20px}
+    .seg button{font-size:14.5px}
+    h1,html[lang="ko"] h1{font-size:23px}
+    .tp-col{flex-direction:column;flex-wrap:nowrap;gap:18px}
+    .tp-k{flex:none}
+    .tp-top{flex-direction:row;align-items:flex-end;gap:14px}
+    .fig h3{font-size:18px}
+    .sh h2{font-size:22px}
+    .sh .no{font-size:22px}
+    .t1 th:nth-child(4),.t1 td:nth-child(4),.t1 th:nth-child(5),.t1 td:nth-child(5),.t1 th:nth-child(6),.t1 td:nth-child(6){display:none}
+    .t1 .u .ub{display:none}
+    .t1 th.tu{width:auto}
+    .t1 .pr b{font-size:18px}
+    .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .modes button{padding:0 8px;font-size:12.5px}
+    .foot .wrap{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hd">
+    <span class="co-n">VIZNEY APPAREL</span>
+    <div class="seg" id="deptSeg" role="tablist"></div>
+    <span class="co-r"><b data-i18n="report"></b> · <span data-i18n="when"></span></span>
+    <div class="lang" id="langSeg" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
+  </div>
+</header>
+<main class="wrap" id="panel" role="tabpanel">
+  <h1 id="h1"></h1>
+  <section class="hero" aria-label="This week">
+    <div class="tp-col" id="tapes"></div>
+    <figure class="fig" id="f1" aria-labelledby="f1T">
+      <p class="fn" data-i18n="f1.n"></p><h3 id="f1T"></h3><p class="sub" id="f1S"></p>
+      <div class="plot" id="f1Plot" tabindex="0"></div><div class="sr-only" id="f1Sr"></div>
+      <div class="tip" aria-hidden="true"></div>
+    </figure>
+  </section>
+
+  <div class="row r1">
+    <figure class="fig" id="f2" aria-labelledby="f2T">
+      <div class="f2h"><p class="fn" data-i18n="f2.n"></p><h3 id="f2T"></h3><p class="sub" id="f2S"></p></div>
+      <div class="plot" id="f2Plot" tabindex="0"></div><div class="sr-only" id="f2Sr"></div>
+      <p class="note" id="f2N"></p>
+      <div class="tip" aria-hidden="true"></div>
+    </figure>
+  </div>
+
+  <section class="sec" id="s1" aria-labelledby="s1T">
+    <div class="sh"><span class="no">01</span><h2 id="s1T" data-i18n="s1"></h2></div>
+    <div class="row r2">
+      <figure class="fig" id="f3" aria-labelledby="f3T">
+        <p class="fn" data-i18n="f3.n"></p><h3 id="f3T"></h3><p class="sub" id="f3S"></p><ul class="key" id="f3K"></ul>
+        <div class="plot" id="f3Plot" tabindex="0"></div><div class="sr-only" id="f3Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="fig" id="f4" aria-labelledby="f4T">
+        <p class="fn" data-i18n="f4.n"></p><h3 id="f4T"></h3><p class="sub" id="f4S"></p><ul class="key" id="f4K"></ul>
+        <div class="plot" id="f4Plot" tabindex="0"></div><div class="sr-only" id="f4Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="s2" aria-labelledby="s2T">
+    <div class="sh"><span class="no">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
+    <div class="row r75">
+      <figure class="fig" id="f5" aria-labelledby="f5T">
+        <p class="fn" data-i18n="f5.n"></p><h3 id="f5T"></h3><p class="sub" id="f5S"></p><ul class="key" id="f5K"></ul>
+        <div class="plot" id="f5Plot" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="fig" id="t1" aria-labelledby="t1T">
+        <p class="fn" data-i18n="t1.n"></p><h3 id="t1T"></h3><p class="sub" id="t1S"></p>
+        <div class="tb" id="t1Box" tabindex="0"></div>
+        <p class="note" id="t1N"></p>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="s3" aria-labelledby="s3T">
+    <div class="sh"><span class="no">03</span><h2 id="s3T" data-i18n="build.t"></h2></div>
+    <div class="build-intro">
+      <p data-i18n="build.p"></p>
+      <div class="build-cta"><a class="btn" href="DASHBOARD.html" target="_blank" rel="noopener" data-i18n="build.spec"></a><a class="btn btn-p" id="ctaLink" href="https://www.vizney.com/contact-us/" target="_blank" rel="noopener" data-i18n="build.cta"></a></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="win" id="win">
+      <aside class="side" aria-label="Package">
+        <div class="side-h"><b data-i18n="build.pkg"></b><span data-i18n="build.pkgSub"></span></div>
+        <ul class="tree" id="tree"></ul>
+        <div class="get">
+          <p class="get-h" data-i18n="build.get"></p>
+          <div class="cmds">
+            <div class="cmd"><code>npx @vizney/styles@latest add uniqlo</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
+            <div class="cmd"><code>curl -fsSL https://styles.vizney.com/install.sh | sh -s -- uniqlo</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
+          </div>
+          <p class="get-note" data-i18n="build.getNote"></p>
+          <a class="btn btn-sm" href="uniqlo-dashboard-style.zip" download data-i18n="build.zip"></a>
+        </div>
+      </aside>
+      <div class="figpane">
+        <div class="figbar"><div class="modes" id="modeSeg" role="tablist"></div><span class="scope" id="wbScope"></span></div>
+        <p class="wb-t layer" data-step="5" id="wbTitle"></p>
+        <p class="wb-s layer" data-step="5" id="wbSub"></p>
+        <div class="wb-scr"><div class="plot" id="wbPlot"></div></div>
+        <p class="wb-n layer" data-step="5" id="wbNote"></p>
+        <div class="checks">
+          <p class="checks-h"><span data-i18n="build.checksT"></span><span class="ok layer" data-step="5" id="checksOk"></span></p>
+          <ul id="checks"></ul>
+        </div>
+      </div>
+      <div class="codepane">
+        <div class="cbar">
+          <div class="ctabs" id="ctabs" role="tablist" aria-label="Code"></div>
+          <div class="cbtns">
+            <button type="button" class="btn btn-sm btn-icon" id="btnCopyCode" data-icon="copy"></button>
+            <button type="button" class="btn btn-sm btn-p" id="btnRun" data-icon="play"><span data-i18n="build.run"></span></button>
+          </div>
+        </div>
+        <pre class="code" id="code" tabindex="0" aria-label="Code"></pre>
+        <div class="cstat"><span id="cstatL"></span><span id="cstatR"></span></div>
+      </div>
+    </div>
+    <p class="build-cap" data-i18n="build.cap"></p>
+  </section>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div>
+  <p class="cat"><a class="ser" href="https://styles.vizney.com/">VIZNEY STYLES · 12</a> <a href="https://styles.vizney.com/uniqlo/DASHBOARD.html" data-i18n="catName"></a> <span class="w" data-i18n="words"></span></p>
+  <p data-i18n="note"></p>
+  <p data-i18n="notice"></p>
+  </div>
+  <a class="back" id="backLink" href="https://styles.vizney.com/">← Back to the catalog</a>
+</div></footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 색: uniqlo.com에서 읽은 값(2026-12-06)은 글자 #000000 · 보조 #6a6a6a · 선 #dadada · 면 #f4f4f4, 내린 값과 주목의 빨강 #ee0000.
+     화면에서는 검정을 한 단계 옅은 먹 #33363b로 쓰고, 빨강 #ee0000은 글자와 가는 표식(줄자 끝, 가격, 품절, 계획 미달)에만 쓴다. 면으로 칠하지 않는다.
+     그림의 주인공은 먹 #33363b, 나머지는 회색 #c9ccd2다(무채색 둘이라 밝기 차이로 구분: 흰 바탕 12.2:1 대 1.6:1, 늘 값 라벨과 함께).
+     그림 5의 뒤진 품목군 선은 데이터용 빨강 #d92b25(UI 값에서 한 단계. validate_palette.js: 먹 · 회색과 색각 이상 ΔE 21 이상, 일반 28 이상).
+     그림 2의 줄무늬는 옷의 실제 색이다. 범주 색이 아니라 상품 속성이라 색 검사 대상이 아니고, 줄마다 번호 · 이름 · 값이 붙는다. */
+  const C = {
+    ink: '#33363b', body: '#4a4d53', mute: '#6b6e74', off: '#a9acb1', line: '#d3d5d9', hair: '#e6e7ea', soft: '#f5f5f6',
+    grey: '#d9dbe0', grey2: '#c9ccd2', grey3: '#8d9097', red: '#ee0000', redD: '#d92b25', tape: '#f6f1df', tapeL: '#bdb596', left: '#ededee',
+    generic: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac']
+  };
+
+  /* ================= 가상 데이터: 비즈니 어패럴(Vizney Apparel), 겨울 세일 주간 2026-12-06 ~ 12 =================
+     부문 넷(여성 · 남성 · 키즈 · 베이비). 판매량은 100장 단위 정수라 합계가 그대로 맞는다.
+     Python(gen.py)으로 만들고 부문 필터의 모든 선택지에서 검산했다: 품목군 합 = 가격대 합, 매출 = 가격 × 판매량,
+     재킷의 색상 합 = 사이즈 합 = 기간한정 품목의 판매량, 시즌 10주차 = 이번 주. 실제 회사의 제품 · 가격 · 숫자는 쓰지 않았다. */
+  const DATA = {"depts":[{"id":"W","en":"Women","ko":"여성","tab":"WOMEN","range":"XS-XXL"},{"id":"M","en":"Men","ko":"남성","tab":"MEN","range":"XS-3XL"},{"id":"K","en":"Kids","ko":"키즈","tab":"KIDS","range":"3-13Y"},{"id":"B","en":"Baby","ko":"베이비","tab":"BABY","range":"60-110"}],"lines":[{"id":"FL","en":"Fleece","ko":"플리스"},{"id":"TH","en":"Thermal innerwear","ko":"보온 내의"},{"id":"KN","en":"Knitwear","ko":"니트"},{"id":"OU","en":"Outerwear","ko":"아우터"},{"id":"BO","en":"Bottoms","ko":"하의"},{"id":"TO","en":"Tops","ko":"상의"},{"id":"LO","en":"Loungewear","ko":"라운지웨어"},{"id":"AC","en":"Accessories","ko":"잡화"}],"prices":[5.9,9.9,14.9,19.9,24.9,29.9,39.9,49.9,59.9,79.9,99.9,149.9],"prod":[{"id":"FJ","line":"FL","en":"Fleece full-zip jacket","ko":"플리스 풀집 재킷"},{"id":"TC","line":"TH","en":"Thermal crew neck T","ko":"보온 크루넥 T"},{"id":"DV","line":"OU","en":"Light down vest","ko":"라이트 다운 베스트"},{"id":"MS","line":"KN","en":"Merino crew neck sweater","ko":"메리노 크루넥 스웨터"},{"id":"WP","line":"BO","en":"Warm-lined pants","ko":"기모 안감 팬츠"},{"id":"FS","line":"TO","en":"Flannel checked shirt","ko":"플란넬 체크 셔츠"}],"colors":[{"no":"02","en":"OFF WHITE","ko":"오프 화이트","hex":"#ece8dd"},{"no":"04","en":"LIGHT GRAY","ko":"라이트 그레이","hex":"#cfcfcf"},{"no":"06","en":"GRAY","ko":"그레이","hex":"#959595"},{"no":"07","en":"DARK GRAY","ko":"다크 그레이","hex":"#5a5c60"},{"no":"10","en":"BLACK","ko":"블랙","hex":"#2e3034"},{"no":"13","en":"PINK","ko":"핑크","hex":"#eeb6c3"},{"no":"16","en":"RED","ko":"레드","hex":"#c9423d"},{"no":"19","en":"WINE","ko":"와인","hex":"#7d2a37"},{"no":"25","en":"ORANGE","ko":"오렌지","hex":"#e08a4a"},{"no":"30","en":"BEIGE","ko":"베이지","hex":"#d8c3a1"},{"no":"35","en":"BROWN","ko":"브라운","hex":"#74543f"},{"no":"41","en":"YELLOW","ko":"옐로","hex":"#e9c552"},{"no":"52","en":"GREEN","ko":"그린","hex":"#4d8259"},{"no":"56","en":"OLIVE","ko":"올리브","hex":"#666d45"},{"no":"60","en":"LIGHT BLUE","ko":"라이트 블루","hex":"#a3c6e6"},{"no":"64","en":"BLUE","ko":"블루","hex":"#446fb5"},{"no":"68","en":"NAVY","ko":"네이비","hex":"#2b3660"},{"no":"73","en":"PURPLE","ko":"퍼플","hex":"#75578f"}],"sizes":{"W":["XS","S","M","L","XL","XXL","3XL"],"M":["XS","S","M","L","XL","XXL","3XL"],"K":["3-4Y","5-6Y","7-8Y","9-10Y","11-12Y","13Y"],"B":["60","70","80","90","100","110"]},"target":[2,5,9,14,20,26,33,40,47,54,61,68,75,81,86,90],"dedup":0.74,"D":{"W":{"sales":36520,"salesLy":33321,"salesPlan":34323,"cust":780,"custLy":737,"custPlan":749,"lines":{"FL":{"v":2021,"plan":1677},"TH":{"v":2213,"plan":1941},"KN":{"v":1510,"plan":1416},"OU":{"v":1234,"plan":1091},"BO":{"v":1696,"plan":1793},"TO":{"v":1254,"plan":1515},"LO":{"v":835,"plan":788},"AC":{"v":1201,"plan":1144}},"ladder":{"v":[360,662,2254,1262,756,3366,1895,608,214,275,183,129],"n":[342,608,1479,1164,714,2104,1472,579,189,247,164,114],"o":[false,false,true,false,true,true,true,false,false,false,false,false]},"offers":[{"id":"481207","p":"FJ","line":"FL","price":29.9,"was":39.9,"sold":1480,"plan":1194,"normal":569,"left":250},{"id":"481344","p":"TC","line":"TH","price":14.9,"was":19.9,"sold":1310,"plan":1120,"normal":624,"left":2096},{"id":"481481","p":"DV","line":"OU","price":39.9,"was":59.9,"sold":520,"plan":430,"normal":274,"left":1248},{"id":"481618","p":"MS","line":"KN","price":29.9,"was":39.9,"sold":640,"plan":571,"normal":376,"left":1984},{"id":"481755","p":"WP","line":"BO","price":39.9,"was":49.9,"sold":430,"plan":402,"normal":307,"left":946},{"id":"481892","p":"FS","line":"TO","price":24.9,"was":29.9,"sold":262,"plan":320,"normal":238,"left":1703}],"colors":{"sold":[148,89,103,74,163,89,74,74,30,163,118,30,44,74,44,44,89,30],"left":[0,26,36,21,0,40,26,18,8,0,0,16,20,0,22,8,0,9]},"sizes":{"sold":[133,326,444,326,163,59,29],"left":[55,25,0,13,57,55,45]},"season":{"FL":{"wk":[303,364,457,564,661,728,775,883,1035,2021],"buy":11130},"TH":{"wk":[416,516,650,742,838,922,1115,1185,1310,2213],"buy":15979},"KN":{"wk":[351,460,526,642,716,891,965,1038,1201,1510],"buy":15091},"OU":{"wk":[260,350,410,485,563,672,730,821,898,1234],"buy":12594},"BO":{"wk":[479,604,674,865,969,1124,1242,1330,1564,1696],"buy":21524},"TO":{"wk":[374,482,559,714,762,883,1020,1135,1223,1254],"buy":19549},"LO":{"wk":[227,303,349,441,498,576,645,686,762,835],"buy":9676},"AC":{"wk":[345,455,517,649,728,841,886,1058,1182,1201],"buy":13793}}},"M":{"sales":31330,"salesLy":28770,"salesPlan":29810,"cust":611,"custLy":618,"custPlan":623,"lines":{"FL":{"v":1728,"plan":1399},"TH":{"v":1879,"plan":1613},"KN":{"v":1282,"plan":1200},"OU":{"v":1065,"plan":936},"BO":{"v":1507,"plan":1569},"TO":{"v":1031,"plan":1302},"LO":{"v":708,"plan":674},"AC":{"v":1075,"plan":1034}},"ladder":{"v":[323,587,1927,1086,577,2888,1680,533,179,233,154,108],"n":[312,537,1265,1001,557,1761,1290,499,157,213,142,98],"o":[false,false,true,false,true,true,true,false,false,false,false,false]},"offers":[{"id":"482207","p":"FJ","line":"FL","price":29.9,"was":39.9,"sold":1296,"plan":1020,"normal":480,"left":188},{"id":"482344","p":"TC","line":"TH","price":14.9,"was":19.9,"sold":1094,"plan":912,"normal":497,"left":1532},{"id":"482481","p":"DV","line":"OU","price":39.9,"was":59.9,"sold":468,"plan":393,"normal":260,"left":1217},{"id":"482618","p":"MS","line":"KN","price":29.9,"was":39.9,"sold":512,"plan":445,"normal":284,"left":1434},{"id":"482755","p":"WP","line":"BO","price":39.9,"was":49.9,"sold":386,"plan":351,"normal":257,"left":772},{"id":"482892","p":"FS","line":"TO","price":24.9,"was":29.9,"sold":148,"plan":251,"normal":148,"left":1332}],"colors":{"sold":[39,52,117,116,181,0,52,39,26,78,91,13,52,129,26,78,168,39],"left":[14,19,22,23,0,0,22,11,7,0,0,4,25,0,10,18,0,13]},"sizes":{"sold":[39,142,350,389,233,104,39],"left":[47,28,0,0,23,47,43]},"season":{"FL":{"wk":[242,317,391,474,502,621,641,715,864,1728],"buy":9148},"TH":{"wk":[324,416,528,618,724,855,950,1024,1164,1879],"buy":12852},"KN":{"wk":[295,385,458,528,597,717,778,916,1028,1282],"buy":12041},"OU":{"wk":[248,296,367,448,504,603,628,692,806,1065],"buy":10674},"BO":{"wk":[406,489,612,760,835,991,1041,1217,1366,1507],"buy":19217},"TO":{"wk":[306,390,490,600,673,773,876,957,1089,1031],"buy":17107},"LO":{"wk":[196,251,301,356,404,471,549,576,650,708],"buy":8749},"AC":{"wk":[311,392,474,588,658,776,818,934,1076,1075],"buy":13152}}},"K":{"sales":9643,"salesLy":9080,"salesPlan":9362,"cust":289,"custLy":277,"custPlan":284,"lines":{"FL":{"v":923,"plan":776},"TH":{"v":964,"plan":865},"KN":{"v":540,"plan":554},"OU":{"v":481,"plan":569},"BO":{"v":815,"plan":769},"TO":{"v":530,"plan":513},"LO":{"v":359,"plan":336},"AC":{"v":524,"plan":481}},"ladder":{"v":[856,1104,324,1642,420,426,98,125,83,58,0,0],"n":[792,775,292,1061,394,389,88,114,73,53,0,0],"o":[false,true,true,true,false,true,false,false,false,false,false,false]},"offers":[{"id":"483207","p":"FJ","line":"FL","price":19.9,"was":24.9,"sold":702,"plan":575,"normal":292,"left":234},{"id":"483344","p":"TC","line":"TH","price":9.9,"was":14.9,"sold":566,"plan":496,"normal":283,"left":1075},{"id":"483481","p":"DV","line":"OU","price":29.9,"was":39.9,"sold":156,"plan":200,"normal":130,"left":858},{"id":"483618","p":"MS","line":"KN","price":19.9,"was":29.9,"sold":152,"plan":141,"normal":95,"left":456},{"id":"483755","p":"WP","line":"BO","price":19.9,"was":24.9,"sold":244,"plan":220,"normal":163,"left":512},{"id":"483892","p":"FS","line":"TO","price":14.9,"was":19.9,"sold":112,"plan":107,"normal":86,"left":381}],"colors":{"sold":[35,0,49,0,85,77,92,0,42,0,0,56,49,0,56,70,70,21],"left":[19,0,31,0,0,56,0,0,13,0,0,22,35,0,24,24,0,10]},"sizes":{"sold":[84,126,155,169,112,56],"left":[70,47,12,0,47,58]},"season":{"FL":{"wk":[141,186,207,249,306,350,362,422,462,923],"buy":5082},"TH":{"wk":[177,237,287,319,374,426,498,522,621,964],"buy":7024},"KN":{"wk":[138,174,212,260,283,314,350,414,455,540],"buy":5509},"OU":{"wk":[126,159,186,242,266,310,329,373,419,481],"buy":5354},"BO":{"wk":[221,281,314,406,440,495,561,648,683,815],"buy":9927},"TO":{"wk":[162,188,246,277,337,379,422,473,499,530],"buy":8782},"LO":{"wk":[99,133,165,187,222,252,287,309,349,359],"buy":4542},"AC":{"wk":[151,195,236,286,325,356,400,431,479,524],"buy":6041}}},"B":{"sales":2733,"salesLy":2800,"salesPlan":2850,"cust":102,"custLy":107,"custPlan":108,"lines":{"FL":{"v":343,"plan":298},"TH":{"v":355,"plan":331},"KN":{"v":211,"plan":240},"OU":{"v":187,"plan":179},"BO":{"v":310,"plan":288},"TO":{"v":212,"plan":217},"LO":{"v":137,"plan":149},"AC":{"v":195,"plan":191}},"ladder":{"v":[739,220,523,225,104,37,48,32,22,0,0,0],"n":[605,171,367,190,99,34,44,30,20,0,0,0],"o":[true,true,true,true,false,false,false,false,false,false,false,false]},"offers":[{"id":"484207","p":"FJ","line":"FL","price":14.9,"was":19.9,"sold":254,"plan":215,"normal":115,"left":108},{"id":"484344","p":"TC","line":"TH","price":5.9,"was":9.9,"sold":208,"plan":191,"normal":116,"left":458},{"id":"484481","p":"DV","line":"OU","price":19.9,"was":24.9,"sold":64,"plan":60,"normal":43,"left":205},{"id":"484618","p":"MS","line":"KN","price":14.9,"was":19.9,"sold":58,"plan":68,"normal":53,"left":348},{"id":"484755","p":"WP","line":"BO","price":9.9,"was":14.9,"sold":96,"plan":86,"normal":60,"left":173},{"id":"484892","p":"FS","line":"TO","price":9.9,"was":14.9,"sold":42,"plan":40,"normal":32,"left":151}],"colors":{"sold":[36,0,20,0,0,36,18,0,0,30,0,25,15,0,33,23,0,18],"left":[16,0,17,0,0,0,9,0,0,0,0,15,10,0,13,17,0,11]},"sizes":{"sold":[20,41,66,61,41,25],"left":[32,27,0,6,16,27]},"season":{"FL":{"wk":[58,74,83,99,112,136,155,160,183,343],"buy":1922},"TH":{"wk":[68,85,110,123,142,176,193,207,223,355],"buy":2670},"KN":{"wk":[57,72,87,108,121,142,150,182,193,211],"buy":2405},"OU":{"wk":[46,61,72,88,95,109,125,146,158,187],"buy":2013},"BO":{"wk":[77,99,117,152,176,194,221,234,279,310],"buy":3873},"TO":{"wk":[60,80,99,113,132,154,159,186,211,212],"buy":3195},"LO":{"wk":[39,52,63,75,85,98,105,124,128,137],"buy":1776},"AC":{"wk":[57,68,88,101,117,136,142,166,183,195],"buy":2278}}}}};
+  const DIDS = DATA.depts.map(d => d.id), LIDS = DATA.lines.map(l => l.id);
+  const VIEWS = ['ALL'].concat(DIDS);
+  const PARAM = { ALL: null, W: 'women', M: 'men', K: 'kids', B: 'baby' };
+  const qs = new URLSearchParams(location.search);
+  const qDept = (qs.get('dept') || '').toLowerCase();
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qDept) || 'ALL', mode: 'with', code: 'js' };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = location.pathname.split('/').filter(Boolean)[0] || 'uniqlo';
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const k in a) {
+      const v = a[k];
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style') for (const p in v) { if (v[p] == null) continue; if (p.startsWith('--')) e.style.setProperty(p, v[p]); else e.style[p] = v[p]; }
+      else e.setAttribute(k, v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const anim = a => a && !REDUCE;
+  const glue = str => KO() ? String(str).replace(/([0-9%])(?=[가-힣])/g, '$1⁠') : String(str);
+  const NF = d => new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const trim = s => s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  const pct = r => Math.round(r * 100) + '%';
+  const N0 = v => NF(0).format(Math.round(v));
+  const andList = a => a.length < 2 ? a.join('') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const nm = o => KO() ? o.ko : o.en;
+  function jong(word) {
+    const s = String(word).replace(/[\s)\]"'’]+$/, '');
+    const ch = s[s.length - 1];
+    if (!ch) return 0;
+    if (ch === '%') return 0;
+    if (/[0-9]/.test(ch)) return { 0: 21, 1: 8, 2: 0, 3: 16, 4: 0, 5: 0, 6: 1, 7: 8, 8: 8, 9: 0 }[ch];
+    const c = ch.charCodeAt(0);
+    if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28;
+    return 0;
+  }
+  function jo(word, kind) {
+    const j = jong(word);
+    const pair = { '이': ['가', '이'], '은': ['는', '은'], '을': ['를', '을'], '과': ['와', '과'], '으로': ['로', '으로'] }[kind];
+    if (kind === '으로') return word + (j === 0 || j === 8 ? '로' : '으로');
+    return word + (j ? pair[1] : pair[0]);
+  }
+  // 글자 폭: 그 자리의 서체로 잰다
+  const TW = document.createElement('canvas').getContext('2d');
+  const textW = (str, size, weight = 400, num) => { TW.font = `${weight} ${size}px ${getComputedStyle(document.documentElement).getPropertyValue(num ? '--num' : '--font')}`; return TW.measureText(String(str)).width; };
+  /* 판매량(100장 단위 정수): 영어 373K · 2.93M · 8.4K, 한국어 37.3만 · 293.3만 · 8,400 */
+  function pcs(hd) {
+    if (KO()) return hd >= 100 ? trim(NF(1).format(hd / 100)) + '만' : N0(hd * 100);
+    return hd >= 10000 ? trim(NF(2).format(hd / 10000)) + 'M' : hd >= 100 ? Math.round(hd / 10) + 'K' : trim(NF(1).format(hd / 10)) + 'K';
+  }
+  const pcsL = hd => KO() ? pcs(hd) + (hd >= 100 ? ' 장' : '장') : pcs(hd) + ' pieces';
+  /* 돈(천 달러 정수): $80.2M · 8,023만 달러. 가격과 객단가: $29.90 · 29.90달러 */
+  const usd = k => KO() ? `${N0(k / 10)}만 달러` : `$${NF(1).format(k / 1000)}M`;
+  const price = p => KO() ? `${NF(2).format(p)}달러` : `$${NF(2).format(p)}`;
+  /* 객수(천 명): 1.32M · 780K, 131.9만 명 · 78만 명 */
+  const ppl = k => KO() ? `${trim(NF(1).format(k / 10))}만 명` : (k >= 1000 ? trim(NF(2).format(k / 1000)) + 'M' : N0(k) + 'K');
+  const chg = r => `${r < 0 ? '▼' : '▲'} ${NF(1).format(Math.abs(r) * 100)}%`;
+  const chg0 = r => `${r < 0 ? '▼' : '▲'} ${Math.round(Math.abs(r) * 100)}%`;
+  const pts = d => KO() ? `${Math.abs(d)}%p` : `${Math.abs(d)} ${Math.abs(d) === 1 ? 'pt' : 'pts'}`;
+  const wks = w => KO() ? `${NF(1).format(w)}주` : `${NF(1).format(w)} wk`;
+  const lineOf = id => DATA.lines.find(l => l.id === id);
+  const deptOf = id => DATA.depts.find(d => d.id === id);
+  const prodOf = id => DATA.prod.find(p => p.id === id);
+  const ln = id => nm(lineOf(id));
+  const low = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const colName = c => KO() ? c.ko : c.en;
+  const colLow = c => c.en.toLowerCase();
+  const NUMW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const NUMK = ['영', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+
+  function tipNodes(head, rows, sub) {
+    return [h('div', { class: 'tip-h', text: glue(head) }), sub ? h('div', { class: 'tip-s', text: glue(sub) }) : null].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' },
+      r.key ? h('i', { class: r.kind || null, style: { '--c': r.key } }) : null,
+      h('b', null, glue(r.value)), r.label ? h('span', { class: r.tone || null, text: glue(r.label) }) : null)));
+  }
+  function placeTip(host, nodes, ax, ayTop, ayBottom) {
+    const tip = $(':scope > .tip', host);
+    tip.replaceChildren(...nodes.filter(Boolean));
+    const cw = host.clientWidth, ch = host.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(4, Math.min(cw - tw - 4, l)), cy = y => Math.max(4, Math.min(ch - th - 4, y));
+    const options = [
+      [cx(ax - tw / 2), ayTop - gap - th, ayTop - gap - th >= 4],
+      [ax + gap, cy(mid - th / 2), ax + gap + tw <= cw - 4],
+      [ax - gap - tw, cy(mid - th / 2), ax - gap - tw >= 4],
+      [cx(ax - tw / 2), ayBottom + gap, ayBottom + gap + th <= ch - 4]
+    ];
+    const [left, top] = options.find(o => o[2]) || options[1];
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; };
+  function keyStep(e, cur, n) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    return k === 'Escape' ? -1 : Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, head, rows) {
+    return h('table', null, h('caption', { text: caption }),
+      h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', text: x })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: c } : { scope: 'row', text: c }))))));
+  }
+  const say = msg => { $('#live').textContent = String(msg).replace(/⁠/g, ''); };
+  const sayRows = (hd, rows) => hd + ': ' + rows.filter(Boolean).map(r => r.value + ' ' + (r.label || '')).join(', ');
+  // 여러 표식이 있는 그림: 포인터는 가장 가까운 것, 키보드는 방향키로 하나씩
+  function wireItems(host, plot, n, cur, nearest, show, clear) {
+    const go = i => { if (i == null || i < 0) { clear(); hideTip(host); return; } cur.i = i; show(i); };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(); go(nearest(e.clientX - b.left, e.clientY - b.top)); };
+    plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
+    plot.onfocus = () => go(Math.min(cur.i, n - 1));
+    plot.onblur = () => go(-1);
+    plot.onkeydown = e => { const i = keyStep(e, cur.i, n); if (i === null) return; go(i); if (i >= 0 && cur.say) say(cur.say(i)); };
+  }
+  function wireRows(host, list, rowSel, cur, show) {
+    const rows = () => $$(rowSel, list);
+    const pickRow = i => { rows().forEach((r, k) => r.classList.toggle('on', k === i)); if (i == null || i < 0) { hideTip(host); return; } cur.i = i; show(i, rows()[i]); };
+    list.onpointermove = e => { const r = e.target.closest(rowSel); if (r && list.contains(r)) pickRow(rows().indexOf(r)); };
+    list.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== list) pickRow(-1); };
+    list.onfocus = () => pickRow(Math.min(cur.i, rows().length - 1));
+    list.onblur = () => pickRow(-1);
+    list.onkeydown = e => { const i = keyStep(e, cur.i, rows().length); if (i === null) return; pickRow(i); if (i >= 0) say(rows()[i].dataset.say || rows()[i].textContent); };
+  }
+
+  /* ================= 사실: 부문 필터마다 =================
+     모든 카드는 부문 값을 더해 쓴다. Python 검산(gen.py)과 같은 식. 전체 보기의 객수는 두 부문에서 산 손님을 한 번만 센다(DATA.dedup). */
+  const FC = {};
+  function facts(v = state.view) {
+    if (FC[v]) return FC[v];
+    const ds = v === 'ALL' ? DIDS : [v], X = d => DATA.D[d], S = f => sum(ds.map(d => f(X(d))));
+    const sales = S(x => x.sales), salesLy = S(x => x.salesLy), salesPlan = S(x => x.salesPlan);
+    const k = v === 'ALL' ? DATA.dedup : 1;
+    const cust = Math.round(S(x => x.cust) * k), custLy = Math.round(S(x => x.custLy) * k), custPlan = Math.round(S(x => x.custPlan) * k);
+    const avg = sales / cust, avgLy = salesLy / custLy, avgPlan = salesPlan / custPlan;
+    const lines = LIDS.map(id => { const val = S(x => x.lines[id].v), plan = S(x => x.lines[id].plan); return { id, v: val, plan, perf: val / plan - 1 }; }).sort((a, b) => b.v - a.v);
+    const pieces = sum(lines.map(l => l.v));
+    const short = lines.filter(l => Math.round(l.perf * 100) < 0).sort((a, b) => a.perf - b.perf);
+    // 그림 2 · 3: 플리스 풀집 재킷
+    const colors = DATA.colors.map((c, i) => ({ ...c, i, sold: S(x => x.colors.sold[i]), left: S(x => x.colors.left[i]) })).filter(c => c.sold || c.left);
+    const fjSold = sum(colors.map(c => c.sold)), fjLeft = sum(colors.map(c => c.left));
+    const outs = colors.filter(c => c.sold && !c.left).sort((a, b) => b.sold - a.sold);
+    const sds = v === 'ALL' ? ['W', 'M'] : [v];
+    const sizes = DATA.sizes[sds[0]].map((z, i) => { const sold = sum(sds.map(d => X(d).sizes.sold[i])), left = sum(sds.map(d => X(d).sizes.left[i])); return { z, sold, left, recv: sold + left }; });
+    const zS = sum(sizes.map(s => s.sold)), zR = sum(sizes.map(s => s.recv));
+    sizes.forEach(s => { s.ss = s.sold / zS; s.bs = s.recv / zR; s.d = Math.round(s.ss * 100) - Math.round(s.bs * 100); s.out = s.left === 0; });
+    // 그림 4: 가격대
+    const ladder = DATA.prices.map((p, j) => ({ p, j, v: S(x => x.ladder.v[j]), n: S(x => x.ladder.n[j]), o: ds.some(d => X(d).ladder.o[j]) })).filter(r => r.v > 0);
+    const top2 = ladder.slice().sort((a, b) => b.v - a.v).slice(0, 2).sort((a, b) => a.p - b.p);
+    const top2Share = sum(top2.map(r => r.v)) / pieces;
+    // 표 1: 기간한정 품목
+    const all = ds.flatMap(d => X(d).offers.map(o => ({ ...o, d, perf: o.sold / o.plan - 1, up: o.sold / o.normal, wk: o.left / o.sold }))).sort((a, b) => b.sold - a.sold);
+    const worst = all.reduce((a, b) => (b.perf < a.perf ? b : a));
+    let offers = all;
+    if (v === 'ALL') { offers = all.slice(0, 7); offers.push(offers.includes(worst) ? all[7] : worst); }
+    // 그림 5: 시즌 소진율
+    const season = LIDS.map(id => {
+      const wk = range(10).map(w => S(x => x.season[id].wk[w])), buy = S(x => x.season[id].buy);
+      let acc = 0; const st = wk.map(x => (acc += x) / buy * 100);
+      return { id, wk, buy, st, d10: Math.round(st[9]) - DATA.target[9], out: 10 + (buy - acc) / wk[9] };
+    });
+    const ahead = season.reduce((a, b) => (b.d10 > a.d10 ? b : a)), behind = season.reduce((a, b) => (b.d10 < a.d10 ? b : a));
+    return (FC[v] = { v, ds, sales, salesLy, salesPlan, cust, custLy, custPlan, avg, avgLy, avgPlan, lines, pieces, short, colors, fjSold, fjLeft, outs,
+      sizes, sizeAdult: v === 'ALL', ladder, top2, top2Share, offers, nOffers: all.length, nBeat: all.filter(o => Math.round(o.perf * 100) >= 0).length, worst, season, ahead, behind });
+  }
+
+  /* ================= 문구 ================= */
+  const listKo = a => a.join(' · ');
+  const T = {
+    ko: {
+      docTitle: 'Uniqlo 스타일 · 비즈니 어패럴 겨울 세일 주간 보고',
+      report: '겨울 세일 주간 보고', when: '2026년 12월 6일 ~ 12일',
+      viewLabel: '부문', views: { ALL: '전체', W: 'WOMEN', M: 'MEN', K: 'KIDS', B: 'BABY' },
+      head: F => {
+        const d = F.sales / F.salesLy - 1, who = F.v === 'ALL' ? '' : nm(deptOf(F.v)) + ' ', n = F.outs.length;
+        const a = `${who}세일 주간 매출은 ${usd(F.sales)}로 지난해보다 ${NF(1).format(Math.abs(d) * 100)}% ${d < 0 ? '적었습니다' : '많았습니다'}. ${jo(ln(F.lines[0].id), '과')} ${jo(ln(F.lines[1].id), '이')} 이끌었고, `;
+        return n ? [a + '플리스 재킷은 ', ['em', `${NUMK[n]} 색이 품절`], '입니다.'] : [a + '플리스 재킷은 모든 색에 재고가 있습니다.'];
+      },
+      tape: { sales: '매출', cust: '객수', avg: '객단가', ly: '지난해 대비', plan: '계획 대비', mLy: '지난해', mPlan: '계획',
+        aria: (l, v, a, b) => `${l} ${v}, 지난해 대비 ${a}, 계획 대비 ${b}` },
+      f1: {
+        n: '그림 1',
+        title: F => `${jo(ln(F.lines[0].id), '과')} ${jo(ln(F.lines[1].id), '이')} 가장 많이 팔렸고, ` + (F.short.length ? `${jo(listKo(F.short.slice(0, 2).map(l => ln(l.id))), '은')} 계획에 못 미쳤습니다` : '모든 품목군이 계획을 넘었습니다'),
+        sub: '품목군별 이번 주 판매량 · 박음질 테두리가 계획',
+        sold: '판매', plan: '계획', vs: '계획 대비', share: '전체 판매량의',
+        sr: ['품목군', '판매', '계획', '계획 대비'], srCap: '그림 1을 표로: 품목군별 판매량과 계획'
+      },
+      f2: {
+        n: '그림 2',
+        title: F => {
+          const n = F.outs.length, names = F.outs.map(c => c.ko);
+          if (!n) return '플리스 재킷은 모든 색에 재고가 남아 있습니다';
+          if (n <= 5) return `${jo(listKo(names), '이')} 품절입니다`;
+          return `${F.colors.length}개 색 가운데 ${NUMK[n]} 색이 품절입니다`;
+        },
+        sub: '플리스 풀집 재킷 색상별 · 줄무늬 폭이 판매량 · 아래 가는 줄이 남은 재고',
+        note: F => `판매 ${pcsL(F.fjSold)} · 남은 재고 ${pcsL(F.fjLeft)}` + (F.outs.length ? ` · 품절된 ${NUMK[F.outs.length]} 색의 이번 주 판매 ${pcsL(sum(F.outs.map(c => c.sold)))}` : ''),
+        out: '품절', outShort: '품절', sold: '판매', left: '남은 재고', share: '재킷 판매량의', wk: '이 속도로 남은 주',
+        sr: ['색', '판매', '남은 재고'], srCap: '그림 2를 표로: 색상별 판매량과 남은 재고'
+      },
+      s1: '사이즈와 가격',
+      f3: {
+        n: '그림 3',
+        title: F => { const f = F.sizes.filter(s => s.d >= 4).map(s => s.z); return f.length ? `${f.join(' · ')} 사이즈가 들여온 비중보다 많이 팔렸습니다` : '사이즈별 판매가 들여온 비중과 비슷합니다'; },
+        sub: F => '플리스 풀집 재킷 사이즈별 비중' + (F.sizeAdult ? ' · 여성과 남성' : '') + ' · 채운 칩이 품절',
+        kSold: '판매 비중', kBuy: '들여온 비중', sold: '판매', buy: '들여옴', left: '남은 재고', out: '품절',
+        sr: ['사이즈', '판매 비중', '들여온 비중', '남은 재고'], srCap: '그림 3을 표로: 사이즈별 판매 비중과 들여온 비중'
+      },
+      f4: {
+        n: '그림 4',
+        title: F => `${jo(price(F.top2[0].p), '과')} ${price(F.top2[1].p)} 두 가격대가 판매량의 ${pct(F.top2Share)}를 차지했습니다`,
+        sub: '가격대별 판매량 · 박음질 눈금이 평소 주',
+        kOffer: '빨간 가격: 이번 주 기간한정', kNorm: '평소 주',
+        sold: '판매', norm: '평소 주', share: '전체 판매량의', up: '평소 주의',
+        sr: ['가격대', '판매', '평소 주', '기간한정'], srCap: '그림 4를 표로: 가격대별 판매량', yes: '있음', no: '없음'
+      },
+      s2: '시즌과 다음 주',
+      f5: {
+        n: '그림 5',
+        title: F => `${jo(ln(F.ahead.id), '은')} 시즌 물량의 ${Math.round(F.ahead.st[9])}%를 팔아 계획보다 ${pts(F.ahead.d10)} 앞섰고, ${jo(ln(F.behind.id), '은')} ${pts(F.behind.d10)} 뒤졌습니다`,
+        sub: '주차별 시즌 물량 소진율 · 박음질 선이 계획',
+        plan: '계획', now: '이번 주', gone: w => `이 속도면 ${w}주차에 소진`, kOther: '다른 품목군',
+        wk: w => `${w}주차`, wkD: ['1주차 · 10/4', '10주차 · 12/6', '16주차 · 1/17'], thisWk: '이번 주 판매',
+        sr: ['품목군', '소진율', '계획 대비'], srCap: '그림 5를 표로: 10주차 품목군별 시즌 물량 소진율'
+      },
+      t1: {
+        n: '표 1',
+        title: F => F.nBeat === F.nOffers ? `기간한정 ${F.nOffers}개 품목이 모두 계획을 넘었습니다` : `기간한정 ${F.nOffers}개 품목 가운데 ${F.nBeat}개가 계획을 넘었고, ${jo(prodOf(F.worst.p).ko, '은')} ${Math.round(-F.worst.perf * 100)}% 모자랐습니다`,
+        sub: '12월 12일까지의 기간한정 품목, 많이 팔린 순',
+        cols: ['품목', '가격', '판매 · 계획', '계획 대비', '평소 주의', '남은 재고', '다음 주'],
+        act: { re: '재주문', end: '기간한정 종료', keep: '12/19까지 연장' },
+        note: F => '남은 재고 = 재고 ÷ 이번 주 판매량. 1주 미만이면 재주문, 계획 미달이면 기간한정 종료.' + (F.v === 'ALL' ? ' 24개 품목 가운데 많이 팔린 일곱과 가장 부진한 하나.' : ''),
+        tip: { plan: '계획', norm: '평소 주', left: '남은 재고', until: '12/12까지', id: '품번' }
+      },
+      build: {
+        t: '만드는 법',
+        p: 'DASHBOARD.md에는 줄자와 옷걸이 레일, 줄무늬 원단을 그리는 법, 내린 값에만 쓰는 빨강, .90으로 끝나는 가격과 숫자 표기가 적혀 있습니다. 이 명세를 읽은 에이전트가 그림 2를 이렇게 그립니다.',
+        spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
+        steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '보고서와 질문을 적으면 에이전트가 명세대로 카드를 짭니다.'], ['명세로 점검하기', '그림 아래 점검 목록이 DASHBOARD.md에서 나옵니다.']],
+        pkg: '받는 것', pkgSub: '',
+        files: { 'DASHBOARD.md': '명세', 'SKILL.md': '에이전트가 쓰는 법', 'tokens.css': 'CSS 변수', 'prompt.md': '프롬프트' },
+        get: '프로젝트에 넣기', getNote: 'npm이나 설치 스크립트. 둘 다 같은 파일을 같은 자리에 둡니다.', zip: 'zip 내려받기',
+        modes: ['DASHBOARD.md 없이', 'DASHBOARD.md로'],
+        checksT: 'DASHBOARD.md 점검', checksOk: '5개 모두 통과', checksBad: '5개 중 0개 통과',
+        checks: () => [[1, '컬러 번호 순서로 놓고 줄마다 두 자리 번호와 대문자 이름'], [2, '줄무늬 폭이 판매량, 색은 옷의 색 그대로, 값은 줄 안에'], [3, '남은 재고는 같은 눈금의 가는 줄을 바로 아래에'], [4, '품절은 빈 자리와 빨강 #ee0000 글자로, 면은 칠하지 않음'], [5, '제목은 결과를 한 줄로']],
+        run: '다시 그리기', built: '완성', drawing: '그리는 중…', lines: n => `${n}줄`, copied: '코드를 복사했습니다', cmdCopied: '명령을 복사했습니다',
+        generic: '색상별 판매량', genericSub: '명세 없는 기본 차트', generated: 'DASHBOARD.md 없이 그린 그림',
+        wbNote: '재킷의 색상별 판매량과 남은 재고(colors.csv)로 그렸습니다.',
+        cap: '코드는 DASHBOARD.md를 읽은 에이전트의 작업을 줄여 보인 것입니다. 전체 프롬프트는 패키지의 prompt.md에 있습니다.'
+      },
+      catName: 'Uniqlo 스타일', words: '베이식, 줄자, 산뜻함',
+      note: '샘플: 비즈니 어패럴과 품목, 가격, 숫자는 모두 가상입니다. 2026년 12월 6~12일, 12월 13일 기준.',
+      notice: '유니클로(UNIQLO)의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(uniqlo.com)와 매장·인쇄물 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', catalog: '← 카탈로그로' }
+    },
+    en: {
+      docTitle: 'Uniqlo style · Vizney Apparel winter sale week report',
+      report: 'Winter sale week report', when: 'Dec 6–12, 2026',
+      viewLabel: 'Department', views: { ALL: 'ALL', W: 'WOMEN', M: 'MEN', K: 'KIDS', B: 'BABY' },
+      head: F => {
+        const d = F.sales / F.salesLy - 1, who = { ALL: 'Sale week', W: 'Women’s sale week', M: 'Men’s sale week', K: 'Kids’ sale week', B: 'Baby sale week' }[F.v], n = F.outs.length;
+        const a = `${who} took ${usd(F.sales)}, ${NF(1).format(Math.abs(d) * 100)}% ${d < 0 ? 'less' : 'more'} than last year. ${cap(ln(F.lines[0].id))} and ${low(ln(F.lines[1].id))} carried it, and `;
+        return n ? [a, ['em', `${NUMW[n]} fleece ${n === 1 ? 'color is' : 'colors are'} sold out`], '.'] : [a + 'every fleece color is still in stock.'];
+      },
+      tape: { sales: 'Net sales', cust: 'Customers', avg: 'Average purchase', ly: 'vs last year', plan: 'vs plan', mLy: 'last year', mPlan: 'plan',
+        aria: (l, v, a, b) => `${l} ${v}, ${a} versus last year, ${b} versus plan` },
+      f1: {
+        n: 'FIGURE 1',
+        title: F => `${cap(ln(F.lines[0].id))} and ${low(ln(F.lines[1].id))} sold the most; ` + (F.short.length ? `${andList(F.short.slice(0, 2).map(l => low(ln(l.id))))} fell short of plan` : 'every line beat plan'),
+        sub: 'Pieces sold this week by line · the stitched outline is the plan',
+        sold: 'sold', plan: 'plan', vs: 'vs plan', share: 'of all pieces',
+        sr: ['Line', 'Sold', 'Plan', 'vs plan'], srCap: 'Figure 1 as a table: pieces sold and plan by line'
+      },
+      f2: {
+        n: 'FIGURE 2',
+        title: F => {
+          const n = F.outs.length, names = F.outs.map(colLow);
+          if (!n) return 'Every color of the fleece jacket is still in stock';
+          if (n === 1) return `${cap(names[0])} is sold out`;
+          if (n <= 5) return `${cap(andList(names))} are sold out`;
+          return `${cap(NUMW[n])} of ${F.colors.length} colors are sold out`;
+        },
+        sub: 'Fleece full-zip jacket by color · stripe width is pieces sold · the thin stripe under it is stock left',
+        note: F => `Sold ${pcsL(F.fjSold)} · ${pcs(F.fjLeft)} left` + (F.outs.length ? ` · the ${F.outs.length > 1 ? NUMW[F.outs.length] + ' sold-out colors' : 'sold-out color'} sold ${pcs(sum(F.outs.map(c => c.sold)))} this week` : ''),
+        out: 'SOLD OUT', outShort: 'OUT', sold: 'sold', left: 'left', share: 'of the jacket’s pieces', wk: 'of stock at this pace',
+        sr: ['Color', 'Sold', 'Left'], srCap: 'Figure 2 as a table: pieces sold and stock left by color'
+      },
+      s1: 'Sizes and prices',
+      f3: {
+        n: 'FIGURE 3',
+        title: F => { const f = F.sizes.filter(s => s.d >= 4).map(s => s.z); return f.length ? `${andList(f)} ${f.length > 1 ? 'sell faster than they were' : 'sells faster than it was'} bought` : 'Sizes sold in line with what was bought'; },
+        sub: F => 'Share of pieces by size, fleece full-zip jacket' + (F.sizeAdult ? ' · women and men' : '') + ' · filled chips are sold out',
+        kSold: 'Share sold', kBuy: 'Share bought', sold: 'sold', buy: 'bought', left: 'left', out: 'Sold out',
+        sr: ['Size', 'Share sold', 'Share bought', 'Left'], srCap: 'Figure 3 as a table: share sold and share bought by size'
+      },
+      f4: {
+        n: 'FIGURE 4',
+        title: F => `Two price points, ${price(F.top2[0].p)} and ${price(F.top2[1].p)}, took ${pct(F.top2Share)} of the pieces`,
+        sub: 'Pieces sold at each price point · the stitch marks a normal week',
+        kOffer: 'Red price: limited offer this week', kNorm: 'A normal week',
+        sold: 'sold', norm: 'in a normal week', share: 'of all pieces', up: 'a normal week',
+        sr: ['Price point', 'Sold', 'Normal week', 'Limited offer'], srCap: 'Figure 4 as a table: pieces sold by price point', yes: 'yes', no: 'no'
+      },
+      s2: 'The season and next week',
+      f5: {
+        n: 'FIGURE 5',
+        title: F => `${cap(ln(F.ahead.id))} has sold ${Math.round(F.ahead.st[9])}% of its season stock, ${pts(F.ahead.d10)} ahead of plan; ${low(ln(F.behind.id))} is ${pts(F.behind.d10)} behind`,
+        sub: 'Share of season stock sold, week by week · the stitched line is the plan',
+        plan: 'plan', now: 'this week', gone: w => `gone by week ${w} at this pace`, kOther: 'Other lines',
+        wk: w => `Week ${w}`, wkD: ['Wk 1 · Oct 4', 'Wk 10 · Dec 6', 'Wk 16 · Jan 17'], thisWk: 'sold this week',
+        sr: ['Line', 'Sold through', 'vs plan'], srCap: 'Figure 5 as a table: share of season stock sold by line at week 10'
+      },
+      t1: {
+        n: 'TABLE 1',
+        title: F => F.nBeat === F.nOffers ? `All ${NUMW[F.nOffers] || F.nOffers} limited offers beat plan` : `${F.nBeat} of ${F.nOffers} limited offers beat plan; the ${low(prodOf(F.worst.p).en)} sold ${Math.round(-F.worst.perf * 100)}% under`,
+        sub: 'Limited offers through Dec 12, most pieces first',
+        cols: ['Item', 'Price', 'Sold · plan', 'vs plan', '× normal', 'Stock left', 'Next week'],
+        act: { re: 'Reorder', end: 'End offer', keep: 'Keep to Dec 19' },
+        note: F => 'Stock left is pieces on hand divided by this week’s pieces. Under one week: reorder. Under plan: end the offer.' + (F.v === 'ALL' ? ' Seven best sellers and the weakest of 24 offers.' : ''),
+        tip: { plan: 'plan', norm: 'in a normal week', left: 'left', until: 'until Dec 12', id: 'Item' }
+      },
+      build: {
+        t: 'How it’s built',
+        p: 'DASHBOARD.md writes down how to draw the tape measure, the rail and the striped cloth, the red kept for marked-down prices, the .90 price endings and how numbers are written. An agent that reads it draws Figure 2 like this.',
+        spec: 'Read DASHBOARD.md', cta: 'Commission one for your company',
+        steps: [['Add the package', 'One command puts DASHBOARD.md and the skill in your project.'], ['Ask in plain words', 'Describe the report and its questions; the agent builds the cards from the spec.'], ['Check against the spec', 'The checklist under the figure comes from DASHBOARD.md.']],
+        pkg: 'What’s in the box', pkgSub: '',
+        files: { 'DASHBOARD.md': 'the spec', 'SKILL.md': 'how the agent uses it', 'tokens.css': 'CSS variables', 'prompt.md': 'prompts' },
+        get: 'Add it to a project', getNote: 'npm or the install script. Both put the same files in the same place.', zip: 'Download the zip',
+        modes: ['Without DASHBOARD.md', 'With DASHBOARD.md'],
+        checksT: 'DASHBOARD.md checks', checksOk: 'All 5 pass', checksBad: '0 of 5 pass',
+        checks: () => [[1, 'Colors in color-number order, each with its two-digit number and upper-case name'], [2, 'Stripe width is pieces sold, the color is the garment’s own, the value sits inside'], [3, 'Stock left as a thin stripe right under it, on the same scale'], [4, 'Sold out is an empty slot and red #ee0000 text, never a filled area'], [5, 'The title states the result in one line']],
+        run: 'Draw again', built: 'Done', drawing: 'Drawing…', lines: n => `${n} lines`, copied: 'Code copied', cmdCopied: 'Command copied',
+        generic: 'Sold by color', genericSub: 'A default chart, no spec', generated: 'Drawn without DASHBOARD.md',
+        wbNote: 'Drawn from the jacket’s pieces sold and stock left by color (colors.csv).',
+        cap: 'The code is a shortened view of an agent working from DASHBOARD.md. The full prompts are in prompt.md in the package.'
+      },
+      catName: 'Uniqlo style', words: 'Basics, Tape Measure, Crisp',
+      note: 'Sample: Vizney Apparel, its items, prices and numbers are all fictional. December 6–12, 2026, as of December 13.',
+      notice: 'Not an official design of UNIQLO, and not affiliated with or endorsed by it. A reference style read from what can be seen on its public website (uniqlo.com) and public touchpoints such as stores and printed materials; it includes no logos, typefaces, photos or data. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', catalog: '← Back to the catalog' }
+    }
+  };
+
+  /* ================= 범례와 칸 ================= */
+  function keyIcon(kind, a) {
+    const s = sv('svg', { width: 18, height: 12, viewBox: '0 0 18 12', 'aria-hidden': 'true' });
+    if (kind === 'sq') s.append(sv('rect', { x: 2, y: 1, width: 14, height: 10, fill: a }));
+    else if (kind === 'line') s.append(sv('line', { x1: 1, x2: 17, y1: 6, y2: 6, stroke: a, 'stroke-width': 2.4 }));
+    else if (kind === 'dash') s.append(sv('line', { x1: 1, x2: 17, y1: 6, y2: 6, stroke: a || C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }));
+    else if (kind === 'vdash') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('line', { x1: 5, x2: 5, y1: 0, y2: 12, stroke: a || C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' })); }
+    else if (kind === 'area') s.append(sv('rect', { x: 1, y: 3, width: 16, height: 8, fill: C.grey2 }), sv('line', { x1: 1, x2: 17, y1: 3, y2: 3, stroke: C.ink, 'stroke-width': 2 }));
+    else if (kind === 'tip') { s.setAttribute('width', 8); s.setAttribute('viewBox', '0 0 8 12'); s.append(sv('rect', { x: 2.5, y: 0, width: 3, height: 12, fill: a })); }
+    else if (kind === 'tri') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('path', { d: 'M1 10h8L5 4z', fill: a })); }
+    else if (kind === 'none') { s.setAttribute('width', 0); }
+    return s;
+  }
+  const keys = (sel, list) => $(sel).replaceChildren(...list.map(([kind, a, label, cls]) => h('li', { class: cls || null }, keyIcon(kind, a), label)));
+  const box = el => ({ W: Math.max(240, Math.round(el.clientWidth)), H: Math.max(120, Math.round(el.clientHeight)) });
+  const mark = el => { el._w = Math.round(el.clientWidth); el._h = Math.round(el.clientHeight); };
+  const niceStep = raw => { const p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+  const lum = hex => { const n = parseInt(hex.slice(1), 16), f = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
+  const T11 = { 'font-size': 11, 'font-weight': 500, fill: C.mute };
+
+  /* ================= 첫 화면: 결과 문장과 줄자 셋 =================
+     줄자: 재단 줄자를 이번 주 값만큼 뽑아 놓는다. 빨간 끝이 이번 주, 박음질 선이 계획, 아래 세모가 지난해. 눈금은 0에서 시작한다 */
+  let TAPES = [];
+  function renderHead() {
+    const t = L(), F = facts(), ko = KO();
+    $('#h1').replaceChildren(...t.head(F).map(x => typeof x === 'string' ? glue(x) : h('em', { text: glue(x[1]) })));
+    const dec = v => NF(2).format(v).split('.');
+    TAPES = [
+      { k: 'sales', v: F.sales, ly: F.salesLy, pl: F.salesPlan, txt: usd, big: ko ? [null, N0(F.sales / 10), null, '만 달러'] : ['$', NF(1).format(F.sales / 1000), null, 'M'], lab: x => ko ? N0(x / 10) : trim(NF(1).format(x / 1000)) },
+      { k: 'cust', v: F.cust, ly: F.custLy, pl: F.custPlan, txt: ppl, big: ko ? [null, trim(NF(1).format(F.cust / 10)), null, '만 명'] : (F.cust >= 1000 ? [null, trim(NF(2).format(F.cust / 1000)), null, 'M'] : [null, N0(F.cust), null, 'K']), lab: x => ko ? trim(NF(1).format(x / 10)) : (F.cust >= 1000 ? trim(NF(2).format(x / 1000)) : N0(x)) },
+      { k: 'avg', v: F.avg, ly: F.avgLy, pl: F.avgPlan, txt: price, big: ko ? [null, dec(F.avg)[0], '.' + dec(F.avg)[1], '달러'] : ['$', dec(F.avg)[0], '.' + dec(F.avg)[1], null], lab: x => String(x) }
+    ];
+    const tone = r => Math.round(r * 1000) < 0 ? 'bad' : null;
+    const els = TAPES.map(d => {
+      const a = d.v / d.ly - 1, b = d.v / d.pl - 1;
+      return h('div', { class: 'tp', role: 'group', 'aria-label': t.tape.aria(t.tape[d.k], d.txt(d.v), chg(a), chg(b)).replace(/[▲]/g, '+').replace(/[▼]/g, '−') },
+        h('p', { class: 'tp-l', text: t.tape[d.k] }),
+        h('div', { class: 'tp-top', 'aria-hidden': 'true' },
+          h('p', { class: 'tp-v' }, d.big[0] ? h('span', { class: 'cur', text: d.big[0] }) : null, d.big[1], d.big[2] ? h('span', { class: 'dec', text: d.big[2] }) : null, d.big[3] ? h('span', { class: 'un', text: d.big[3] }) : null),
+          h('p', { class: 'tp-d' }, h('span', { class: tone(a) }, h('b', { text: chg(a) }), ' ' + t.tape.ly), h('br'), h('span', { class: tone(b) }, h('b', { text: chg(b) }), ' ' + t.tape.plan))),
+        h('div', { class: 'tp-s', 'data-k': d.k }));
+    });
+    els.push(h('ul', { class: 'key tp-k', 'aria-hidden': 'true' },
+      h('li', null, keyIcon('tip', C.red), ko ? '이번 주' : 'This week'), h('li', null, keyIcon('vdash', C.ink), cap(t.tape.mPlan)), h('li', null, keyIcon('tri', C.mute), cap(t.tape.mLy))));
+    $('#tapes').replaceChildren(...els);
+    drawTapes();
+  }
+  function drawTapes() {
+    const t = L().tape;
+    const host = $('#tapes'); host._w = Math.round(host.clientWidth);
+    for (const d of TAPES) {
+      const el = $(`.tp-s[data-k="${d.k}"]`); if (!el) continue;
+      const W = Math.max(120, Math.round(el.clientWidth)), T0 = 4, HH = 20, m = Math.max(d.v, d.ly, d.pl) * 1.06, X = x => x / m * (W - 2);
+      const minor = niceStep(m / (W < 330 ? 34 : 52)), n = Math.floor(d.v / minor + 1e-9);
+      const svg = sv('svg', { width: W, height: 42, viewBox: `0 0 ${W} 42`, role: 'img', 'aria-hidden': 'true' },
+        sv('title', { text: `${d.txt(d.v)} · ${t.mPlan} ${d.txt(d.pl)} · ${t.mLy} ${d.txt(d.ly)}` }));
+      svg.append(sv('line', { x1: 0, x2: W, y1: T0 + HH, y2: T0 + HH, stroke: C.hair }));
+      svg.append(sv('rect', { x: 0, y: T0, width: X(d.v), height: HH, fill: C.tape, stroke: C.tapeL, 'stroke-width': .8 }));
+      for (let i = 0; i <= n; i++) {
+        const v = i * minor, maj = i % 10 === 0, mid = i % 5 === 0;
+        svg.append(sv('line', { x1: X(v), x2: X(v), y1: T0 + HH, y2: T0 + HH - (maj ? 11 : mid ? 8 : 4.5), stroke: C.ink, 'stroke-width': maj ? 1.1 : .7 }));
+        if (maj && i > 0) { const s = d.lab(Math.round(v * 1000) / 1000); if (X(v) + 4 + s.length * 5.6 < X(d.v) - 4) svg.append(sv('text', { x: X(v) + 3, y: T0 + 9.5, 'font-size': 9.5, 'font-weight': 700, fill: C.ink, text: s })); }
+      }
+      svg.append(sv('line', { x1: X(d.pl), x2: X(d.pl), y1: T0 - 3, y2: T0 + HH + 5, stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' }));
+      svg.append(sv('path', { d: `M${X(d.ly) - 4.5} ${T0 + HH + 11}h9l-4.5 -7z`, fill: C.mute }));
+      svg.append(sv('rect', { x: X(d.v) - 1.5, y: T0 - 3, width: 3.2, height: HH + 6, fill: C.red }));
+      el.replaceChildren(svg);
+    }
+  }
+
+  /* ================= 그림 1: 옷걸이 레일. 품목군이 레일에 걸려 있고 막대 길이가 판매량, 박음질 테두리가 계획 ================= */
+  const F1 = { i: 0 };
+  function renderF1(animate) {
+    const F = facts(), t = L().f1, ko = KO(), host = $('#f1'), plot = $('#f1Plot');
+    $('#f1T').textContent = glue(t.title(F));
+    $('#f1S').textContent = t.sub;
+    plot.style.minHeight = plot.clientWidth < 560 ? '430px' : '';
+    const { W, H } = box(plot); mark(plot);
+    const per = W < 560 ? 4 : 8, nRows = Math.ceil(F.lines.length / per), rowH = H / nRows, cw = W / per, bw = Math.min(66, cw * .6);
+    const topPad = 36, botPad = 44, MAX = Math.max(...F.lines.map(l => Math.max(l.v, l.plan))), len = v => v / MAX * (rowH - topPad - 12 - botPad);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0 });
+    svg.append(hl);
+    const items = [];
+    F.lines.forEach((l, i) => {
+      const r = Math.floor(i / per), c = i % per, RY = r * rowH + topPad, B0 = RY + 12, cx = cw * c + cw / 2, x = cx - bw / 2, bad = Math.round(l.perf * 100) < 0, hero = i < 2;
+      if (c === 0) svg.append(sv('line', { x1: 0, x2: W, y1: RY, y2: RY, stroke: C.ink, 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+      const name = ln(l.id), fs = ko ? 13.5 : 13.5, words = name.split(' ');
+      if (textW(name, fs, 700, !ko) > cw - 6 && words.length > 1) {
+        svg.append(sv('text', { x: cx, y: RY - 25, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: words[0] }), sv('text', { x: cx, y: RY - 10, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: words.slice(1).join(' ') }));
+      } else svg.append(sv('text', { x: cx, y: RY - 12, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: name }));
+      svg.append(sv('path', { d: `M${cx} ${B0} V${RY + 4} a4.5 4.5 0 1 0 -4.5 -4.5`, fill: 'none', stroke: C.mute, 'stroke-width': 1.4, 'stroke-linecap': 'round' }));
+      svg.append(sv('rect', { x, y: B0, width: bw, height: Math.max(2, len(l.v)), fill: hero ? C.ink : C.grey2, class: anim(animate) ? 'grow yt' : null, style: anim(animate) ? { animationDelay: `${i * .04}s` } : null }));
+      svg.append(sv('rect', { x: x - 4, y: B0, width: bw + 8, height: len(l.plan), fill: 'none', stroke: C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+      const yb = B0 + Math.max(len(l.v), len(l.plan)) + 21;
+      svg.append(sv('text', { x: cx, y: yb, 'text-anchor': 'middle', 'font-size': cw < 80 ? 16 : 19, 'font-weight': 700, fill: C.ink, text: pcs(l.v) }));
+      svg.append(sv('text', { x: cx, y: yb + 16, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': bad ? 700 : 500, fill: bad ? C.red : C.mute, text: chg0(l.perf) }));
+      items.push({ l, x0: cw * c, y0: r * rowH, w: cw, h: rowH, cx, yb });
+    });
+    plot.replaceChildren(svg);
+    const pOff = () => offsetIn(host, plot);
+    const show = i => {
+      const it = items[i], l = it.l, o = pOff();
+      hl.setAttribute('x', it.x0 + 2); hl.setAttribute('y', it.y0 + topPad + 4); hl.setAttribute('width', it.w - 4); hl.setAttribute('height', it.h - topPad - 4); hl.setAttribute('opacity', .45);
+      const rows = [{ key: i < 2 ? C.ink : C.grey2, kind: 'sq', value: pcsL(l.v), label: t.sold }, { value: pcsL(l.plan), label: t.plan }, { value: chg0(l.perf), label: t.vs, tone: Math.round(l.perf * 100) < 0 ? 'bad' : null }, { value: pct(l.v / F.pieces), label: t.share }];
+      placeTip(host, tipNodes(ln(l.id), rows), o.x + it.cx, o.y + it.y0 + topPad + 30, o.y + it.yb);
+    };
+    F1.say = i => sayRows(ln(items[i].l.id), [{ value: pcsL(items[i].l.v), label: t.sold }, { value: chg0(items[i].l.perf).replace('▼', '−').replace('▲', '+'), label: t.vs }]);
+    wireItems(host, plot, items.length, F1, (px, py) => { const r = Math.min(nRows - 1, Math.max(0, Math.floor(py / rowH))), c = Math.min(per - 1, Math.max(0, Math.floor(px / cw))); return Math.min(items.length - 1, r * per + c); }, show, () => hl.setAttribute('opacity', 0));
+    $('#f1Sr').replaceChildren(srTable(t.srCap, t.sr, F.lines.map(l => [ln(l.id), pcsL(l.v), pcsL(l.plan), chg0(l.perf).replace('▼', '−').replace('▲', '+')])));
+  }
+
+  /* ================= 그림 2: 줄무늬 원단. 한 품목의 색상별 판매량이 줄무늬 폭, 바로 아래 가는 줄이 남은 재고 =================
+     컬러 번호 순서로 놓는다. 품절은 아래 줄이 비고 빨간 글자가 붙는다. 좁은 폭(440px 미만)에서는 줄을 눕혀 목록으로 그린다.
+     만드는 법의 작업대도 이 함수로 그린다(layers) */
+  const F2 = { i: 0 };
+  function stripeSvg(F, W, H, opt = {}) {
+    const t = L().f2, ko = KO(), cs = F.colors, tot = F.fjSold;
+    const lay = n => opt.layers ? { class: 'layer', 'data-step': n } : {};
+    const g1 = sv('g', lay(1)), g2 = sv('g', lay(2)), g3 = sv('g', lay(3)), g4 = sv('g', lay(4));
+    const items = [];
+    let svg;
+    if (!(opt.list != null ? opt.list : W < 440)) {
+      const compact = W < 760, T0 = compact ? 22 : 38, G = 5, H2 = compact ? 14 : 20, HS = H - T0 - G - H2, gap = 2, px = (W - gap * (cs.length - 1)) / tot;
+      svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+      let x = 0;
+      cs.forEach((c, i) => {
+        const w = c.sold * px, cx = x + w / 2, light = lum(c.hex) > .32, name = colName(c);
+        if (w >= (compact ? 13 : 17)) g1.append(sv('text', { x: cx, y: T0 - (compact ? 7 : 22), 'text-anchor': 'middle', 'font-size': compact ? 11 : 15, 'font-weight': 700, fill: C.ink, text: c.no }));
+        if (!compact && w > textW(name, ko ? 11 : 10, 500, !ko) * (ko ? 1 : 1.07) + 8) g1.append(sv('text', { x: cx, y: T0 - 8, 'text-anchor': 'middle', 'font-size': ko ? 11 : 10, 'font-weight': 500, 'letter-spacing': ko ? null : '.06em', fill: C.mute, class: 'kt', text: name }));
+        g2.append(sv('rect', { x, y: T0, width: Math.max(1, w), height: HS, fill: c.hex, class: opt.animate ? 'grow y' : null, style: opt.animate ? { animationDelay: `${i * .025}s` } : null }));
+        const big = w > 46 && !compact, s = pcs(c.sold), sw = textW(s, big ? 17 : 12, 700, true);
+        if (w > sw + 6) g2.append(sv('text', { x: cx, y: T0 + HS - 9, 'text-anchor': 'middle', 'font-size': big ? 17 : 12, 'font-weight': 700, fill: light ? C.ink : '#fff', text: s }));
+        if (c.left) g3.append(sv('rect', { x, y: T0 + HS + G, width: Math.max(1, c.left * px), height: H2, fill: c.hex }));
+        else { const long = w > (ko ? 34 : 68) && !compact; if (w > (ko ? 26 : 30)) g4.append(sv('text', { x: cx, y: T0 + HS + G + (compact ? 11 : 14.5), 'text-anchor': 'middle', 'font-size': compact ? 9.5 : 11, 'font-weight': 700, 'letter-spacing': ko ? null : '.07em', fill: C.red, class: 'kt', text: long ? t.out : t.outShort })); }
+        items.push({ c, x, y: T0, w: Math.max(1, w), h: HS + G + H2, cx });
+        x += w + gap;
+      });
+    } else {
+      const RH = 30, LW = ko ? 104 : 112, PW = W - LW - (ko ? 82 : 78), mx = Math.max(...cs.map(c => c.sold)), px = PW / mx, Hh = cs.length * RH;
+      svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': t.title(F) });
+      cs.forEach((c, i) => {
+        const y = i * RH, w = Math.max(1, c.sold * px);
+        g1.append(sv('text', { x: 0, y: y + 17, 'font-size': 14, 'font-weight': 700, fill: C.ink, text: c.no }), sv('text', { x: 24, y: y + 17, 'font-size': ko ? 11.5 : 10, 'font-weight': 500, 'letter-spacing': ko ? null : '.05em', fill: C.mute, class: 'kt', text: colName(c) }));
+        g2.append(sv('rect', { x: LW, y: y + 4, width: w, height: 15, fill: c.hex }), sv('text', { x: LW + w + 6, y: y + 16.5, 'font-size': 13, 'font-weight': 700, fill: C.ink, text: pcs(c.sold) }));
+        if (c.left) g3.append(sv('rect', { x: LW, y: y + 21, width: Math.max(1, c.left * px), height: 4, fill: c.hex }));
+        else g4.append(sv('text', { x: W, y: y + 16.5, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: C.red, class: 'kt', text: t.outShort }));
+        items.push({ c, x: 0, y, w: W, h: RH, cx: LW + w / 2, list: true });
+      });
+    }
+    svg.append(g1, g2, g3, g4);
+    return { svg, items };
+  }
+  function renderF2(animate) {
+    const F = facts(), t = L().f2, host = $('#f2'), plot = $('#f2Plot');
+    $('#f2T').textContent = glue(t.title(F));
+    $('#f2S').textContent = t.sub;
+    $('#f2N').textContent = glue(t.note(F));
+    const W = Math.max(240, Math.round(plot.clientWidth)), list = W < 440;
+    plot.style.height = (list ? F.colors.length * 30 : 150) + 'px';
+    const H = list ? F.colors.length * 30 : 150;
+    plot._w = Math.round(plot.clientWidth); plot._h = null;
+    const { svg, items } = stripeSvg(F, W, H, { animate: anim(animate) && !list });
+    const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: 0 });
+    svg.append(hl);
+    plot.replaceChildren(svg);
+    const tipRows = c => [{ key: c.hex, kind: 'sq', value: pcsL(c.sold), label: t.sold }, c.left ? { value: pcsL(c.left), label: t.left } : { value: t.out, label: '', tone: 'bad' }, { value: pct(c.sold / F.fjSold), label: t.share }, c.left ? { value: wks(c.left / c.sold), label: t.wk } : null];
+    const show = i => {
+      const it = items[i], o = offsetIn(host, plot);
+      hl.setAttribute('x', it.x - (it.list ? 0 : 1)); hl.setAttribute('y', it.y - (it.list ? 0 : 1)); hl.setAttribute('width', it.w + (it.list ? 0 : 2)); hl.setAttribute('height', it.h + (it.list ? 0 : 2)); hl.setAttribute('opacity', it.list ? .25 : 1);
+      placeTip(host, tipNodes(`${it.c.no} ${colName(it.c)}`, tipRows(it.c)), o.x + it.cx, o.y + it.y, o.y + it.y + it.h);
+    };
+    F2.say = i => { const c = items[i].c; return sayRows(`${c.no} ${colName(c)}`, [{ value: pcsL(c.sold), label: t.sold }, c.left ? { value: pcsL(c.left), label: t.left } : { value: t.out, label: '' }]); };
+    wireItems(host, plot, items.length, F2, (px, py) => { const k = items.findIndex(it => it.list ? py < it.y + it.h : px < it.x + it.w + 1); return k < 0 ? items.length - 1 : k; }, show, () => hl.setAttribute('opacity', 0));
+    $('#f2Sr').replaceChildren(srTable(t.srCap, t.sr, F.colors.map(c => [`${c.no} ${colName(c)}`, pcsL(c.sold), c.left ? pcsL(c.left) : t.out])));
+  }
+
+  /* ================= 그림 3: 사이즈 곡선. 판 비중(면)과 들여온 비중(박음질 선), 축 이름표는 사이즈 칩 ================= */
+  const F3 = { i: 0 };
+  const smooth = pts => { let d = 'M' + pts[0][0] + ' ' + pts[0][1]; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + p2[1]; } return d; };
+  function renderF3(animate) {
+    const F = facts(), t = L().f3, ko = KO(), host = $('#f3'), plot = $('#f3Plot'), zs = F.sizes, n = zs.length;
+    $('#f3T').textContent = glue(t.title(F));
+    $('#f3S').textContent = t.sub(F);
+    keys('#f3K', [['area', null, t.kSold], ['dash', C.ink, t.kBuy]]);
+    const { W, H } = box(plot); mark(plot);
+    const T0 = 26, BOT = 78, B = H - BOT, PH = B - T0, side = Math.min(56, W * .09), X = i => side + (W - side * 2) / (n - 1) * i;
+    const top = Math.max(...zs.map(s => Math.max(s.ss, s.bs))) * 1.16, Y = v => B - v / top * PH;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    for (let v = .1; v < top; v += .1) svg.append(sv('line', { x1: 0, x2: W, y1: Y(v), y2: Y(v), stroke: C.hair }), W < 460 ? null : sv('text', { x: 0, y: Y(v) - 5, ...T11, text: pct(v) }));
+    const ext = k => [[0, Y(zs[0][k] * .45)]].concat(zs.map((s, i) => [X(i), Y(s[k])]), [[W, Y(zs[n - 1][k] * .45)]]);
+    const ps = ext('ss'), pb = ext('bs');
+    svg.append(sv('path', { d: smooth(ps) + ` L${W} ${B} L0 ${B}Z`, fill: C.grey2, class: anim(animate) ? 'fade' : null }));
+    svg.append(sv('path', { d: smooth(ps), fill: 'none', stroke: C.ink, 'stroke-width': 2 }));
+    svg.append(sv('path', { d: smooth(pb), fill: 'none', stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
+    svg.append(sv('line', { x1: 0, x2: W, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1.5 }));
+    const guide = sv('line', { x1: 0, x2: 0, y1: T0 - 8, y2: B, stroke: C.ink, 'stroke-width': 1, opacity: 0 });
+    svg.append(guide);
+    const small = W < 460, cwMax = (W - side * 2) / (n - 1) - 6;
+    zs.forEach((s, i) => {
+      const x = X(i), cwd = Math.min(cwMax, Math.max(small ? 34 : 40, textW(s.z, small ? 13 : 15, 700, true) + (small ? 10 : 18)));
+      svg.append(sv('circle', { cx: x, cy: Y(s.ss), r: 4, fill: '#fff', stroke: C.ink, 'stroke-width': 2 }));
+      svg.append(sv('text', { x, y: Y(Math.max(s.ss, s.bs)) - 11, 'text-anchor': 'middle', 'font-size': small ? 14 : 16, 'font-weight': 700, fill: C.ink, text: pct(s.ss) }));
+      svg.append(sv('rect', { x: x - cwd / 2, y: B + 13, width: cwd, height: 36, fill: s.out ? C.ink : '#fff', stroke: s.out ? C.ink : C.mute, 'stroke-width': 1.2 }));
+      svg.append(sv('text', { x, y: B + 36.5, 'text-anchor': 'middle', 'font-size': small ? 13 : 15, 'font-weight': 700, fill: s.out ? '#fff' : C.ink, text: s.z }));
+      svg.append(sv('text', { x, y: B + 67, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': s.d >= 4 ? 700 : 500, fill: s.d >= 4 ? C.red : C.mute, text: s.d === 0 ? '0' : (s.d > 0 ? '+' : '−') + pts(s.d) }));
+    });
+    plot.replaceChildren(svg);
+    const show = i => {
+      const s = zs[i], o = offsetIn(host, plot);
+      guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('opacity', .5);
+      placeTip(host, tipNodes(s.z, [{ key: C.grey2, kind: 'sq', value: pct(s.ss), label: `${t.sold} · ${pcsL(s.sold)}` }, { key: C.ink, kind: 'ln', value: pct(s.bs), label: `${t.buy} · ${pcsL(s.recv)}` }, s.out ? { value: t.out, label: '', tone: 'bad' } : { value: pcsL(s.left), label: t.left }]), o.x + X(i), o.y + Y(Math.max(s.ss, s.bs)) - 30, o.y + B);
+    };
+    F3.say = i => sayRows(zs[i].z, [{ value: pct(zs[i].ss), label: t.sold }, { value: pct(zs[i].bs), label: t.buy }]);
+    wireItems(host, plot, n, F3, px => Math.max(0, Math.min(n - 1, Math.round((px - side) / ((W - side * 2) / (n - 1))))), show, () => guide.setAttribute('opacity', 0));
+    $('#f3Sr').replaceChildren(srTable(t.srCap, t.sr, zs.map(s => [s.z, pct(s.ss), pct(s.bs), s.out ? t.out : pcsL(s.left)])));
+  }
+
+  /* ================= 그림 4: 가격 사다리. .90으로 끝나는 가격대마다 판매량, 박음질 눈금이 평소 주, 기간한정이 있는 가격은 빨강 ================= */
+  const F4 = { i: 0 };
+  function renderF4(animate) {
+    const F = facts(), t = L().f4, ko = KO(), host = $('#f4'), plot = $('#f4Plot'), rows = F.ladder, n = rows.length;
+    $('#f4T').textContent = glue(t.title(F));
+    $('#f4S').textContent = t.sub;
+    keys('#f4K', [['none', null, t.kOffer, 'red'], ['vdash', C.ink, t.kNorm]]);
+    const { W, H } = box(plot); mark(plot);
+    const RH = Math.min(34, H / n), X0 = ko ? 92 : 84, XW = W - X0 - 58, mx = Math.max(...rows.map(r => Math.max(r.v, r.n))), sc = v => v / mx * XW;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    const hl = sv('rect', { x: .5, y: 0, width: W - 1, height: RH, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0 });
+    svg.append(hl);
+    rows.forEach((r, i) => {
+      const y = i * RH, hero = F.top2.includes(r), [a, b] = NF(2).format(r.p).split('.');
+      if (i) svg.append(sv('line', { x1: 0, x2: W, y1: y, y2: y, stroke: C.hair }));
+      const tx = sv('text', { x: X0 - 14, y: y + RH / 2 + 7, 'text-anchor': 'end', 'font-size': 19, 'font-weight': 700, fill: r.o ? C.red : C.ink });
+      if (!ko) tx.append(sv('tspan', { 'font-size': 11, dy: -6, text: '$' }), sv('tspan', { dy: 6, text: a }), sv('tspan', { 'font-size': 11, dy: -6, text: '.' + b }));
+      else tx.append(sv('tspan', { text: a }), sv('tspan', { 'font-size': 11, dy: -6, text: '.' + b }), sv('tspan', { 'font-size': 10.5, 'font-weight': 600, dy: 6, dx: 1, class: 'kt', text: '달러' }));
+      svg.append(tx);
+      svg.append(sv('rect', { x: X0, y: y + RH / 2 - Math.min(8, RH * .28), width: Math.max(1, sc(r.v)), height: Math.min(16, RH * .56), fill: hero ? C.ink : C.grey2, class: anim(animate) ? 'grow x' : null, style: anim(animate) ? { animationDelay: `${i * .03}s` } : null }));
+      svg.append(sv('line', { x1: X0 + sc(r.n), x2: X0 + sc(r.n), y1: y + 4, y2: y + RH - 4, stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '3 2.5' }));
+      svg.append(sv('text', { x: X0 + Math.max(sc(r.v), sc(r.n)) + 9, y: y + RH / 2 + 5, 'font-size': 14, 'font-weight': 700, fill: C.ink, text: pcs(r.v) }));
+    });
+    plot.replaceChildren(svg);
+    const show = i => {
+      const r = rows[i], o = offsetIn(host, plot);
+      hl.setAttribute('y', i * RH); hl.setAttribute('opacity', .45);
+      const off = F.ds.flatMap(d => DATA.D[d].offers.filter(x => x.price === r.p).map(x => `${F.v === 'ALL' ? deptOf(d).tab + ' · ' : ''}${nm(prodOf(x.p))}`));
+      placeTip(host, tipNodes(price(r.p), [{ key: F.top2.includes(r) ? C.ink : C.grey2, kind: 'sq', value: pcsL(r.v), label: t.sold }, { key: C.ink, kind: 'ln', value: pcsL(r.n), label: t.norm }, { value: pct(r.v / F.pieces), label: t.share }], off.length ? (ko ? '기간한정: ' : 'Limited offer: ') + off.slice(0, 3).join(', ') + (off.length > 3 ? (ko ? ` 외 ${off.length - 3}` : ` and ${off.length - 3} more`) : '') : null), o.x + X0 + sc(r.v) / 2, o.y + i * RH, o.y + (i + 1) * RH);
+    };
+    F4.say = i => sayRows(price(rows[i].p), [{ value: pcsL(rows[i].v), label: t.sold }, { value: pcsL(rows[i].n), label: t.norm }]);
+    wireItems(host, plot, n, F4, (px, py) => Math.max(0, Math.min(n - 1, Math.floor(py / RH))), show, () => hl.setAttribute('opacity', 0));
+    $('#f4Sr').replaceChildren(srTable(t.srCap, t.sr, rows.map(r => [price(r.p), pcsL(r.v), pcsL(r.n), r.o ? t.yes : t.no])));
+  }
+
+  /* ================= 그림 5: 시즌 소진 곡선. 주차별 시즌 물량 소진율. 박음질 선이 계획, 가장 앞선 품목군은 먹 면, 가장 뒤진 품목군은 빨간 선 ================= */
+  const F5 = { i: 9 };
+  function renderF5(animate) {
+    const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), plot = $('#f5Plot'), A = F.ahead, Bh = F.behind;
+    $('#f5T').textContent = glue(t.title(F));
+    $('#f5S').textContent = t.sub;
+    keys('#f5K', [['area', null, ln(A.id)], ['line', C.redD, ln(Bh.id)], ['line', C.grey2, t.kOther], ['dash', C.ink, t.plan]]);
+    const { W, H } = box(plot); mark(plot);
+    const padL = 34, padR = 12, T0 = 14, BOT = 30, B = H - BOT, X = w => padL + (W - padL - padR) / 15 * (w - 1), Y = v => B - v / 100 * (B - T0);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
+    [25, 50, 75, 100].forEach(v => svg.append(sv('line', { x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: C.hair }), sv('text', { x: padL - 8, y: Y(v) + 4, 'text-anchor': 'end', ...T11, text: v + '%' })));
+    const path = st => st.map((v, i) => (i ? 'L' : 'M') + X(i + 1) + ' ' + Y(v)).join('');
+    svg.append(sv('path', { d: path(A.st) + `L${X(10)} ${B}L${X(1)} ${B}Z`, fill: C.grey2, opacity: .55, class: anim(animate) ? 'fade' : null }));
+    F.season.filter(s => s !== A && s !== Bh).forEach(s => svg.append(sv('path', { d: path(s.st), fill: 'none', stroke: C.grey2, 'stroke-width': 1.5 })));
+    svg.append(sv('path', { d: DATA.target.map((v, i) => (i ? 'L' : 'M') + X(i + 1) + ' ' + Y(v)).join(''), fill: 'none', stroke: C.ink, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
+    svg.append(sv('text', { x: X(16), y: Y(DATA.target[15]) - 9, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.ink, class: 'kt', text: `${t.plan} ${DATA.target[15]}%` }));
+    svg.append(sv('path', { d: path(Bh.st), fill: 'none', stroke: C.redD, 'stroke-width': 2 }));
+    svg.append(sv('path', { d: path(A.st), fill: 'none', stroke: C.ink, 'stroke-width': 2.4 }));
+    svg.append(sv('line', { x1: padL, x2: W - padR, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1.5 }));
+    // 이 속도면 언제 다 팔리나: 가장 앞선 품목군만
+    if (A.out <= 16) {
+      svg.append(sv('line', { x1: X(10), y1: Y(A.st[9]), x2: X(A.out), y2: Y(100), stroke: C.ink, 'stroke-width': 1.6, 'stroke-dasharray': '1.5 4', 'stroke-linecap': 'round' }));
+      svg.append(sv('circle', { cx: X(A.out), cy: Y(100), r: 4, fill: '#fff', stroke: C.ink, 'stroke-width': 1.8 }));
+      const gs = t.gone(Math.ceil(A.out)), right = X(A.out) + 12 + textW(gs, 12.5, 700, !ko) <= W - padR;
+      svg.append(sv('text', { x: X(A.out) + (right ? 12 : -12), y: Y(100) + 4.5, 'text-anchor': right ? 'start' : 'end', 'font-size': 12.5, 'font-weight': 700, fill: C.ink, class: 'kt', text: gs }));
+    }
+    [[A, C.ink], [Bh, C.redD]].forEach(([s, col]) => svg.append(sv('circle', { cx: X(10), cy: Y(s.st[9]), r: 4.5, fill: col, stroke: '#fff', 'stroke-width': 1.5 })));
+    const small = W < 460;
+    svg.append(sv('text', { x: X(10) - 9, y: Y(A.st[9]) - 9, 'text-anchor': 'end', 'font-size': small ? 13 : 15, 'font-weight': 700, fill: C.ink, class: 'kt', text: `${ln(A.id)} ${Math.round(A.st[9])}%` }));
+    svg.append(sv('text', { x: X(10) + 10, y: Y(Bh.st[9]) + 16, 'font-size': small ? 13 : 15, 'font-weight': 700, fill: C.red, class: 'kt', text: `${ln(Bh.id)} ${Math.round(Bh.st[9])}%` }));
+    [[1, 0, 'start'], [10, 1, 'middle'], [16, 2, 'end']].forEach(([w, k, an]) => svg.append(sv('text', { x: X(w), y: B + 19, 'text-anchor': an, 'font-size': 11.5, 'font-weight': w === 10 ? 700 : 500, fill: w === 10 ? C.ink : C.mute, class: 'kt', text: small && w !== 10 ? t.wkD[k].split(' · ')[0] : t.wkD[k] })));
+    range(16).forEach(i => svg.append(sv('line', { x1: X(i + 1), x2: X(i + 1), y1: B, y2: B + 4, stroke: C.ink, 'stroke-width': 1 })));
+    const guide = sv('line', { x1: X(10), x2: X(10), y1: T0, y2: B, stroke: C.ink, 'stroke-width': 1, opacity: 0 });
+    svg.append(guide);
+    plot.replaceChildren(svg);
+    const show = i => {
+      const w = i + 1, o = offsetIn(host, plot);
+      guide.setAttribute('x1', X(w)); guide.setAttribute('x2', X(w)); guide.setAttribute('opacity', .5);
+      const rows = [{ key: C.ink, kind: 'sq', value: Math.round(A.st[i]) + '%', label: `${ln(A.id)} · ${t.thisWk} ${pcs(A.wk[i])}` }, { key: C.redD, kind: 'sq', value: Math.round(Bh.st[i]) + '%', label: `${ln(Bh.id)} · ${t.thisWk} ${pcs(Bh.wk[i])}` }, { key: C.ink, kind: 'ln', value: DATA.target[i] + '%', label: t.plan }];
+      placeTip(host, tipNodes(t.wk(w), rows), o.x + X(w), o.y + Y(Math.max(A.st[i], DATA.target[i])) - 6, o.y + B);
+    };
+    F5.say = i => sayRows(t.wk(i + 1), [{ value: Math.round(A.st[i]) + '%', label: ln(A.id) }, { value: Math.round(Bh.st[i]) + '%', label: ln(Bh.id) }, { value: DATA.target[i] + '%', label: t.plan }]);
+    wireItems(host, plot, 10, F5, px => Math.max(0, Math.min(9, Math.round((px - padL) / ((W - padL - padR) / 15)))), show, () => guide.setAttribute('opacity', 0));
+    $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, F.season.slice().sort((a, b) => b.d10 - a.d10).map(s => [ln(s.id), Math.round(s.st[9]) + '%', (s.d10 < 0 ? '−' : '+') + pts(s.d10)])));
+  }
+
+  /* ================= 표 1: 기간한정 품목. 내린 값은 빨강, 정가는 취소선, 판매 옆 막대와 계획 눈금, 다음 주에 할 일 ================= */
+  const T1 = { i: 0 };
+  function renderT1() {
+    const F = facts(), t = L().t1, ko = KO(), host = $('#t1'), boxEl = $('#t1Box');
+    $('#t1T').textContent = glue(t.title(F));
+    $('#t1S').textContent = t.sub;
+    $('#t1N').textContent = glue(t.note(F));
+    const mx = Math.max(...F.offers.map(o => Math.max(o.sold, o.plan)));
+    const priceNode = p => { const [a, b] = NF(2).format(p).split('.'); return ko ? h('b', null, a, h('sup', { text: '.' + b }), h('sup', { style: { fontFamily: 'var(--font)', fontWeight: 600 }, text: '달러' })) : h('b', null, h('sup', { text: '$' }), a, h('sup', { text: '.' + b })); };
+    const act = o => o.wk < 1 ? ['re', 1] : Math.round(o.perf * 100) < 0 ? ['end', 1] : ['keep', 0];
+    const body = F.offers.map((o, i) => {
+      const d = deptOf(o.d), bad = Math.round(o.perf * 100) < 0, [ak, ab] = act(o);
+      return h('tr', { 'data-say': `${d.tab} ${nm(prodOf(o.p))}: ${price(o.price)}, ${pcsL(o.sold)}, ${t.act[ak]}` },
+        h('td', null, h('span', { class: 'it-t', text: `${d.tab}, ${d.range}` }), h('span', { class: 'it-n', text: nm(prodOf(o.p)) })),
+        h('td', { class: 'pr' }, priceNode(o.price), h('s', { text: price(o.was) })),
+        h('td', { class: 'tu' }, h('span', { class: 'u' }, h('b', { text: pcs(o.sold) }), h('span', { class: 'ub' }, h('i', { class: i === 0 ? 'hero' : null, style: { width: (o.sold / mx * 100).toFixed(1) + '%' } }), h('em', { style: { left: (o.plan / mx * 100).toFixed(1) + '%' } })))),
+        h('td', { class: 'nb' + (bad ? ' bad' : ''), text: chg0(o.perf) }),
+        h('td', { class: 'nb', text: NF(1).format(o.up) + '×' }),
+        h('td', { class: 'nb' + (o.wk < 1 ? ' bad' : ''), text: wks(o.wk) }),
+        h('td', { class: 'act' + (ab ? ' bad' : ''), text: t.act[ak] }));
+    });
+    const table = h('table', { class: 't1' }, h('caption', { class: 'sr-only', text: t.title(F) }),
+      h('thead', null, h('tr', null, t.cols.map((c, i) => h('th', { scope: 'col', class: i === 2 ? 'tu' : null, text: c })))), h('tbody', null, body));
+    boxEl.replaceChildren(table);
+    wireRows(host, boxEl, 'tbody tr', T1, (i, row) => {
+      const o = F.offers[i], r = offsetIn(host, row);
+      placeTip(host, tipNodes(nm(prodOf(o.p)), [{ value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` }, { value: pcsL(o.normal), label: t.tip.norm }, { value: pcsL(o.left), label: t.tip.left }, { value: price(o.price), label: `${t.tip.until} · ${price(o.was)}` }], `${deptOf(o.d).tab}, ${deptOf(o.d).range} · ${t.tip.id} ${o.id}`), r.x + r.w * .5, r.y, r.y + r.h);
+    });
+  }
+
+  /* ================= 만드는 법: 그림 2를 다시 그린다 ================= */
+  function drawBench() {
+    const F = facts(), plot = $('#wbPlot'), without = state.mode === 'without';
+    const W = Math.max(240, Math.round(plot.clientWidth)), list = W < 330;
+    const Hh = without ? 250 : list ? F.colors.length * 30 : 190;
+    plot.style.minHeight = Hh + 'px'; plot.style.height = Hh + 'px'; plot.style.flex = 'none';
+    plot._w = Math.round(plot.clientWidth); plot._h = null;
+    let svg;
+    if (!without) {
+      svg = stripeSvg(F, W, Hh, { layers: true, list }).svg;
+      svg.setAttribute('aria-label', glue(L().f2.title(F)).replace(/⁠/g, ''));
+    } else {
+      // 명세 없이: 색마다 기본 색을 돌려 쓴 세로 막대. Arial, 격자, 필드 이름 그대로. 번호 순서도 남은 재고도 품절 표시도 없다
+      const font = { 'font-family': 'Arial, sans-serif' }, padL = 36, padR = 6, padT = 12, padB = 58, PW = W - padL - padR, PH = Hh - padT - padB;
+      const cs = F.colors.slice().sort((a, b) => a.en.localeCompare(b.en)), mxv = Math.max(...cs.map(c => c.sold)) / 10, step = niceStep(mxv / 4), top = Math.ceil(mxv / step) * step, y = v => padT + (1 - v / top) * PH, gw = PW / cs.length, bw = Math.max(4, gw * .7);
+      svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': L().build.generic });
+      const g1 = sv('g', { class: 'layer', 'data-step': 1 }), g2 = sv('g', { class: 'layer', 'data-step': 2 }), g4 = sv('g', { class: 'layer', 'data-step': 4 });
+      for (let v = 0; v <= top + 1e-9; v += step) g1.append(sv('line', { x1: padL, x2: W - padR, y1: y(v), y2: y(v), stroke: v ? '#d0d0d0' : '#888' }), sv('text', { x: padL - 5, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#666', ...font, text: String(Math.round(v * 10) / 10) }));
+      cs.forEach((c, i) => {
+        const x = padL + i * gw + (gw - bw) / 2, v = c.sold / 10;
+        g2.append(sv('rect', { x, y: y(v), width: bw, height: padT + PH - y(v), fill: C.generic[i % C.generic.length] }));
+        if (gw > 22) g4.append(sv('text', { x: x + bw / 2, y: y(v) - 4, 'text-anchor': 'middle', 'font-size': 8.5, fill: '#333', ...font, text: String(Math.round(v)) }));
+        g1.append(sv('text', { x: 0, y: 0, 'text-anchor': 'end', 'font-size': 9, fill: '#666', ...font, transform: `translate(${x + bw / 2 + 3} ${padT + PH + 9}) rotate(-55)`, text: c.en.toLowerCase().replace(' ', '_') }));
+      });
+      svg.append(g1, g2, g4);
+    }
+    plot.replaceChildren(svg);
+    const win = $('#win');
+    if (win.classList.contains('building')) $$('.layer', svg).forEach(el => { if ($$(`.layer[data-step="${el.dataset.step}"].on`, win).some(o => !svg.contains(o))) el.classList.add('on'); });
+    else $$('.layer', svg).forEach(el => el.classList.add('on'));
+  }
+
+  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'figure-2.js']];
+  const DEPT_ARG = v => v === 'ALL' ? 'all' : PARAM[v];
+  function codeLines(kind) {
+    const ko = KO(), F = facts(), f2 = L().f2, ttl = f2.title(F).replace(/⁠/g, ''), q = s => JSON.stringify(s), kv = (k, v) => k.padEnd(16) + v;
+    const dept = DEPT_ARG(F.v);
+    const c = ko ? {
+      head: '그림 2 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 부문 탭',
+      s1: '1 · 틀: 컬러 번호 순서, 줄마다 번호와 이름',
+      s2: '2 · 줄무늬: 폭이 판매량, 색은 옷의 색',
+      s3: '3 · 남은 재고: 같은 눈금의 가는 줄을 바로 아래에',
+      s4: '4 · 품절: 빈 자리에 빨간 글자, 면은 칠하지 않는다',
+      s5: '5 · 결과를 제목으로'
+    } : {
+      head: 'Figure 2 · drawn by an agent from DASHBOARD.md', filter: 'the department tabs above',
+      s1: '1 · frame: color-number order, a number and a name per stripe',
+      s2: '2 · stripes: width is pieces sold, the color is the garment’s own',
+      s3: '3 · stock left: a thin stripe right under it, same scale',
+      s4: '4 · sold out: red text in the empty slot, never a filled area',
+      s5: '5 · the result as the title'
+    };
+    const J = {
+      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '12월 6~12일 겨울 세일 주간 보고 대시보드를 만들어 줘. 매출과 품목군, 기간한정 품목이 어떻게 팔렸는지 보는 보고서야.'], [0, ''],
+        [0, '첫 화면: 결과를 말하는 머리 문장, 줄자 셋(매출 · 객수 · 객단가, 계획과 지난해 표시), 그림 1 품목군별 판매량을 옷걸이 레일로. 그 아래 그림 2 플리스 재킷의 색상별 판매량과 남은 재고를 줄무늬로.'], [0, ''],
+        [0, '01 사이즈와 가격: 그림 3 사이즈 곡선(판 비중 대 들여온 비중), 그림 4 가격대별 판매량.'], [0, '02 시즌과 다음 주: 그림 5 시즌 물량 소진율과 계획, 표 1 기간한정 품목과 다음 주에 할 일.'], [0, ''],
+        [0, '위에 부문 탭(전체 · WOMEN · MEN · KIDS · BABY)을 두고 모든 카드에 적용해 줘. 그림 2의 데이터는 colors.csv야.']]
+        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our winter sale week report for December 6–12: how sales, the product lines and the limited offers did.'], [0, ''],
+        [0, 'First screen: a headline that states the result, three tape measures (net sales, customers, average purchase, with plan and last year marked), and Figure 1: pieces sold by line on a rail. Below, Figure 2: the fleece jacket’s pieces sold and stock left by color, as stripes.'], [0, ''],
+        [0, '01 Sizes and prices: Figure 3 the size curve (share sold against share bought), Figure 4 pieces sold by price point.'], [0, '02 The season and next week: Figure 5 season stock sold against plan, Table 1 the limited offers and what to do next week.'], [0, ''],
+        [0, 'Put the department tabs (ALL, WOMEN, MEN, KIDS, BABY) at the top and apply them to every card. Figure 2 reads colors.csv.']],
+      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사 이름 옆에 부문 탭'], [0, kv('부문 탭', '전체 · WOMEN · MEN · KIDS · BABY, 고른 탭은 먹 #33363b 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
+        [0, '# 첫 화면 · 세일 주간이 계획대로였나'], [0, kv('결과 문장', '품절 소식만 빨강 #ee0000')], [0, kv('줄자 셋', '값만큼 뽑은 줄자, 빨간 끝이 이번 주, 박음질이 계획, 세모가 지난해')], [0, kv('그림 1', '옷걸이 레일: 막대 길이가 판매량, 박음질 테두리가 계획')],
+        [0, kv('그림 2', '줄무늬 원단: 색상별 판매량과 남은 재고, 품절은 빨간 글자')], [0, ''],
+        [0, '# 01 · 사이즈와 가격'], [0, kv('그림 3', '사이즈 곡선: 판 비중은 면, 들여온 비중은 박음질 선, 축은 사이즈 칩')], [0, kv('그림 4', '가격 사다리: 가격대별 막대, 기간한정 가격은 빨강')], [0, ''],
+        [0, '# 02 · 시즌과 다음 주'], [0, kv('그림 5', '시즌 소진 곡선: 앞선 품목군은 면, 뒤진 품목군은 빨간 선')], [0, kv('표 1', '기간한정 품목: 내린 값 빨강, 정가 취소선, 다음 주에 할 일')]]
+        : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, department tabs beside the company name'], [0, kv('Tabs', 'ALL · WOMEN · MEN · KIDS · BABY, the chosen one underlined in ink #33363b')], [0, kv('EN/KO', 'far right')], [0, ''],
+        [0, '# First screen · did sale week go to plan'], [0, kv('Headline', 'only the sold-out news in red #ee0000')], [0, kv('Three tapes', 'a tape pulled out to the value, red tip is this week, stitch is plan, triangle is last year')], [0, kv('Figure 1', 'the rail: bar length is pieces sold, stitched outline is plan')],
+        [0, kv('Figure 2', 'striped cloth: pieces sold and stock left by color, sold out in red text')], [0, ''],
+        [0, '# 01 · Sizes and prices'], [0, kv('Figure 3', 'size curve: share sold as an area, share bought as a stitched line, size chips on the axis')], [0, kv('Figure 4', 'price ladder: a bar per price point, limited-offer prices in red')], [0, ''],
+        [0, '# 02 · The season and next week'], [0, kv('Figure 5', 'season curve: the line ahead as an area, the line behind in red')], [0, kv('Table 1', 'limited offers: marked-down price in red, regular price struck through, next week’s action')]],
+      js: [
+        [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
+        [0, `const dept = ${q(dept)};${' '.repeat(Math.max(1, 12 - dept.length))}// ${c.filter}`], [0, 'const rows = await load("colors.csv", { dept });'], [0, ''],
+        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-2", {'], [1, '  surface: tokens.colors.page,          // #ffffff'], [1, '  order: "color_no" });'], [1, 'fig.label(d => d.color_no, { fill: tokens.colors.ink });   // #33363b'], [1, 'fig.label(d => d.color, { fill: tokens.colors.muted });    // #6b6e74'], [1, ''],
+        [2, `// ${c.s2}`], [2, 'fig.stripe({ width: "sold", fill: d => d.hex, gap: 2,'], [2, '  value: d => pieces(d.sold) });'], [2, ''],
+        [3, `// ${c.s3}`], [3, 'fig.stripe({ width: "left", fill: d => d.hex,'], [3, '  height: 20, below: 5 });'], [3, ''],
+        [4, `// ${c.s4}`], [4, 'fig.text(d => d.left === 0 ? "SOLD OUT" : null,'], [4, '  { fill: tokens.colors.attention });   // #ee0000'], [4, ''],
+        [5, `// ${c.s5}`], [5, `fig.title(${q(ttl)});`], [5, `fig.subtitle(${q(ko ? '줄무늬 폭이 판매량 · 아래 가는 줄이 남은 재고' : 'stripe width is pieces sold · the thin stripe is stock left')});`]
+      ]
+    };
+    return J[kind];
+  }
+  const KW = { js: 'import|from|const|let|await|async|return|new|true|false' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const hexify = s => s.replace(/#[0-9a-fA-F]{6}\b/g, m => `<span class="tk-hex" style="--sw:${m}">${m}</span>`);
+  function commentAt(text, kind) {
+    let qq = null;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (qq) { if (ch === '\\') { i++; continue; } if (ch === qq) qq = null; continue; }
+      if (ch === '"' || ch === "'" || ch === '`') { qq = ch; continue; }
+      if (kind === 'js' && ch === '/' && text[i + 1] === '/') return i;
+      if (kind === 'plan' && ch === '#' && (text[i + 1] === ' ' || i === text.length - 1)) return i;
+    }
+    return -1;
+  }
+  function highlight(text, kind) {
+    if (kind === 'prompt') return esc(text).replace(/"([^"]*)"/g, '<span class="tk-s">"$1"</span>');
+    if (kind === 'plan') { const m = /^([^#\s].*?|)\s{2,}(\S.*)$/.exec(text); if (m && !/^#/.test(text)) return `<span class="kv">${esc(m[1])}</span>${hexify(esc(m[2]))}`; return /^#/.test(text) ? `<span class="tk-c">${esc(text)}</span>` : esc(text); }
+    return highlightCode(text, kind);
+  }
+  function highlightCode(text, kind) {
+    const ci = commentAt(text, kind), code = ci < 0 ? text : text.slice(0, ci), comment = ci < 0 ? '' : text.slice(ci), kw = KW[kind];
+    const re = new RegExp('("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|`(?:[^`\\\\]|\\\\.)*`)|(#[0-9a-fA-F]{6}\\b)|(\\b\\d+(?:[._]\\d+)?\\b)' + (kw ? `|\\b(${kw})\\b` : '|(?!x)x()') + '|([A-Za-z_][\\w.]*)(?=\\s*\\()|(\\b[A-Za-z_]\\w*)(?=\\s*:)', 'g');
+    let out = '', last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index));
+      const [all, str, hex, nn, k, fn, prop] = m;
+      if (str) out += `<span class="tk-s">${hexify(esc(str))}</span>`;
+      else if (hex) out += hexify(hex);
+      else if (nn) out += `<span class="tk-n">${nn}</span>`;
+      else if (k) out += `<span class="tk-k">${k}</span>`;
+      else if (fn) out += `<span class="tk-f">${esc(fn)}</span>`;
+      else if (prop) out += `<span class="tk-p">${esc(prop)}</span>`;
+      else out += esc(all);
+      last = m.index + all.length;
+    }
+    out += esc(code.slice(last));
+    if (comment) out += `<span class="tk-c">${hexify(esc(comment))}</span>`;
+    return out;
+  }
+  function renderBuildStatic() {
+    const t = L();
+    $('#steps').replaceChildren(...t.build.steps.map(([b, p], i) => h('li', null, h('span', { class: 'bn', 'aria-hidden': 'true', text: i + 1 }), h('b', { text: b }), h('p', { text: p }))));
+    const item = (name, href, opt = {}) => {
+      const inner = [h('div', null, h('b', { text: name }), t.build.files[name] ? h('span', { text: t.build.files[name] }) : null)];
+      const el = href ? h('a', { href, target: '_blank', rel: 'noopener' }, inner) : h('div', { class: 'fi' }, inner);
+      return h('li', { class: [opt.cls, opt.root ? 'root' : null].filter(Boolean).join(' ') || null }, el);
+    };
+    $('#tree').replaceChildren(
+      item('your-project/', null, { root: 1 }),
+      item('DASHBOARD.md', 'DASHBOARD.html', { cls: 'in' }),
+      item('.claude/skills/', null, { cls: 'in' }), item('dashboard-style/', null, { cls: 'in2' }),
+      item('SKILL.md', 'skill/SKILL.html', { cls: 'in3' }), item('tokens.css', 'tokens.css', { cls: 'in3' }),
+      item('prompt.md', 'prompt.html', { cls: 'in3' }));
+    $('#modeSeg').replaceChildren(...t.build.modes.map((x, i) => {
+      const k = i ? 'with' : 'without';
+      const b = h('button', { type: 'button', role: 'tab', 'aria-selected': state.mode === k ? 'true' : 'false', tabindex: state.mode === k ? 0 : -1, text: x });
+      b.addEventListener('click', () => setMode(k));
+      return b;
+    }));
+    $('#modeSeg').setAttribute('aria-label', KO() ? '비교' : 'Compare');
+  }
+  const BENCH = { built: true, playing: false, token: 0 };
+  function setMode(k) { if (state.mode === k) return; if (BENCH.playing) finishBench(); state.mode = k; renderBuildStatic(); renderBench(); }
+  function setCode(k) { if (state.code === k) return; if (BENCH.playing) finishBench(); state.code = k; renderCodeTabs(); renderCode(); }
+  function renderCodeTabs() {
+    $('#ctabs').replaceChildren(...CODE_TABS.map(([k, label]) => {
+      const b = h('button', { type: 'button', class: 'ctab', role: 'tab', 'aria-selected': state.code === k ? 'true' : 'false', tabindex: state.code === k ? 0 : -1, text: label || (KO() ? '프롬프트' : 'Prompt') });
+      b.addEventListener('click', () => setCode(k));
+      return b;
+    }));
+  }
+  function renderCode() {
+    const lines = codeLines(state.code), pre = $('#code');
+    pre.classList.toggle('wrap', state.code === 'prompt');
+    pre.replaceChildren(...lines.map(([step, text]) => {
+      const ln = h('span', { class: 'ln' + (BENCH.built ? ' shown' : ''), 'data-step': step, html: highlight(text, state.code) || ' ' });
+      if (step) { ln.addEventListener('mouseenter', () => focusStep(step)); ln.addEventListener('mouseleave', () => focusStep(0)); }
+      return ln;
+    }));
+    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), BENCH.built ? L().build.built : L().build.drawing);
+    $('#cstatR').textContent = L().build.lines(lines.length);
+  }
+  function focusStep(step) {
+    const win = $('#win'), on = step > 0 && BENCH.built && state.mode === 'with';
+    $$('.code .ln', win).forEach(ln => ln.classList.toggle('hl', step > 0 && Number(ln.dataset.step) === step));
+    win.classList.toggle('focus-step', on);
+    $$('.layer', win).forEach(el => el.classList.toggle('focus', Number(el.dataset.step) === step));
+  }
+  function renderBench() {
+    const t = L(), without = state.mode === 'without', F = facts();
+    $('#wbScope').textContent = `dept = ${DEPT_ARG(F.v)}`;
+    $('#wbTitle').textContent = glue(without ? t.build.generic : t.f2.title(F));
+    $('#wbSub').textContent = glue(without ? t.build.genericSub : (KO() ? '플리스 풀집 재킷 색상별' : 'Fleece full-zip jacket by color'));
+    $('#wbNote').textContent = without ? t.build.generated : t.build.wbNote;
+    const ok = $('#checksOk'); ok.textContent = without ? t.build.checksBad : t.build.checksOk; ok.classList.toggle('bad', without);
+    const ic = () => sv('svg', { viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+      sv('circle', { cx: 7, cy: 7, r: 6.2, 'stroke-width': 1.2 }), sv('path', { d: without ? 'M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4' : 'M4.3 7.2 6.2 9l3.5-3.8' }));
+    $('#checks').replaceChildren(...t.build.checks().map(([step, txt]) => h('li', { class: 'layer' + (without ? ' no' : '') + (BENCH.built ? ' on' : ''), 'data-step': step }, ic(),
+      h('span', null, txt.split(/(#[0-9a-f]{6})/).map(part => /^#[0-9a-f]{6}$/.test(part) ? h('code', { class: 'tk-hex', style: { '--sw': part }, text: part }) : part)))));
+    $('#win').classList.toggle('without', without);
+    renderCodeTabs(); renderCode();
+    drawBench();
+    if (BENCH.built) $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
+    if (BENCH.playing) playBench();
+  }
+  function flashScope() {
+    const lines = $$('.code .ln').filter(l => l.dataset.step === '0' && /const dept/.test(l.textContent));
+    lines.forEach(l => l.classList.add('hl'));
+    setTimeout(() => lines.forEach(l => l.classList.remove('hl')), 1400);
+  }
+  const sleep = ms => new Promise(res => setTimeout(res, ms));
+  async function playBench() {
+    const win = $('#win'), pre = $('#code'), token = ++BENCH.token;
+    if (REDUCE) { finishBench(); return; }
+    if (state.mode !== 'with') { state.mode = 'with'; renderBuildStatic(); }
+    BENCH.built = false; BENCH.playing = false;
+    win.classList.add('building');
+    renderBench();
+    BENCH.playing = true;
+    pre.scrollTop = 0;
+    $$('.layer', win).forEach(el => el.classList.remove('on'));
+    const lines = $$('.code .ln', win);
+    let prevStep = 0;
+    for (const ln of lines) {
+      if (token !== BENCH.token) return;
+      const step = Number(ln.dataset.step);
+      if (step !== prevStep && prevStep > 0) { revealStep(prevStep); await sleep(380); if (token !== BENCH.token) return; }
+      prevStep = step;
+      lines.forEach(x => x.classList.remove('caret'));
+      ln.classList.add('shown', 'caret');
+      const bottom = ln.offsetTop + ln.offsetHeight + 12;
+      if (bottom > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom - pre.clientHeight;
+      await sleep(ln.textContent.trim() ? 55 : 20);
+    }
+    if (token !== BENCH.token) return;
+    revealStep(prevStep);
+    await sleep(500);
+    if (token !== BENCH.token) return;
+    lines.forEach(x => x.classList.remove('caret'));
+    BENCH.built = true; BENCH.playing = false;
+    win.classList.remove('building');
+    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), L().build.built);
+  }
+  function finishBench() {
+    BENCH.token++; BENCH.playing = false; BENCH.built = true;
+    $('#win').classList.remove('building');
+    renderCode();
+    $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
+  }
+  function revealStep(step) { $$(`.layer[data-step="${step}"]`, $('#win')).forEach(el => el.classList.add('on')); }
+  $('#btnRun').addEventListener('click', () => playBench());
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = h('textarea', { class: 'sr-only', text: txt }); document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+  }
+  let toastTimer = null;
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
+  const ICONS = {
+    copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',
+    play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>'
+  };
+  $$('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', ICONS[b.dataset.icon]));
+  $$('.btnCmd').forEach(b => b.addEventListener('click', async () => { await copyText(b.previousElementSibling.textContent); toast(L().build.cmdCopied); }));
+  const cmdFade = () => $$('.cmd code').forEach(c => {
+    const ov = c.scrollWidth > c.clientWidth + 1;
+    c.classList.toggle('more-r', ov && c.scrollLeft + c.clientWidth < c.scrollWidth - 2);
+    if (ov) c.setAttribute('tabindex', '0'); else c.removeAttribute('tabindex');
+  });
+  $$('.cmd code').forEach(c => c.addEventListener('scroll', cmdFade, { passive: true }));
+  addEventListener('resize', cmdFade);
+  if (document.fonts) document.fonts.ready.then(cmdFade);
+  cmdFade();
+  $('#btnCopyCode').addEventListener('click', async () => { await copyText(codeLines(state.code).map(l => l[1]).join('\n').replace(/⁠/g, '')); toast(L().build.copied); });
+
+  /* ================= 필터: 부문 탭(전체 · WOMEN · MEN · KIDS · BABY). 고른 탭은 먹 밑줄 ================= */
+  const segEl = $('#deptSeg');
+  for (const v of VIEWS) {
+    const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v }, h('span'));
+    b.addEventListener('click', () => select(v));
+    segEl.append(b);
+  }
+  const arrowNav = (el, keysList, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keysList.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keysList.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
+  });
+  arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
+  arrowNav($('#ctabs'), CODE_TABS.map(x => x[0]), () => state.code, k => { setCode(k); $$('.ctab')[CODE_TABS.findIndex(x => x[0] === k)].focus(); });
+  arrowNav($('#modeSeg'), ['without', 'with'], () => state.mode, k => { setMode(k); $$('#modeSeg button')[k === 'with' ? 1 : 0].focus(); });
+  function syncTabs() {
+    for (const b of $$('button', segEl)) {
+      const v = b.dataset.k, on = v === state.view;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      $('span', b).textContent = L().views[v];
+    }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.view);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') el.textContent = glue(val); }
+    segEl.setAttribute('aria-label', t.viewLabel);
+    for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
+    $('#ctaLink').href = BLOG[state.lang] + 'contact-us/';
+    const cc = $('#btnCopyCode'); cc.setAttribute('aria-label', KO() ? '코드 복사' : 'Copy code'); cc.title = cc.getAttribute('aria-label');
+    $$('.btnCmd').forEach(cm => { cm.setAttribute('aria-label', KO() ? '설치 명령 복사' : 'Copy install command'); cm.title = cm.getAttribute('aria-label'); });
+    $('.foot .ser').href = 'https://styles.vizney.com/?lang=' + state.lang;
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? t.back.post : t.back.catalog;
+    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : 'https://styles.vizney.com/?lang=' + state.lang;
+    syncTabs(); renderBuildStatic();
+  }
+  function renderAll(animate) {
+    renderHead(); renderF1(animate); renderF2(animate); renderF3(animate); renderF4(animate); renderF5(animate); renderT1(); renderBench();
+  }
+  function keepInUrl() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      if (state.view === 'ALL') u.searchParams.delete('dept'); else u.searchParams.set('dept', PARAM[state.view]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ }
+  }
+  function select(v) {
+    if (v === state.view) return;
+    state.view = v;
+    syncTabs(); renderAll(true); keepInUrl();
+    if (BENCH.built) flashScope();
+  }
+  for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
+
+  applyLang();
+  renderAll(true);
+  if (!REDUCE && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); playBench(); } }, { threshold: .35 });
+    io.observe($('#win'));
+  }
+  // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
+  const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
+  const redraws = [['#tapes', drawTapes], ['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())], ['#wbPlot', drawBench]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || (el._h != null && Math.round(el.clientHeight) !== el._h)) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { renderHead(); redraws.forEach(r => r[1]()); });
+})();
+
+</script>
+</body>
+</html>
