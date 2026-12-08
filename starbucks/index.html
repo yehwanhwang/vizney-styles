@@ -87,7 +87,8 @@
   .o .t-far{background:rgba(44,61,40,.16)} .o .t-ok{background:rgba(44,61,40,.42)} .o .t-near{background:var(--leaf)}
   /* ---------- 그림 카드: 판 하나. 그림 번호 → 제목 → 부제 → 범례 → 그림 → 주석 ---------- */
   .row{display:grid;gap:var(--gap);margin-top:var(--gap);align-items:stretch}
-  .r84{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+  /* 그림 2는 위의 셋째 등급 카드와 같은 폭(전체에서 간격 둘을 뺀 3분의 1)이라 양쪽 끝이 맞는다 */
+  .r84{grid-template-columns:minmax(0,1fr) calc((100% - 2 * var(--gap)) / 3)}
   .r75{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
   .r75.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .flip > :first-child{order:2}
