@@ -74,7 +74,7 @@
   .kp-d{font-family:var(--num);font-size:14px;font-weight:500;line-height:1.35;color:var(--mute);white-space:nowrap}
   html[lang="ko"] .kp-d{font-family:var(--font);font-size:13px}
   .kp-d b{font-family:var(--num);font-weight:700;color:var(--ink)}
-  .kp-d .bad b{color:var(--red)}
+  .kp-d .bad b{color:var(--ink);font-weight:700}
   /* 그림 5: 상품 목록. uniqlo.com 목록 칸의 순서(그림 → 색 칩 → 부문·사이즈 → 이름 → 가격 → 평점 자리)를 그대로 */
   .pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.3fr);gap:34px 28px;margin-top:14px;outline-offset:6px}
   .pg .pt-img{height:236px}
@@ -100,7 +100,7 @@
   .pl-u .ub i{position:absolute;left:0;top:0;bottom:0;background:#d6d8dc}
   .pl-u .ub em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.4px dashed var(--ink)}
   .pl-v,.pl-w{text-align:right;font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
-  .pl-v.bad,.pl-w.bad{color:var(--red);font-weight:700}
+  .pl-v.bad,.pl-w.bad{color:var(--ink);font-weight:700}
   .pl-a{text-align:right}
   .pl-a .pt-act{white-space:normal}
   .pt{position:relative;display:flex;flex-direction:column;min-width:0}
@@ -120,10 +120,10 @@
   .pt-p .pt-u{font-size:12px;font-weight:700;color:var(--red)}
   .pt-m{margin-top:4px;font-size:13px;color:var(--mute)}
   .pt-m b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink)}
-  .pt-m b.bad{color:var(--red)}
+  .pt-m b.bad{color:var(--ink)}
   .pt-a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--hair);font-size:13px;color:var(--mute)}
   .pt-a b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink)}
-  .pt-a b.bad{color:var(--red)}
+  .pt-a b.bad{color:var(--ink)}
   .pt-act{font-style:normal;font-weight:600;color:var(--mute);white-space:nowrap}
   .pt-act.on{padding:2px 9px;border:1px solid var(--ink);font-weight:700;color:var(--ink)}
   .tp-col{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
@@ -138,7 +138,7 @@
   .tp-d{font-family:var(--num);font-size:14px;font-weight:500;line-height:1.3;color:var(--mute);white-space:nowrap}
   html[lang="ko"] .tp-d{font-family:var(--font);font-size:13px}
   .tp-d b{font-family:var(--num);font-weight:700;color:var(--ink)}
-  .tp-d .bad b{color:var(--red)}
+  .tp-d .bad b{color:var(--ink)}
   .tp-s{position:relative;height:42px;margin-top:8px}
   .tp-k{margin-top:-4px}
   .tp-s svg{position:absolute;left:0;top:0;display:block;overflow:visible}
@@ -190,7 +190,8 @@
   .tip-r i.ln{width:14px;height:0;border-radius:0;background:none;border-top:2px dashed var(--c)}
   .tip-r b{font-size:14.5px;font-weight:800;color:var(--ink)}
   .tip-r span{color:var(--mute)}
-  .tip-r .bad{color:var(--pink-t);font-weight:700}
+  .tip-r .bad{color:var(--ink);font-weight:700}
+  .tip-r .out{color:var(--red);font-weight:700}
   /* ---------- 만드는 법 ---------- */
   .build-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;align-items:end;margin-top:22px}
   .build-intro p{max-width:46em;font-size:16px;line-height:1.6;color:var(--body)}
@@ -248,11 +249,11 @@
   .checks{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
   .checks-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;font-weight:800;color:var(--ink)}
   .checks-h .ok{color:var(--ink)}
-  .checks-h .ok.bad{color:var(--pink-t)}
+  .checks-h .ok.bad{color:var(--ink)}
   .checks ul{display:grid;gap:3px}
   .checks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;color:var(--body)}
   .checks li svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--ink)}
-  .checks li.no svg{color:var(--pink-t)}
+  .checks li.no svg{color:var(--ink)}
   .checks code{font-family:var(--mono);font-size:12px;color:var(--ink);white-space:nowrap}
   .codepane{display:flex;flex-direction:column;min-width:0;background:var(--panel);contain:size;container-type:inline-size}
   .cbar{display:flex;align-items:center;gap:10px;height:48px;padding:0 12px 0 16px;border-bottom:1px solid var(--line);background:#fff}
@@ -529,7 +530,7 @@
   const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* 색: uniqlo.com에서 읽은 값(2026-12-06)은 글자 #000000 · 보조 #6a6a6a · 선 #dadada · 면 #f4f4f4, 내린 값과 주목의 빨강 #ee0000.
-     화면에서는 검정을 한 단계 옅은 먹 #33363b로 쓰고, 빨강 #ee0000은 글자와 가는 표식(줄자 끝, 가격, 품절, 계획 미달)에만 쓴다. 면으로 칠하지 않는다.
+     화면에서는 검정을 한 단계 옅은 먹 #33363b로 쓰고, 빨강 #ee0000은 내린 가격과 품절의 글자 · 가는 표식에만 쓴다. 계획 미달은 ▼와 굵은 먹. 면으로 칠하지 않는다.
      그림의 주인공은 먹 #33363b, 나머지는 회색 #c9ccd2다(무채색 둘이라 밝기 차이로 구분: 흰 바탕 12.1:1 대 1.6:1, 늘 값 라벨과 함께).
      그림 5의 뒤진 품목군 선은 데이터용 빨강 #d92b25(UI 값에서 한 단계. validate_palette.js: 먹 · 회색과 색각 이상 ΔE 21 이상, 일반 28 이상).
      그림 2의 줄무늬는 옷의 실제 색이다. 범주 색이 아니라 상품 속성이라 색 검사 대상이 아니고, 줄마다 번호 · 이름 · 값이 붙는다. */
@@ -804,9 +805,9 @@
       f5: {
         n: '그림 5',
         title: F => F.nBeat === F.nOffers ? `기간한정 ${F.nOffers}개 품목이 모두 계획을 넘었습니다` : `기간한정 ${F.nOffers}개 품목 가운데 ${F.nBeat}개가 계획을 넘었고, ${jo(prodOf(F.worst.p).ko, '은')} ${Math.round(-F.worst.perf * 100)}% 모자랐습니다`,
-        sub: '12월 12일까지의 기간한정 품목 · 가장 많이 팔린 품목과 가장 부진한 품목은 일별 판매량(일~토)',
+        sub: '12월 12일까지의 기간한정 품목 · 가장 많이 팔린 품목과 가장 부진한 품목은 일~토 누적 판매와 계획',
         cols: ['품목', '가격', '판매 · 계획', '계획 대비', '재고', '다음 주'],
-        kUp: '계획 이상인 날', kDown: '계획 미만인 날', kPlan: '일별 계획', kOut: '품절 색',
+        kUp: '누적 판매, 계획 이상', kDown: '누적 판매, 계획 미만', kPlan: '누적 계획', kOut: '품절 색', planW: '계획',
         days: ['일', '월', '화', '수', '목', '금', '토'], dayL: ['12/6 일', '12/7 월', '12/8 화', '12/9 수', '12/10 목', '12/11 금', '12/12 토'],
         sold: '판매', until: '12/12까지',
         m: (a, b) => ['계획 대비 ', a, ' · 평소 주의 ', b],
@@ -890,9 +891,9 @@
       f5: {
         n: 'FIGURE 5',
         title: F => F.nBeat === F.nOffers ? `All ${NUMW[F.nOffers] || F.nOffers} limited offers beat plan` : `${F.nBeat} of ${F.nOffers} limited offers beat plan; the ${low(prodOf(F.worst.p).en)} sold ${Math.round(-F.worst.perf * 100)}% under`,
-        sub: 'Limited offers through Dec 12 · the best seller and the weakest offer show pieces per day, Sun–Sat',
+        sub: 'Limited offers through Dec 12 · the best seller and the weakest offer show pieces sold so far against plan, Sun–Sat',
         cols: ['Item', 'Price', 'Sold · plan', 'vs plan', 'Stock', 'Next week'],
-        kUp: 'Day at or above plan', kDown: 'Day below plan', kPlan: 'Daily plan', kOut: 'Sold-out color',
+        kUp: 'Sold so far, at or above plan', kDown: 'Sold so far, below plan', kPlan: 'Plan so far', kOut: 'Sold-out color', planW: 'plan',
         days: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], dayL: ['Sun, Dec 6', 'Mon, Dec 7', 'Tue, Dec 8', 'Wed, Dec 9', 'Thu, Dec 10', 'Fri, Dec 11', 'Sat, Dec 12'],
         sold: 'sold', until: 'until 12/12',
         m: (a, b) => [a, ' vs plan · ', b, ' a normal week'],
@@ -992,10 +993,10 @@
       } else svg.append(sv('text', { x: cx, y: RY - 12, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, fill: C.ink, class: 'kt', text: name }));
       svg.append(sv('path', { d: `M${cx} ${B0} V${RY + 5} a5.5 5.5 0 1 0 -5.5 -5.5`, fill: 'none', stroke: C.ink, 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
       svg.append(sv('rect', { x, y: B0, width: bw, height: Math.max(2, len(l.v)), fill: hero ? C.ink : C.grey2, class: anim(animate) ? 'grow yt' : null, style: anim(animate) ? { animationDelay: `${i * .04}s` } : null }));
-      svg.append(sv('rect', { x: x - 4, y: B0, width: bw + 8, height: len(l.plan), fill: 'none', stroke: bad ? C.red : C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+      svg.append(sv('rect', { x: x - 4, y: B0, width: bw + 8, height: len(l.plan), fill: 'none', stroke: C.ink, 'stroke-width': bad ? 1.6 : 1.2, 'stroke-dasharray': '4 3' }));
       const yb = B0 + Math.max(len(l.v), len(l.plan)) + 21;
       svg.append(sv('text', { x: cx, y: yb, 'text-anchor': 'middle', 'font-size': cw < 80 ? 16 : 19, 'font-weight': 700, fill: C.ink, text: pcs(l.v) }));
-      svg.append(sv('text', { x: cx, y: yb + 16, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': bad ? 700 : 500, fill: bad ? C.red : C.mute, text: chg0(l.perf) }));
+      svg.append(sv('text', { x: cx, y: yb + 16, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': bad ? 700 : 500, fill: bad ? C.ink : C.mute, text: chg0(l.perf) }));
       items.push({ l, x0: cw * c, y0: r * rowH, w: cw, h: rowH, cx, yb });
     });
     plot.replaceChildren(svg);
@@ -1068,7 +1069,7 @@
     const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: 0 });
     svg.append(hl);
     plot.replaceChildren(svg);
-    const tipRows = c => [{ key: c.hex, kind: 'sq', value: pcsL(c.sold), label: t.sold }, c.left ? { value: pcsL(c.left), label: t.left } : { value: t.out, label: '', tone: 'bad' }, { value: pct(c.sold / F.fjSold), label: t.share }, c.left ? { value: wks(c.left / c.sold), label: t.wk } : null];
+    const tipRows = c => [{ key: c.hex, kind: 'sq', value: pcsL(c.sold), label: t.sold }, c.left ? { value: pcsL(c.left), label: t.left } : { value: t.out, label: '', tone: 'out' }, { value: pct(c.sold / F.fjSold), label: t.share }, c.left ? { value: wks(c.left / c.sold), label: t.wk } : null];
     const show = i => {
       const it = items[i], o = offsetIn(host, plot);
       hl.setAttribute('x', it.x - (it.list ? 0 : 1)); hl.setAttribute('y', it.y - (it.list ? 0 : 1)); hl.setAttribute('width', it.w + (it.list ? 0 : 2)); hl.setAttribute('height', it.h + (it.list ? 0 : 2)); hl.setAttribute('opacity', it.list ? .25 : 1);
@@ -1131,7 +1132,7 @@
     const show = i => {
       const it = items[i], q = it.q, o = offsetIn(host, plot);
       hl.setAttribute('x', it.x0 - 3); hl.setAttribute('y', it.top); hl.setAttribute('width', it.x1 - it.x0 + 6); hl.setAttribute('height', it.ty + TAPE + CHIP + 14 - it.top); hl.setAttribute('opacity', .45);
-      placeTip(host, tipNodes(`${two ? deptOf(q.d).tab + ' ' : ''}${q.z}`, [{ key: q.dd >= 3 ? C.ink : C.grey2, kind: 'sq', value: pct(q.ss), label: `${t.sold} · ${pcsL(q.sold)}` }, { key: C.ink, kind: 'ln', value: pct(q.bs), label: `${t.buy} · ${pcsL(q.recv)}` }, q.out ? { value: t.out, label: '', tone: 'bad' } : { value: pcsL(q.left), label: t.left }], `${it.m} ${rng(q)}`), o.x + (it.x0 + it.x1) / 2, o.y + it.top, o.y + it.ty);
+      placeTip(host, tipNodes(`${two ? deptOf(q.d).tab + ' ' : ''}${q.z}`, [{ key: q.dd >= 3 ? C.ink : C.grey2, kind: 'sq', value: pct(q.ss), label: `${t.sold} · ${pcsL(q.sold)}` }, { key: C.ink, kind: 'ln', value: pct(q.bs), label: `${t.buy} · ${pcsL(q.recv)}` }, q.out ? { value: t.out, label: '', tone: 'out' } : { value: pcsL(q.left), label: t.left }], `${it.m} ${rng(q)}`), o.x + (it.x0 + it.x1) / 2, o.y + it.top, o.y + it.ty);
     };
     F3.say = i => sayRows(`${two ? deptOf(items[i].q.d).tab + ' ' : ''}${items[i].q.z}`, [{ value: pct(items[i].q.ss), label: t.sold }, { value: pct(items[i].q.bs), label: t.buy }]);
     wireItems(host, plot, items.length, F3, (px, py) => { const ri = Math.min(rows.length - 1, Math.max(0, Math.floor(py / rowH))); let best = 0, bd = 1e9; items.forEach((it, k) => { if (it.r !== rows[ri]) return; const dd = Math.abs((it.x0 + it.x1) / 2 - px); if (dd < bd) { bd = dd; best = k; } }); return best; }, show, () => hl.setAttribute('opacity', 0));
@@ -1173,27 +1174,30 @@
     $('#f4Sr').replaceChildren(srTable(t.srCap, t.sr, rows.map(r => [price(r.p), pcsL(r.v), pcsL(r.n), r.o ? t.yes : t.no])));
   }
 
-  /* ================= 그림 5: 상품 목록. uniqlo.com 목록 칸의 해부를 그대로 쓰고, 사진 자리에는 일별 판매량을 그린다 =================
-     칸: 일별 막대(계획 이상은 먹, 미만은 회색, 박음질 선이 일별 계획) → 색 칩(품절은 빨간 사선) → 부문 · 사이즈 → 이름 → 빨간 기간한정가격과 취소선 정가
+  /* ================= 그림 5: 상품 목록. uniqlo.com 목록 칸의 해부를 그대로 쓰고, 사진 자리에는 누적 판매를 그린다 =================
+     칸: 누적 판매 면(계획 이상은 먹, 미만은 회색)과 누적 계획 선 → 색 칩(품절은 빨간 사선) → 부문 · 사이즈 → 이름 → 빨간 기간한정가격과 취소선 정가
      → 평점 자리에 계획 대비 · 평소 주 대비 → 재고와 다음 주에 할 일 */
   const F5 = { i: 0 };
   const priceNode = p => { const [a, b] = NF(2).format(p).split('.'); return KO() ? h('b', null, a, h('sup', { text: '.' + b }), h('sup', { style: { fontFamily: 'var(--font)', fontWeight: 600 }, text: '달러' })) : h('b', null, h('sup', { text: '$' }), a, h('sup', { text: '.' + b })); };
   const actOf = o => o.wk < 1 ? ['re', 1] : Math.round(o.perf * 100) < 0 ? ['end', 1] : ['keep', 0];
   function drawTile(el, o, animate, n) {
+    // 누적 판매(면)와 누적 계획(선). 막대 + 박음질 계획선은 그림 1 · 3에 맡기고 여기서는 쓰지 않는다
     const t = L().f5, W = Math.max(160, Math.round(el.clientWidth)), H = Math.round(el.clientHeight) || 178;
-    const pad = 14, T0 = 58, B = H - 26, mx = Math.max(...o.days, ...o.dplan) * 1.08, Y = v => B - v / mx * (B - T0), cw = (W - pad * 2) / 7, bw = Math.min(26, cw * .56);
+    const pad = 14, T0 = 56, B = H - 26, cs = [0], cp = [0];
+    o.days.forEach((v, k) => { cs.push(cs[k] + v); cp.push(cp[k] + o.dplan[k]); });
+    const mx = Math.max(cs[7], cp[7]) * 1.06, Y = v => B - v / mx * (B - T0), cw = (W - pad * 2) / 7, X = k => pad + cw * k, ahead = cs[7] >= cp[7];
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
     const hd = sv('text', { x: pad, y: 34, 'font-size': 26, 'font-weight': 700, fill: C.ink }, pcs(o.sold));
     hd.append(sv('tspan', { dx: 6, 'font-size': 12.5, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.sold }));
     svg.append(hd);
-    let d = '';
-    o.days.forEach((v, k) => {
-      const cx = pad + cw * k + cw / 2, up = v >= o.dplan[k];
-      svg.append(sv('rect', { x: cx - bw / 2, y: Y(v), width: bw, height: B - Y(v), fill: up ? C.ink : C.grey2, class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${n * .03 + k * .02}s` } : null }));
-      d += `${k ? 'L' : 'M'}${cx - cw / 2 + 2} ${Y(o.dplan[k])}H${cx + cw / 2 - 2}`;
-      svg.append(sv('text', { x: cx, y: H - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.days[k] }));
-    });
-    svg.append(sv('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' }));
+    svg.append(sv('text', { x: W - pad, y: 34, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.mute, class: 'kt', text: `${t.planW} ${pcs(o.plan)}` }));
+    const pts = cs.map((v, k) => `${X(k).toFixed(1)} ${Y(v).toFixed(1)}`);
+    svg.append(sv('path', { d: `M${X(0)} ${B}L${pts.join('L')}L${X(7)} ${B}Z`, fill: ahead ? C.ink : C.grey3, class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${n * .08}s` } : null }));
+    const pl = 'M' + cp.map((v, k) => `${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join('L');
+    svg.append(sv('path', { d: pl, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linejoin': 'round' }));
+    svg.append(sv('path', { d: pl, fill: 'none', stroke: C.ink, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
+    svg.append(sv('circle', { cx: X(7), cy: Y(cp[7]), r: 3.5, fill: C.ink, stroke: '#fff', 'stroke-width': 1.5 }));
+    o.days.forEach((v, k) => svg.append(sv('text', { x: X(k) + cw / 2, y: H - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.days[k] })));
     svg.append(sv('line', { x1: pad, x2: W - pad, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1 }));
     el.replaceChildren(svg);
     el._w = Math.round(el.clientWidth);
@@ -1203,7 +1207,7 @@
     $('#f5T').textContent = glue(t.title(F));
     $('#f5S').textContent = t.sub;
     $('#f5N').textContent = glue(t.note(F));
-    keys('#f5K', [['sq', C.ink, t.kUp], ['sq', C.grey2, t.kDown], ['dash', C.ink, t.kPlan], ['out', null, t.kOut]]);
+    keys('#f5K', [['sq', C.ink, t.kUp], ['sq', C.grey3, t.kDown], ['line', C.ink, t.kPlan], ['out', null, t.kOut]]);
     // 큰 칸 둘: 가장 많이 팔린 품목과 가장 부진한 품목. 나머지는 목록 줄
     const heroes = [offers[0], offers.includes(F.worst) && F.worst !== offers[0] ? F.worst : offers[1]], rest = offers.filter(o => !heroes.includes(o));
     const sw = o => h('ul', { class: 'pt-sw', 'aria-hidden': 'true' }, o.cols.slice().sort((x, y) => (x[1] ? 1 : 0) - (y[1] ? 1 : 0)).map(([ci, left]) => h('li', { class: left ? null : 'out', style: { '--c': DATA.colors[ci].hex } })));
@@ -1239,7 +1243,7 @@
     wireRows(host, grid, '.pt, .pl-r', F5, (i, el) => {
       const o = order[i], r = offsetIn(host, el.classList.contains('pt') ? $('.pt-img', el) : el), outs = o.cols.filter(c => !c[1]).map(c => `${DATA.colors[c[0]].no} ${colName(DATA.colors[c[0]])}`);
       const best = o.days.indexOf(Math.max(...o.days));
-      placeTip(host, tipNodes(nm(prodOf(o.p)), [{ value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` }, { value: pcsL(o.normal), label: t.tip.norm }, { value: pcsL(o.left), label: t.tip.left }, { value: pcs(o.days[best]), label: `${t.dayL[best]} · ${t.tip.day}` }, outs.length ? { value: outs.join(', '), label: t.tip.outs, tone: 'bad' } : null], `${deptOf(o.d).tab}, ${deptOf(o.d).range} · ${price(o.price)} · ${t.until}`), r.x + r.w / 2, r.y, r.y + r.h);
+      placeTip(host, tipNodes(nm(prodOf(o.p)), [{ value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` }, { value: pcsL(o.normal), label: t.tip.norm }, { value: pcsL(o.left), label: t.tip.left }, { value: pcs(o.days[best]), label: `${t.dayL[best]} · ${t.tip.day}` }, outs.length ? { value: outs.join(', '), label: t.tip.outs, tone: 'out' } : null], `${deptOf(o.d).tab}, ${deptOf(o.d).range} · ${price(o.price)} · ${t.until}`), r.x + r.w / 2, r.y, r.y + r.h);
     });
     $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, order.map(o => [`${deptOf(o.d).tab} ${nm(prodOf(o.p))}`, price(o.price), pcsL(o.sold), pcsL(o.plan), chg0(o.perf).replace('▼', '−').replace('▲', '+'), wks(o.wk), t.act[actOf(o)[0]]])));
   }
@@ -1299,22 +1303,22 @@
     const J = {
       prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '12월 6~12일 겨울 세일 주간 보고 대시보드를 만들어 줘. 매출과 품목군, 기간한정 품목이 어떻게 팔렸는지 보는 보고서야.'], [0, ''],
         [0, '첫 화면: 결과를 말하는 머리 문장, 가격처럼 세운 KPI 셋(매출 · 객수 · 객단가, 지난해와 계획 대비), 그림 1 품목군별 판매량을 옷걸이 레일로. 그 아래 그림 2 플리스 재킷의 색상별 판매량과 남은 재고를 줄무늬로.'], [0, ''],
-        [0, '01 사이즈와 가격: 그림 3 사이즈 가이드 줄자 위의 판매 비중 대 들여온 비중, 그림 4 가격대별 판매량.'], [0, '02 기간한정 품목: 그림 5 상품 목록 칸마다 일별 판매량, 가격, 재고와 다음 주에 할 일.'], [0, ''],
+        [0, '01 사이즈와 가격: 그림 3 사이즈 가이드 줄자 위의 판매 비중 대 들여온 비중, 그림 4 가격대별 판매량.'], [0, '02 기간한정 품목: 그림 5 가장 많이 팔린 품목과 가장 부진한 품목의 누적 판매 대 계획, 나머지는 목록 줄(가격, 재고, 다음 주에 할 일).'], [0, ''],
         [0, '위에 부문 탭(전체 · WOMEN · MEN · KIDS · BABY)을 두고 모든 카드에 적용해 줘. 그림 2의 데이터는 colors.csv야.']]
         : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our winter sale week report for December 6–12: how sales, the product lines and the limited offers did.'], [0, ''],
         [0, 'First screen: a headline that states the result, three KPIs set like price tags (net sales, customers, average purchase, against last year and plan), and Figure 1: pieces sold by line on a rail. Below, Figure 2: the fleece jacket’s pieces sold and stock left by color, as stripes.'], [0, ''],
-        [0, '01 Sizes and prices: Figure 3 share sold against share bought by size, on the size guide tape, Figure 4 pieces sold by price point.'], [0, '02 Limited-time offers: Figure 5 a product tile per offer with pieces per day, price, stock and next week’s action.'], [0, ''],
+        [0, '01 Sizes and prices: Figure 3 share sold against share bought by size, on the size guide tape, Figure 4 pieces sold by price point.'], [0, '02 Limited-time offers: Figure 5 pieces sold so far against plan for the best and the weakest offer, the rest as list rows with price, stock and next week’s action.'], [0, ''],
         [0, 'Put the department tabs (ALL, WOMEN, MEN, KIDS, BABY) at the top and apply them to every card. Figure 2 reads colors.csv.']],
       plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사 이름 옆에 부문 탭'], [0, kv('부문 탭', '전체 · WOMEN · MEN · KIDS · BABY, 고른 탭은 먹 #33363b 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
         [0, '# 첫 화면 · 세일 주간이 계획대로였나'], [0, kv('결과 문장', '품절 소식만 빨강 #ee0000')], [0, kv('KPI 셋', '가격표처럼 큰 숫자, 소수는 위첨자, 지난해 · 계획 대비')], [0, kv('그림 1', '옷걸이 레일: 막대 길이가 판매량, 박음질 테두리가 계획')],
         [0, kv('그림 2', '줄무늬 원단: 색상별 판매량과 남은 재고, 품절은 빨간 글자')], [0, ''],
         [0, '# 01 · 사이즈와 가격'], [0, kv('그림 3', '사이즈 가이드 줄자: 치수 범위마다 판 비중 막대, 들여온 비중은 박음질 테두리, 아래 사이즈 칩')], [0, kv('그림 4', '가격 사다리: 가격대별 막대, 기간한정 가격은 빨강')], [0, ''],
-        [0, '# 02 · 기간한정 품목'], [0, kv('그림 5', '상품 목록 칸: 일별 막대 → 색 칩 → 부문 · 사이즈 → 이름 → 빨간 가격 → 계획 대비 → 재고와 할 일')]]
+        [0, '# 02 · 기간한정 품목'], [0, kv('그림 5', '상품 목록 칸: 누적 판매 면과 누적 계획 선 → 색 칩 → 부문 · 사이즈 → 이름 → 빨간 가격 → 계획 대비 → 재고와 할 일')]]
         : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, department tabs beside the company name'], [0, kv('Tabs', 'ALL · WOMEN · MEN · KIDS · BABY, the chosen one underlined in ink #33363b')], [0, kv('EN/KO', 'far right')], [0, ''],
         [0, '# First screen · did sale week go to plan'], [0, kv('Headline', 'only the sold-out news in red #ee0000')], [0, kv('Three KPIs', 'big numbers set like price tags, decimals raised, vs last year and plan')], [0, kv('Figure 1', 'the rail: bar length is pieces sold, stitched outline is plan')],
         [0, kv('Figure 2', 'striped cloth: pieces sold and stock left by color, sold out in red text')], [0, ''],
         [0, '# 01 · Sizes and prices'], [0, kv('Figure 3', 'size guide tape: a bar of share sold over each size’s range, share bought as a stitched outline, size chips below')], [0, kv('Figure 4', 'price ladder: a bar per price point, limited-offer prices in red')], [0, ''],
-        [0, '# 02 · Limited-time offers'], [0, kv('Figure 5', 'product tiles: daily bars → color chips → department and sizes → name → red price → vs plan → stock and action')]],
+        [0, '# 02 · Limited-time offers'], [0, kv('Figure 5', 'product tiles: sold-so-far area and plan-so-far line → color chips → department and sizes → name → red price → vs plan → stock and action')]],
       js: [
         [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
         [0, `const dept = ${q(dept)};${' '.repeat(Math.max(1, 12 - dept.length))}// ${c.filter}`], [0, 'const rows = await load("colors.csv", { dept });'], [0, ''],
