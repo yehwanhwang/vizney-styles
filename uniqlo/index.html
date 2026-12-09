@@ -756,8 +756,8 @@
       s1: '사이즈와 가격',
       f3: {
         n: '그림 3',
-        title: F => F.hot.length ? `${listKo(F.hot.map(q => (F.sizeAdult ? nm(deptOf(q.d)) + ' ' : '') + q.z))} 사이즈가 들여온 비중보다 많이 팔렸습니다` : '사이즈별 판매가 들여온 비중과 비슷합니다',
-        sub: '플리스 풀집 재킷 · 사이즈 가이드 줄자 위에 사이즈별 판매 비중 · 채운 칩이 품절',
+        title: F => F.hot.length ? `${listKo(F.hot.map(q => (F.sizeAdult ? nm(deptOf(q.d)) + ' ' : '') + q.z.replace('-', '–')))} 사이즈가 들여온 비중보다 많이 팔렸습니다` : '사이즈별 판매가 들여온 비중과 비슷합니다',
+        sub: '플리스 풀집 재킷 · 사이즈 가이드 줄자 위에 사이즈별 판매 비중 · 빨간 칩이 품절',
         kSold: '판매 비중', kHot: '들여온 것보다 많이 팔린 사이즈', kBuy: '들여온 비중', sold: '판매', buy: '들여옴', left: '남은 재고', out: '품절',
         m: { bust: '가슴둘레', chest: '가슴둘레', height: '키' }, unit: 'cm',
         sr: ['부문', '사이즈', '치수', '판매 비중', '들여온 비중', '남은 재고'], srCap: '그림 3을 표로: 사이즈별 판매 비중과 들여온 비중'
@@ -841,9 +841,9 @@
       s1: 'Sizes and prices',
       f3: {
         n: 'FIGURE 3',
-        title: F => { const f = F.hot.map(q => F.sizeAdult ? `${{ W: 'women’s', M: 'men’s' }[q.d]} ${q.z}` : q.z); return f.length ? `${cap(andList(f))} ${f.length > 1 ? 'sell faster than they were' : 'sells faster than it was'} bought` : 'Sizes sold in line with what was bought'; },
-        sub: 'Fleece full-zip jacket · share of pieces by size, laid on the size guide tape · filled chips are sold out',
-        kSold: 'Share sold', kHot: 'Sold ahead of what was bought', kBuy: 'Share bought', sold: 'sold', buy: 'bought', left: 'left', out: 'Sold out',
+        title: F => { const f = F.hot.map(q => F.sizeAdult ? `${{ W: 'women’s', M: 'men’s' }[q.d]} ${q.z}` : q.z.replace('-', '–')); return f.length ? `${/^\d/.test(f[0]) ? 'Sizes ' : ''}${cap(andList(f))} ${f.length > 1 ? 'sell faster than they were' : 'sells faster than it was'} bought` : 'Sizes sold in line with what was bought'; },
+        sub: 'Fleece full-zip jacket · share of pieces by size, laid on the size guide tape · red chips are sold out',
+        kSold: 'Share sold', kHot: 'Sold more than was bought', kBuy: 'Share bought', sold: 'sold', buy: 'bought', left: 'left', out: 'Sold out',
         m: { bust: 'Bust', chest: 'Chest', height: 'Height' }, unit: 'in',
         sr: ['Department', 'Size', 'Measurement', 'Share sold', 'Share bought', 'Left'], srCap: 'Figure 3 as a table: share sold and share bought by size'
       },
@@ -865,7 +865,7 @@
         sold: 'sold', until: 'until 12/12',
         m: (a, b) => [a, ' vs plan · ', b, ' a normal week'],
         stock: w => [w, ' of stock'],
-        act: { re: 'Reorder', end: 'End offer', keep: 'Keep to Dec 19' },
+        act: { re: 'Reorder', end: 'End offer', keep: 'Extend to Dec 19' },
         note: F => 'Stock is pieces on hand divided by this week’s pieces. Under one week: reorder. Under plan: end the offer.' + (F.v === 'ALL' ? ' Seven best sellers and the weakest of 24 offers.' : ''),
         tip: { plan: 'plan', norm: 'in a normal week', left: 'left', outs: 'Sold out', day: 'sold that day', dplan: 'plan that day' },
         sr: ['Item', 'Price', 'Sold', 'Plan', 'vs plan', 'Stock', 'Next week'], srCap: 'Figure 5 as a table: limited offers'
@@ -1044,7 +1044,7 @@
     $('#f2Sr').replaceChildren(srTable(t.srCap, t.sr, F.colors.map(c => [`${c.no} ${colName(c)}`, pcsL(c.sold), c.left ? pcsL(c.left) : t.out])));
   }
 
-  /* ================= 그림 3: 사이즈 가이드 줄자. 치수 범위마다 판 비중 막대, 들여온 비중은 박음질 테두리, 아래에 사이즈 칩 =================
+  /* ================= 그림 3: 사이즈 가이드 줄자. 치수 범위(줄자 위 가는 띠) 가운데에 같은 폭의 판 비중 막대, 들여온 비중은 박음질 테두리, 아래에 사이즈 칩(품절은 빨간 칩) =================
      uniqlo.com 사이즈 가이드처럼 사이즈를 몸 치수 범위로 읽는다. 영어 화면은 인치(½인치 눈금), 한국어는 cm(1cm 눈금). 전체 보기는 여성 · 남성 두 줄이 같은 눈금을 쓴다 */
   const F3 = { i: 0 };
   function renderF3(animate) {
@@ -1056,6 +1056,7 @@
     const IN = !ko, u = v => IN ? v / 2.54 : v;
     const lo = Math.min(...rows.map(r => r.zs[0].r[0])) - 2, hi = Math.max(...rows.map(r => r.zs[r.zs.length - 1].r[1])) + 2;
     const X = v => (v - lo) / (hi - lo) * W;
+    const BW = Math.min(...rows.flatMap(r => r.zs.map(q => X(q.r[1]) - X(q.r[0])))) - 6;
     const rowH = H / rows.length, TAPE = 24, CHIP = 28, top = Math.max(...rows.flatMap(r => r.zs.map(q => Math.max(q.ss, q.bs)))) * 1.08;
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.title(F) });
     const hl = sv('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: 0 });
@@ -1066,14 +1067,15 @@
       if (two) svg.append(sv('text', { x: 0, y: y0 + 12, 'font-size': 12, 'font-weight': 700, 'letter-spacing': ko ? null : '.08em', fill: C.ink, class: 'kt', text: `${deptOf(r.d).tab} · ${ko ? m : m.toUpperCase()}` }));
       // 막대: 치수 범위 폭, 높이는 판 비중. 들여온 비중은 박음질 테두리
       r.zs.forEach((q, i) => {
-        const x0 = X(q.r[0]) + 1.5, x1 = X(q.r[1]) - 1.5, w = x1 - x0, hS = q.ss / top * PH, hB = q.bs / top * PH, hotq = q.dd >= 3;
+        const mid = (X(q.r[0]) + X(q.r[1])) / 2, x0 = mid - BW / 2, x1 = mid + BW / 2, w = BW, hS = q.ss / top * PH, hB = q.bs / top * PH, hotq = q.dd >= 3;
         svg.append(sv('rect', { x: x0, y: ty - hS, width: w, height: hS, fill: hotq ? C.ink : C.grey2, class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${i * .04}s` } : null }));
         svg.append(sv('rect', { x: x0 + 2, y: ty - hB, width: w - 4, height: hB, fill: 'none', stroke: C.ink, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
         if (w > 26) svg.append(sv('text', { x: (x0 + x1) / 2, y: ty - Math.max(hS, hB) - 7, 'text-anchor': 'middle', 'font-size': w > 44 ? 15 : 12.5, 'font-weight': 700, fill: C.ink, text: pct(q.ss) }));
+        svg.append(sv('rect', { x: X(q.r[0]) + 1, y: ty - 4, width: X(q.r[1]) - X(q.r[0]) - 2, height: 3, fill: q.dd >= 3 ? C.ink : C.grey3 }));
         // 사이즈 칩과 차이
         const cy = ty + TAPE + 8, cwd = Math.min(w - 2, Math.max(34, textW(q.z, 14, 700, true) + 16)), cx = (x0 + x1) / 2;
-        svg.append(sv('rect', { x: cx - cwd / 2, y: cy, width: cwd, height: CHIP, fill: q.out ? C.ink : '#fff', stroke: q.out ? C.ink : C.mute, 'stroke-width': 1.1 }));
-        svg.append(sv('text', { x: cx, y: cy + 19, 'text-anchor': 'middle', 'font-size': cwd < 40 ? 12 : 14, 'font-weight': 700, fill: q.out ? '#fff' : C.ink, text: q.z }));
+        svg.append(sv('rect', { x: cx - cwd / 2, y: cy, width: cwd, height: CHIP, fill: '#fff', stroke: q.out ? C.red : C.mute, 'stroke-width': q.out ? 1.6 : 1.1 }));
+        svg.append(sv('text', { x: cx, y: cy + 19, 'text-anchor': 'middle', 'font-size': cwd < 40 ? 12 : 14, 'font-weight': 700, fill: q.out ? C.red : C.ink, text: q.z.replace('-', '–') }));
         if (w > 30) svg.append(sv('text', { x: cx, y: cy + CHIP + 17, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': hotq ? 800 : 500, fill: hotq ? C.ink : C.mute, text: q.dd === 0 ? '0' : (q.dd > 0 ? '+' : '−') + pts(q.dd) }));
         items.push({ q, r, x0, x1, y0, y1: y0 + rowH, ty, top: ty - Math.max(hS, hB) - 24, m });
       });
