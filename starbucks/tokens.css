@@ -1,0 +1,61 @@
+/* Starbucks style — Coffeehouse, Stars, Warm · VIZNEY STYLES · 12
+   Generated from tokens.json by tools/package.py; edit the JSON, not this file. */
+:root{
+  --canvas:#fffcf7; /* the page (the rewards page's cream) */
+  --panel:#f3e9d9; /* every figure and table card, radius 24px, no border or shadow */
+  --panel-2:#f7f0e4; /* the code pane; cream text on the green and black status cards */
+  --heading:#2c3d28; /* headline, titles, big numbers */
+  --ink:#252626; /* table cells, plan ticks, pill outlines, the Black ring in Figure 3 */
+  --body:#474542; /* body text */
+  --text-2:#615e5a; /* subtitles, axis text, notes (5.4:1 on the panel) */
+  --muted:#615e5a; /* labels and axis text (the same as text-2) */
+  --eyebrow:#7a5231; /* uppercase labels: company, FIGURE n, section numbers (5.7:1 on the panel) */
+  --line:#dbd6ce; /* table rules, header rule */
+  --line-2:#b0aca5; /* axis and table head rules */
+  --hair:#e2d6c1; /* grid lines inside figures */
+  --ui-green:#00754a; /* primary button, the selected code tab's 4px indicator, Send pill */
+  --status-green:#006242; /* Green status card */
+  --status-gold:#cba258; /* Gold status card */
+  --status-black:#171717; /* Black status card */
+  --cat-1:#00875a; /* Green status, the one thing the title names */
+  --cat-1-text:#006241; /* Green status, the one thing the title names for labels and text */
+  --cat-2:#b98426; /* Gold status */
+  --cat-2-text:#8f6e32; /* Gold status for labels and text */
+  --cat-3:#c82014; /* Red, below plan only */
+  --cat-3-text:#b3170d; /* Red, below plan only for labels and text */
+  --cat-other:#bfb199;
+  --comparison:#a39c90;
+  --mark-context:#bfb199;
+  --mark-dot:#a39c90;
+  --mark-plan:#252626;
+  --mark-tier-green:#00875a;
+  --mark-tier-gold:#b98426;
+  --mark-tier-black:#252626;
+  --seq-1:#63b394;
+  --seq-2:#3d9d7b;
+  --seq-3:#178663;
+  --seq-4:#006e4a;
+  --seq-5:#005236;
+  --div-1:#6f4c0c;
+  --div-2:#a87718;
+  --div-3:#cfa551;
+  --div-4:#e0d5c0;
+  --div-5:#63b394;
+  --div-6:#178663;
+  --div-7:#005236;
+  --font-sans:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'SFMono-Regular',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --radius-status-card:32px;
+  --radius-panel:24px;
+  --radius-tooltip:12px;
+  --radius-pill:50px;
+  --radius-bar:3px;
+  --space-page:32px;
+  --space-page-mid:24px;
+  --space-page-phone:16px;
+  --space-gap:24px;
+  --space-section:64px;
+  --space-panel:22px 28px;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+html[lang="ko"]{--font-sans:'NanumBarunGothic',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}

@@ -87,6 +87,14 @@
       "words": "Civic, Flow, Bright",
       "words_ko": "시정, 흐름, 산뜻함",
       "sample": "https://styles.vizney.com/seoul/"
+    },
+    {
+      "number": 12,
+      "slug": "starbucks",
+      "name": "Starbucks style",
+      "words": "Coffeehouse, Stars, Warm",
+      "words_ko": "커피하우스, 별, 따뜻함",
+      "sample": "https://styles.vizney.com/starbucks/"
     }
   ]
 }
