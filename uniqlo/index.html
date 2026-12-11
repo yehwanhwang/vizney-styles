@@ -17,7 +17,7 @@
   :root{
     --page:#ffffff; --ink:#33363b; --body:#4a4d53; --mute:#6b6e74; --off:#a9acb1; --line:#d3d5d9; --hair:#e6e7ea; --soft:#f5f5f6; --panel:#f6f6f7;
     --grey:#d9dbe0; --grey2:#c9ccd2; --grey3:#8d9097;
-    --red:#ee0000; --red-d:#d92b25; --pink-t:#ee0000;
+    --red:#ee0000; --red-d:#d92b25; --up:#3447b8; --dn:#d92b25; --pink-t:#ee0000;
     --tape:#f6f1df; --tape-l:#bdb596; --yellow:#33363b;
     --font:"Arimo",Arial,"Helvetica Neue",Helvetica,sans-serif;
     --num:"Sofia Sans","Arimo",Arial,sans-serif;
@@ -74,22 +74,21 @@
   .kp-d{font-family:var(--num);font-size:14px;font-weight:500;line-height:1.35;color:var(--mute);white-space:nowrap}
   html[lang="ko"] .kp-d{font-family:var(--font);font-size:13px}
   .kp-d b{font-family:var(--num);font-weight:700;color:var(--ink)}
-  .kp-d .bad b{color:var(--ink);font-weight:700}
+  .kp-d .good b{color:var(--up)} .kp-d .bad b{color:var(--dn)}
   /* 그림 5: 상품 목록. uniqlo.com 목록 칸의 순서(그림 → 색 칩 → 부문·사이즈 → 이름 → 가격 → 평점 자리)를 그대로 */
-  .pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.3fr);gap:34px 28px;margin-top:14px;outline-offset:6px}
-  .pg .pt-img{height:236px}
-  .pl{display:flex;flex-direction:column;min-width:0}
+  .r57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  @media (max-width:1199px){ .r57{grid-template-columns:minmax(0,1fr)} }
+  #f5Plot{min-height:380px}
+  .pl{display:flex;flex-direction:column;min-width:0;margin-top:14px;outline-offset:6px}
   .pl-h,.pl-r{display:grid;grid-template-columns:minmax(0,1.9fr) 92px minmax(0,1.1fr) 66px 70px 112px;align-items:center;column-gap:12px}
   .pl-h{padding-bottom:7px;border-bottom:1.5px solid var(--ink);font-family:var(--num);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
   html[lang="ko"] .pl-h{font-family:var(--font);font-size:12px;letter-spacing:0;font-weight:600}
   .pl-h span{text-align:right} .pl-h span:first-child,.pl-h .c-u{text-align:left}
-  .pl-r{flex:1;min-height:62px;padding:8px 0;border-bottom:1px solid var(--hair)}
+  .pl-r{min-height:58px;padding:8px 0;border-bottom:1px solid var(--hair)}
   .pl-r.on{border-bottom-color:var(--ink)}
   .pl-i{min-width:0}
   .pl-i .pt-t{margin:0}
   .pl-n{display:block;font-size:14.5px;font-weight:700;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pl-i .pt-sw{margin-top:5px;height:11px;gap:4px}
-  .pl-i .pt-sw li{width:10px;height:10px}
   .pl-p{text-align:right;white-space:nowrap}
   .pl-p b{font-family:var(--num);font-size:20px;font-weight:700;color:var(--red)}
   .pl-p b sup{font-size:.52em;vertical-align:top;position:relative;top:.14em}
@@ -100,30 +99,10 @@
   .pl-u .ub i{position:absolute;left:0;top:0;bottom:0;background:#d6d8dc}
   .pl-u .ub em{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.4px dashed var(--ink)}
   .pl-v,.pl-w{text-align:right;font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
-  .pl-v.bad,.pl-w.bad{color:var(--ink);font-weight:700}
+  .pl-v{font-weight:700} .pl-v.good{color:var(--up)} .pl-v.bad{color:var(--dn)} .pl-w.bad{color:var(--ink);font-weight:700}
   .pl-a{text-align:right}
   .pl-a .pt-act{white-space:normal}
-  .pt{position:relative;display:flex;flex-direction:column;min-width:0}
-  .pt-img{position:relative;height:178px;background:#f4f4f4}
-  .pt-img svg{position:absolute;left:0;top:0;display:block}
-  .pt.on .pt-img{box-shadow:inset 0 0 0 1.5px var(--ink)}
-  .pt-sw{display:flex;flex-wrap:nowrap;gap:6px;height:15px;margin-top:11px;overflow:hidden}
-  .pt-sw li{position:relative;flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
-  .pt-sw li.out{background:#fff;box-shadow:inset 0 0 0 1px var(--off)}
-  .pt-sw li.out::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;margin-left:-.75px;background:var(--red);transform:rotate(45deg)}
-  .pt-t{margin-top:9px;font-family:var(--num);font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--mute)}
-  .pt-n{margin-top:2px;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--ink)}
-  .pt-p{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;margin-top:4px}
-  .pt-p b{font-family:var(--num);font-size:23px;font-weight:700;color:var(--red);letter-spacing:-.005em}
-  .pt-p b sup{font-size:.52em;vertical-align:top;position:relative;top:.14em}
-  .pt-p s{font-family:var(--num);font-size:13px;color:var(--mute)}
-  .pt-p .pt-u{font-size:12px;font-weight:700;color:var(--red)}
-  .pt-m{margin-top:4px;font-size:13px;color:var(--mute)}
-  .pt-m b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink)}
-  .pt-m b.bad{color:var(--ink)}
-  .pt-a{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid var(--hair);font-size:13px;color:var(--mute)}
-  .pt-a b{font-family:var(--num);font-size:14px;font-weight:700;color:var(--ink)}
-  .pt-a b.bad{color:var(--ink)}
+  .pt-t{display:block;margin-top:0;font-family:var(--num);font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--mute)}
   .pt-act{font-style:normal;font-weight:600;color:var(--mute);white-space:nowrap}
   .pt-act.on{padding:2px 9px;border:1px solid var(--ink);font-weight:700;color:var(--ink)}
   .tp-col{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
@@ -138,7 +117,7 @@
   .tp-d{font-family:var(--num);font-size:14px;font-weight:500;line-height:1.3;color:var(--mute);white-space:nowrap}
   html[lang="ko"] .tp-d{font-family:var(--font);font-size:13px}
   .tp-d b{font-family:var(--num);font-weight:700;color:var(--ink)}
-  .tp-d .bad b{color:var(--ink)}
+  .tp-d .good b{color:var(--up)} .tp-d .bad b{color:var(--dn)}
   .tp-s{position:relative;height:42px;margin-top:8px}
   .tp-k{margin-top:-4px}
   .tp-s svg{position:absolute;left:0;top:0;display:block;overflow:visible}
@@ -187,10 +166,12 @@
   .tip-r{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.6}
   .tip-r i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--c)}
   .tip-r i.sq{border-radius:1px}
+  .tip-r i.dot{border-radius:50%!important}
   .tip-r i.ln{width:14px;height:0;border-radius:0;background:none;border-top:2px dashed var(--c)}
   .tip-r b{font-size:14.5px;font-weight:800;color:var(--ink)}
   .tip-r span{color:var(--mute)}
   .tip-r .bad{color:var(--ink);font-weight:700}
+  .tip-r b.up{color:var(--up)} .tip-r b.dn{color:var(--dn)}
   .tip-r .out{color:var(--red);font-weight:700}
   /* ---------- 만드는 법 ---------- */
   .build-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;align-items:end;margin-top:22px}
@@ -335,8 +316,6 @@
   @media (max-width:1359px){
     :root{--pad:24px}
     .kp{padding:0 32px}
-    .pg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .pl{grid-column:1 / -1}
     .row{column-gap:44px}
     .tp-v{font-size:46px}
     .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
@@ -391,9 +370,9 @@
     .kp{padding:0 0 0 14px}
     .kp:nth-child(odd){padding-left:0}
     .kp .tp-v{font-size:38px}
-    .pg{grid-template-columns:minmax(0,1fr)}
     .pl-h,.pl-r{grid-template-columns:minmax(0,1fr) 78px 58px 96px;column-gap:8px}
     .pl .c-u,.pl .c-w,.pl-u,.pl-w{display:none}
+    .pl-n{white-space:normal}
     .strip .strip-r{margin-left:0}
     .tp-col{flex-direction:column;flex-wrap:nowrap;gap:18px}
     .tp-k{flex:none}
@@ -454,11 +433,16 @@
 
   <section class="sec" id="s2" aria-labelledby="s2T">
     <div class="sh"><span class="no">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
-    <div class="row r1">
+    <div class="row r57">
       <figure class="fig" id="f5" aria-labelledby="f5T">
         <p class="fn" data-i18n="f5.n"></p><h3 id="f5T"></h3><p class="sub" id="f5S"></p><ul class="key" id="f5K"></ul>
-        <div class="pg" id="pgrid" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
-        <p class="note" id="f5N"></p>
+        <div class="plot" id="f5Plot" tabindex="0"></div><div class="sr-only" id="f5Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="fig" id="t1" aria-labelledby="t1T">
+        <p class="fn" data-i18n="f5.tn"></p><h3 id="t1T"></h3><p class="sub" id="t1S"></p>
+        <div class="pl" id="t1List" tabindex="0"></div>
+        <p class="note" id="t1N"></p>
         <div class="tip" aria-hidden="true"></div>
       </figure>
     </div>
@@ -536,7 +520,7 @@
      그림 2의 줄무늬는 옷의 실제 색이다. 범주 색이 아니라 상품 속성이라 색 검사 대상이 아니고, 줄마다 번호 · 이름 · 값이 붙는다. */
   const C = {
     ink: '#33363b', body: '#4a4d53', mute: '#6b6e74', off: '#a9acb1', line: '#d3d5d9', hair: '#e6e7ea', soft: '#f5f5f6',
-    grey: '#d9dbe0', grey2: '#d6d8dc', grey3: '#8d9097', red: '#ee0000', redD: '#d92b25', tape: '#f6f1df', tapeL: '#bdb596', left: '#ededee',
+    grey: '#d9dbe0', grey2: '#d6d8dc', grey3: '#8d9097', red: '#ee0000', redD: '#d92b25', up: '#3447b8', dn: '#d92b25', tape: '#f6f1df', tapeL: '#bdb596', left: '#ededee',
     generic: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac']
   };
 
@@ -635,7 +619,7 @@
   function tipNodes(head, rows, sub) {
     return [h('div', { class: 'tip-h', text: glue(head) }), sub ? h('div', { class: 'tip-s', text: glue(sub) }) : null].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' },
       r.key ? h('i', { class: r.kind || null, style: { '--c': r.key } }) : null,
-      h('b', null, glue(r.value)), r.label ? h('span', { class: r.tone || null, text: glue(r.label) }) : null)));
+      h('b', { class: r.vt || null }, glue(r.value)), r.label ? h('span', { class: r.tone || null, text: glue(r.label) }) : null)));
   }
   function placeTip(host, nodes, ax, ayTop, ayBottom) {
     const tip = $(':scope > .tip', host);
@@ -737,8 +721,9 @@
     // 표 1: 기간한정 품목
     const all = ds.flatMap(d => X(d).offers.map(o => ({ ...o, d, perf: o.sold / o.plan - 1, up: o.sold / o.normal, wk: o.left / o.sold }))).sort((a, b) => b.sold - a.sold);
     const worst = all.reduce((a, b) => (b.perf < a.perf ? b : a));
-    let offers = all;
-    if (v === 'ALL') { offers = all.slice(0, 7); offers.push(offers.includes(worst) ? all[7] : worst); }
+    const offers = all, actK = o => o.wk < 1 ? 0 : Math.round(o.perf * 100) < 0 ? 1 : 2;
+    const ranked = all.slice().sort((a, b) => actK(a) - actK(b) || (actK(a) === 0 ? a.wk - b.wk : actK(a) === 1 ? a.perf - b.perf : b.sold - a.sold));
+    const rows = v === 'ALL' ? ranked.filter(o => actK(o) < 2) : ranked, lowStock = all.reduce((a, b) => (b.wk < a.wk ? b : a));
     // 그림 5: 시즌 소진율
     const season = LIDS.map(id => {
       const wk = range(10).map(w => S(x => x.season[id].wk[w])), buy = S(x => x.season[id].buy);
@@ -747,7 +732,7 @@
     });
     const ahead = season.reduce((a, b) => (b.d10 > a.d10 ? b : a)), behind = season.reduce((a, b) => (b.d10 < a.d10 ? b : a));
     return (FC[v] = { v, ds, sales, salesLy, salesPlan, cust, custLy, custPlan, avg, avgLy, avgPlan, lines, pieces, piecesPlan, piecesLy, short, colors, fjSold, fjLeft, outs,
-      sizes, sizeAdult: v === 'ALL', srows, hot, ladder, top2, top2Share, offers, nOffers: all.length, nBeat: all.filter(o => Math.round(o.perf * 100) >= 0).length, worst, season, ahead, behind });
+      sizes, sizeAdult: v === 'ALL', srows, hot, ladder, top2, top2Share, offers, rows, low: lowStock, nRe: all.filter(o => actK(o) === 0).length, nEnd: all.filter(o => actK(o) === 1).length, nKeep: all.filter(o => actK(o) === 2).length, nOffers: all.length, nBeat: all.filter(o => Math.round(o.perf * 100) >= 0).length, worst, season, ahead, behind });
   }
 
   /* ================= 문구 ================= */
@@ -803,23 +788,23 @@
       },
       s2: '기간한정 품목',
       f5: {
-        n: '그림 5',
-        title: F => F.nBeat === F.nOffers ? `기간한정 ${F.nOffers}개 품목이 모두 계획을 넘었습니다` : `기간한정 ${F.nOffers}개 품목 가운데 ${F.nBeat}개가 계획을 넘었고, ${jo(prodOf(F.worst.p).ko, '은')} ${Math.round(-F.worst.perf * 100)}% 모자랐습니다`,
-        sub: '12월 12일까지의 기간한정 품목 · 가장 많이 팔린 품목과 가장 부진한 품목은 일~토 누적 판매와 계획',
+        n: '그림 5', tn: '표 1',
+        title: F => `기간한정 ${F.nOffers}개 품목 가운데 ${F.nRe}개는 재주문, ${F.nEnd}개는 종료, ${F.nKeep}개는 연장합니다`,
+        sub: '가로는 계획 대비 판매, 세로는 남은 재고, 원 크기는 판매량',
+        kRe: '재주문: 재고 1주 미만', kEnd: '종료: 계획 미달', kKeep: '12/19까지 연장',
+        q: { re: '재주문', end: '종료', keep: '연장' }, plan: '계획', wk1: '1주',
+        tTitle: F => `${F.v === 'ALL' ? deptOf(F.low.d).ko + ' ' : ''}${prodOf(F.low.p).ko}의 재고가 ${wks(F.low.wk)}로 가장 적습니다`,
+        tSub: F => F.v === 'ALL' ? `결정이 필요한 ${F.rows.length}개 품목 · 나머지 ${F.nKeep}개는 12/19까지 연장` : `기간한정 ${F.rows.length}개 품목 · 결정이 필요한 품목부터`,
         cols: ['품목', '가격', '판매 · 계획', '계획 대비', '재고', '다음 주'],
-        kUp: '누적 판매, 계획 이상', kDown: '누적 판매, 계획 미만', kPlan: '누적 계획', kOut: '품절 색', planW: '계획',
-        days: ['일', '월', '화', '수', '목', '금', '토'], dayL: ['12/6 일', '12/7 월', '12/8 화', '12/9 수', '12/10 목', '12/11 금', '12/12 토'],
         sold: '판매', until: '12/12까지',
-        m: (a, b) => ['계획 대비 ', a, ' · 평소 주의 ', b],
-        stock: w => ['재고 ', w],
         act: { re: '재주문', end: '기간한정 종료', keep: '12/19까지 연장' },
-        note: F => '재고 = 남은 수량 ÷ 이번 주 판매량. 1주 미만이면 재주문, 계획 미달이면 기간한정 종료.' + (F.v === 'ALL' ? ' 24개 품목 가운데 많이 팔린 일곱과 가장 부진한 하나.' : ''),
-        tip: { plan: '계획', norm: '평소 주', left: '남은 재고', outs: '품절 색', day: '이날 판매', dplan: '이날 계획' },
-        sr: ['품목', '가격', '판매', '계획', '계획 대비', '재고', '다음 주'], srCap: '그림 5를 표로: 기간한정 품목'
+        note: '재고 = 남은 수량 ÷ 이번 주 판매량. 판매 막대의 세로 눈금이 계획.',
+        tip: { plan: '계획', vs: '계획 대비', norm: '평소 주', left: '남은 재고' },
+        sr: ['품목', '가격', '판매', '계획', '계획 대비', '재고', '다음 주'], srCap: '그림 5와 표 1을 표로: 기간한정 품목'
       },
       build: {
         t: '만드는 법',
-        p: 'DASHBOARD.md에는 옷걸이 레일, 줄무늬 원단, 사이즈 가이드 줄자, 상품 목록 칸을 그리는 법, 내린 값에만 쓰는 빨강, .90으로 끝나는 가격과 숫자 표기가 적혀 있습니다. 이 명세를 읽은 에이전트가 그림 2를 이렇게 그립니다.',
+        p: 'DASHBOARD.md에는 옷걸이 레일, 줄무늬 원단, 사이즈 가이드 줄자, 다음 주 결정 지도를 그리는 법, 내린 값에만 쓰는 빨강, .90으로 끝나는 가격과 숫자 표기가 적혀 있습니다. 이 명세를 읽은 에이전트가 그림 2를 이렇게 그립니다.',
         spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
         steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '보고서와 질문을 적으면 에이전트가 명세대로 카드를 짭니다.'], ['명세로 점검하기', '그림 아래 점검 목록이 DASHBOARD.md에서 나옵니다.']],
         pkg: '받는 것', pkgSub: '',
@@ -889,23 +874,23 @@
       },
       s2: 'Limited-time offers',
       f5: {
-        n: 'FIGURE 5',
-        title: F => F.nBeat === F.nOffers ? `All ${NUMW[F.nOffers] || F.nOffers} limited offers beat plan` : `${F.nBeat} of ${F.nOffers} limited offers beat plan; the ${low(prodOf(F.worst.p).en)} sold ${Math.round(-F.worst.perf * 100)}% under`,
-        sub: 'Limited offers through Dec 12 · the best seller and the weakest offer show pieces sold so far against plan, Sun–Sat',
+        n: 'FIGURE 5', tn: 'TABLE 1',
+        title: F => `Of ${F.nOffers} limited offers, reorder ${F.nRe}, end ${F.nEnd} and extend ${F.nKeep}`,
+        sub: 'Across is sales vs plan, up is weeks of stock left, circle size is pieces sold',
+        kRe: 'Reorder: under a week of stock', kEnd: 'End: under plan', kKeep: 'Extend to 12/19',
+        q: { re: 'REORDER', end: 'END OFFER', keep: 'EXTEND' }, plan: 'Plan', wk1: '1 wk',
+        tTitle: F => `${F.v === 'ALL' ? { W: 'Women’s', M: 'Men’s', K: 'Kids’', B: 'Baby' }[F.low.d] + ' ' + low(prodOf(F.low.p).en) : 'The ' + low(prodOf(F.low.p).en)} has ${wks(F.low.wk)} of stock left, the least of any offer`,
+        tSub: F => F.v === 'ALL' ? `The ${F.rows.length} offers that need a call · the other ${F.nKeep} extend to 12/19` : `All ${F.rows.length} limited offers, calls first`,
         cols: ['Item', 'Price', 'Sold · plan', 'vs plan', 'Stock', 'Next week'],
-        kUp: 'Sold so far, at or above plan', kDown: 'Sold so far, below plan', kPlan: 'Plan so far', kOut: 'Sold-out color', planW: 'plan',
-        days: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], dayL: ['Sun, Dec 6', 'Mon, Dec 7', 'Tue, Dec 8', 'Wed, Dec 9', 'Thu, Dec 10', 'Fri, Dec 11', 'Sat, Dec 12'],
         sold: 'sold', until: 'until 12/12',
-        m: (a, b) => [a, ' vs plan · ', b, ' a normal week'],
-        stock: w => [w, ' of stock'],
         act: { re: 'Reorder', end: 'End offer', keep: 'Extend to 12/19' },
-        note: F => 'Stock is pieces on hand divided by this week’s pieces. Under one week: reorder. Under plan: end the offer.' + (F.v === 'ALL' ? ' Seven best sellers and the weakest of 24 offers.' : ''),
-        tip: { plan: 'plan', norm: 'in a normal week', left: 'left', outs: 'Sold out', day: 'sold that day', dplan: 'plan that day' },
-        sr: ['Item', 'Price', 'Sold', 'Plan', 'vs plan', 'Stock', 'Next week'], srCap: 'Figure 5 as a table: limited offers'
+        note: 'Stock is pieces on hand divided by this week’s pieces. The tick on each bar is the plan.',
+        tip: { plan: 'plan', vs: 'vs plan', norm: 'in a normal week', left: 'left' },
+        sr: ['Item', 'Price', 'Sold', 'Plan', 'vs plan', 'Stock', 'Next week'], srCap: 'Figure 5 and Table 1 as a table: limited offers'
       },
       build: {
         t: 'How it’s built',
-        p: 'DASHBOARD.md writes down how to draw the rail, the striped cloth, the size guide tape and the product tiles, the red kept for marked-down prices, the .90 price endings and how numbers are written. An agent that reads it draws Figure 2 like this.',
+        p: 'DASHBOARD.md writes down how to draw the rail, the striped cloth, the size guide tape and the next-week call chart, the red kept for marked-down prices, the .90 price endings and how numbers are written. An agent that reads it draws Figure 2 like this.',
         spec: 'Read DASHBOARD.md', cta: 'Commission one for your company',
         steps: [['Add the package', 'One command puts DASHBOARD.md and the skill in your project.'], ['Ask in plain words', 'Describe the report and its questions; the agent builds the cards from the spec.'], ['Check against the spec', 'The checklist under the figure comes from DASHBOARD.md.']],
         pkg: 'What’s in the box', pkgSub: '',
@@ -936,6 +921,7 @@
     else if (kind === 'area') s.append(sv('rect', { x: 1, y: 3, width: 16, height: 8, fill: C.grey2 }), sv('line', { x1: 1, x2: 17, y1: 3, y2: 3, stroke: C.ink, 'stroke-width': 2 }));
     else if (kind === 'tip') { s.setAttribute('width', 8); s.setAttribute('viewBox', '0 0 8 12'); s.append(sv('rect', { x: 2.5, y: 0, width: 3, height: 12, fill: a })); }
     else if (kind === 'tri') { s.setAttribute('width', 10); s.setAttribute('viewBox', '0 0 10 12'); s.append(sv('path', { d: 'M1 10h8L5 4z', fill: a })); }
+    else if (kind === 'dot') { s.setAttribute('width', 14); s.setAttribute('viewBox', '0 0 14 12'); s.append(sv('circle', { cx: 7, cy: 6, r: 5.5, fill: a })); }
     else if (kind === 'none') { s.setAttribute('width', 0); }
     else if (kind === 'out') { s.setAttribute('width', 14); s.setAttribute('viewBox', '0 0 14 14'); s.setAttribute('height', 14); s.append(sv('circle', { cx: 7, cy: 7, r: 6.5, fill: '#fff', stroke: C.off }), sv('line', { x1: 2.5, y1: 11.5, x2: 11.5, y2: 2.5, stroke: C.red, 'stroke-width': 1.5 })); }
     return s;
@@ -947,7 +933,7 @@
   const lum = hex => { const n = parseInt(hex.slice(1), 16), f = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
   const T11 = { 'font-size': 11, 'font-weight': 500, fill: C.mute };
 
-  /* ================= 첫 화면: 결과 문장과 KPI 셋 =================
+  /* ================= 첫 화면: 결과 문장과 KPI 넷 =================
      KPI는 매장 가격 표기처럼 큰 숫자에 작은 통화 기호와 위첨자 소수. 지난해 대비와 계획 대비를 옆에 둔다 */
   function renderHead() {
     const t = L(), F = facts(), ko = KO();
@@ -959,7 +945,7 @@
       { k: 'pcs', v: F.pieces, ly: F.piecesLy, pl: F.piecesPlan, txt: pcsL, big: ko ? [null, trim(NF(1).format(F.pieces / 100)), null, '만 장'] : [null, trim(NF(2).format(F.pieces / 10000)), null, 'M'] },
       { k: 'avg', v: F.avg, ly: F.avgLy, pl: F.avgPlan, txt: price, big: ko ? [null, dec(F.avg)[0], '.' + dec(F.avg)[1], '달러'] : ['$', dec(F.avg)[0], '.' + dec(F.avg)[1], null] }
     ];
-    const tone = r => Math.round(r * 1000) < 0 ? 'bad' : null;
+    const tone = r => Math.round(r * 1000) < 0 ? 'bad' : 'good';
     $('#kpis').replaceChildren(...K.map(d => {
       const a = d.v / d.ly - 1, b = d.v / d.pl - 1;
       return h('div', { class: 'kp', role: 'group', 'aria-label': t.tape.aria(t.tape[d.k], d.txt(d.v), chg(a), chg(b)).replace(/[▲]/g, '+').replace(/[▼]/g, '−') },
@@ -996,7 +982,7 @@
       svg.append(sv('rect', { x: x - 4, y: B0, width: bw + 8, height: len(l.plan), fill: 'none', stroke: C.ink, 'stroke-width': bad ? 1.6 : 1.2, 'stroke-dasharray': '4 3' }));
       const yb = B0 + Math.max(len(l.v), len(l.plan)) + 21;
       svg.append(sv('text', { x: cx, y: yb, 'text-anchor': 'middle', 'font-size': cw < 80 ? 16 : 19, 'font-weight': 700, fill: C.ink, text: pcs(l.v) }));
-      svg.append(sv('text', { x: cx, y: yb + 16, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': bad ? 700 : 500, fill: bad ? C.ink : C.mute, text: chg0(l.perf) }));
+      svg.append(sv('text', { x: cx, y: yb + 16, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: bad ? C.dn : C.up, text: chg0(l.perf) }));
       items.push({ l, x0: cw * c, y0: r * rowH, w: cw, h: rowH, cx, yb });
     });
     plot.replaceChildren(svg);
@@ -1004,7 +990,7 @@
     const show = i => {
       const it = items[i], l = it.l, o = pOff();
       hl.setAttribute('x', it.x0 + 2); hl.setAttribute('y', it.y0 + topPad + 4); hl.setAttribute('width', it.w - 4); hl.setAttribute('height', it.h - topPad - 4); hl.setAttribute('opacity', .45);
-      const rows = [{ key: i < 2 ? C.ink : C.grey2, kind: 'sq', value: pcsL(l.v), label: t.sold }, { value: pcsL(l.plan), label: t.plan }, { value: chg0(l.perf), label: t.vs, tone: Math.round(l.perf * 100) < 0 ? 'bad' : null }, { value: pct(l.v / F.pieces), label: t.share }];
+      const rows = [{ key: i < 2 ? C.ink : C.grey2, kind: 'sq', value: pcsL(l.v), label: t.sold }, { value: pcsL(l.plan), label: t.plan }, { value: chg0(l.perf), label: t.vs, vt: Math.round(l.perf * 100) < 0 ? 'dn' : 'up' }, { value: pct(l.v / F.pieces), label: t.share }];
       placeTip(host, tipNodes(ln(l.id), rows), o.x + it.cx, o.y + it.y0 + topPad + 30, o.y + it.yb);
     };
     F1.say = i => sayRows(ln(items[i].l.id), [{ value: pcsL(items[i].l.v), label: t.sold }, { value: chg0(items[i].l.perf).replace('▼', '−').replace('▲', '+'), label: t.vs }]);
@@ -1174,78 +1160,105 @@
     $('#f4Sr').replaceChildren(srTable(t.srCap, t.sr, rows.map(r => [price(r.p), pcsL(r.v), pcsL(r.n), r.o ? t.yes : t.no])));
   }
 
-  /* ================= 그림 5: 상품 목록. uniqlo.com 목록 칸의 해부를 그대로 쓰고, 사진 자리에는 누적 판매를 그린다 =================
-     칸: 누적 판매 면(계획 이상은 먹, 미만은 회색)과 누적 계획 선 → 색 칩(품절은 빨간 사선) → 부문 · 사이즈 → 이름 → 빨간 기간한정가격과 취소선 정가
-     → 평점 자리에 계획 대비 · 평소 주 대비 → 재고와 다음 주에 할 일 */
-  const F5 = { i: 0 };
+  /* ================= 그림 5: 다음 주 결정 지도. 품목마다 원 하나: 가로 계획 대비, 세로 남은 재고(로그), 크기 판매량 =================
+     계획선(0%)과 재고 1주 선이 판을 셋으로 나눈다: 재주문(먹) · 종료(데이터 빨강) · 연장(회색). 바탕은 칠하지 않고 모퉁이에 수와 이름만.
+     표 1: 결정이 필요한 품목부터. uniqlo.com 목록 칸의 글 순서(부문 · 사이즈 → 이름 → 빨간 기간한정가격과 취소선 정가)를 한 줄로 */
+  const F5 = { i: 0 }, T1 = { i: 0 };
   const priceNode = p => { const [a, b] = NF(2).format(p).split('.'); return KO() ? h('b', null, a, h('sup', { text: '.' + b }), h('sup', { style: { fontFamily: 'var(--font)', fontWeight: 600 }, text: '달러' })) : h('b', null, h('sup', { text: '$' }), a, h('sup', { text: '.' + b })); };
   const actOf = o => o.wk < 1 ? ['re', 1] : Math.round(o.perf * 100) < 0 ? ['end', 1] : ['keep', 0];
-  function drawTile(el, o, animate, n) {
-    // 누적 판매(면)와 누적 계획(선). 막대 + 박음질 계획선은 그림 1 · 3에 맡기고 여기서는 쓰지 않는다
-    const t = L().f5, W = Math.max(160, Math.round(el.clientWidth)), H = Math.round(el.clientHeight) || 178;
-    const pad = 14, T0 = 56, B = H - 26, cs = [0], cp = [0];
-    o.days.forEach((v, k) => { cs.push(cs[k] + v); cp.push(cp[k] + o.dplan[k]); });
-    const mx = Math.max(cs[7], cp[7]) * 1.06, Y = v => B - v / mx * (B - T0), cw = (W - pad * 2) / 7, X = k => pad + cw * k, ahead = cs[7] >= cp[7];
-    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
-    const hd = sv('text', { x: pad, y: 34, 'font-size': 26, 'font-weight': 700, fill: C.ink }, pcs(o.sold));
-    hd.append(sv('tspan', { dx: 6, 'font-size': 12.5, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.sold }));
-    svg.append(hd);
-    svg.append(sv('text', { x: W - pad, y: 34, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.mute, class: 'kt', text: `${t.planW} ${pcs(o.plan)}` }));
-    const pts = cs.map((v, k) => `${X(k).toFixed(1)} ${Y(v).toFixed(1)}`);
-    svg.append(sv('path', { d: `M${X(0)} ${B}L${pts.join('L')}L${X(7)} ${B}Z`, fill: ahead ? C.ink : C.grey3, class: anim(animate) ? 'grow y' : null, style: anim(animate) ? { animationDelay: `${n * .08}s` } : null }));
-    const pl = 'M' + cp.map((v, k) => `${X(k).toFixed(1)} ${Y(v).toFixed(1)}`).join('L');
-    svg.append(sv('path', { d: pl, fill: 'none', stroke: '#fff', 'stroke-width': 4.5, 'stroke-linejoin': 'round' }));
-    svg.append(sv('path', { d: pl, fill: 'none', stroke: C.ink, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }));
-    svg.append(sv('circle', { cx: X(7), cy: Y(cp[7]), r: 3.5, fill: C.ink, stroke: '#fff', 'stroke-width': 1.5 }));
-    o.days.forEach((v, k) => svg.append(sv('text', { x: X(k) + cw / 2, y: H - 9, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: C.mute, class: 'kt', text: t.days[k] })));
-    svg.append(sv('line', { x1: pad, x2: W - pad, y1: B, y2: B, stroke: C.ink, 'stroke-width': 1 }));
-    el.replaceChildren(svg);
-    el._w = Math.round(el.clientWidth);
-  }
+  const actCol = k => k === 're' ? C.ink : k === 'end' ? C.dn : C.grey2;
+  const offerTip = (t, o) => [
+    { key: actCol(actOf(o)[0]), kind: 'dot', value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` },
+    { value: chg0(o.perf), label: t.tip.vs, vt: Math.round(o.perf * 100) < 0 ? 'dn' : 'up' },
+    { value: pcsL(o.normal), label: t.tip.norm },
+    { value: `${pcsL(o.left)} · ${wks(o.wk)}`, label: t.tip.left },
+    { value: t.act[actOf(o)[0]], label: '' }];
+  const offerSub = (t, o) => `${deptOf(o.d).tab}, ${deptOf(o.d).range.replace('-', '–')} · ${price(o.price)} · ${t.until}`;
   function renderF5(animate) {
-    const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), grid = $('#pgrid'), offers = F.offers;
+    const F = facts(), t = L().f5, ko = KO(), host = $('#f5'), plot = $('#f5Plot'), all = F.offers;
     $('#f5T').textContent = glue(t.title(F));
     $('#f5S').textContent = t.sub;
-    $('#f5N').textContent = glue(t.note(F));
-    keys('#f5K', [['sq', C.ink, t.kUp], ['sq', C.grey3, t.kDown], ['line', C.ink, t.kPlan], ['out', null, t.kOut]]);
-    // 큰 칸 둘: 가장 많이 팔린 품목과 가장 부진한 품목. 나머지는 목록 줄
-    const heroes = [offers[0], offers.includes(F.worst) && F.worst !== offers[0] ? F.worst : offers[1]], rest = offers.filter(o => !heroes.includes(o));
-    const sw = o => h('ul', { class: 'pt-sw', 'aria-hidden': 'true' }, o.cols.slice().sort((x, y) => (x[1] ? 1 : 0) - (y[1] ? 1 : 0)).map(([ci, left]) => h('li', { class: left ? null : 'out', style: { '--c': DATA.colors[ci].hex } })));
-    const sayOf = o => `${deptOf(o.d).tab} ${nm(prodOf(o.p))}: ${price(o.price)}, ${pcsL(o.sold)}, ${chg0(o.perf).replace('▼', '−').replace('▲', '+')}, ${t.act[actOf(o)[0]]}`;
-    const tiles = heroes.map(o => {
-      const d = deptOf(o.d), pr = prodOf(o.p), bad = Math.round(o.perf * 100) < 0, [ak, ab] = actOf(o);
-      const m = t.m(h('b', { class: bad ? 'bad' : null, text: chg0(o.perf) }), h('b', { text: KO() ? NF(1).format(o.up) + '배' : NF(1).format(o.up) + '×' }));
-      return h('div', { class: 'pt', 'data-say': sayOf(o) },
-        h('div', { class: 'pt-img' }), sw(o),
-        h('p', { class: 'pt-t', text: `${d.tab}, ${d.range.replace('-', '–')}` }),
-        h('p', { class: 'pt-n', text: nm(pr) }),
-        h('p', { class: 'pt-p' }, priceNode(o.price), h('s', { text: price(o.was) }), h('span', { class: 'pt-u', text: t.until })),
-        h('p', { class: 'pt-m' }, ...m),
-        h('p', { class: 'pt-a' }, h('span', null, ...t.stock(h('b', { class: o.wk < 1 ? 'bad' : null, text: wks(o.wk) }))), h('em', { class: 'pt-act' + (ab ? ' on' : ''), text: t.act[ak] })));
+    keys('#f5K', [['dot', C.ink, t.kRe], ['dot', C.dn, t.kEnd], ['dot', C.grey2, t.kKeep]]);
+    const { W, H } = box(plot); mark(plot);
+    const L0 = 46, R0 = 10, T0 = 10, B0 = 30, PW = W - L0 - R0, PH = H - T0 - B0;
+    const xs = all.map(o => o.perf), x0 = Math.min(-.3, Math.floor((Math.min(...xs) - .06) * 10) / 10), x1 = Math.max(.3, Math.ceil((Math.max(...xs) + .06) * 10) / 10);
+    const y0 = Math.log10(.05), y1 = Math.log10(15), X = v => L0 + (v - x0) / (x1 - x0) * PW, Y = w => T0 + (1 - (Math.log10(Math.max(.05, w)) - y0) / (y1 - y0)) * PH;
+    const mxS = Math.max(...all.map(o => o.sold)), Rm = Math.max(12, Math.min(26, W / 22)), R = o => Math.max(4, Math.sqrt(o.sold / mxS) * Rm);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': glue(t.title(F)).replace(/⁠/g, '') });
+    // 눈금: 재고(로그)와 계획 대비
+    [.1, .2, .5, 1, 2, 5, 10].forEach(w => {
+      const y = Y(w), one = w === 1;
+      svg.append(sv('line', { x1: L0, x2: W - R0, y1: y, y2: y, stroke: one ? C.ink : C.hair, 'stroke-width': one ? 1.2 : 1 }));
+      svg.append(sv('text', { x: L0 - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': one ? 700 : 500, fill: one ? C.ink : C.mute, text: one ? t.wk1 : trim(String(w)) }));
     });
-    const mx = Math.max(...rest.map(o => Math.max(o.sold, o.plan)));
-    const list = h('div', { class: 'pl' },
+    for (let v = Math.ceil(x0 * 10) / 10; v <= x1 + 1e-9; v = Math.round((v + .1) * 10) / 10) {
+      const x = X(v), zero = Math.abs(v) < 1e-9;
+      if (PW < 440 && !zero && Math.round(v * 10) % 2) continue;
+      if (zero) svg.append(sv('line', { x1: x, x2: x, y1: T0, y2: T0 + PH, stroke: C.ink, 'stroke-width': 1.2 }));
+      svg.append(sv('text', { x, y: H - 10, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': zero ? 700 : 500, fill: zero ? C.ink : C.mute, text: zero ? t.plan : (v > 0 ? '+' : '−') + Math.round(Math.abs(v) * 100) + '%' }));
+    }
+    svg.append(sv('line', { x1: L0, x2: W - R0, y1: T0 + PH, y2: T0 + PH, stroke: C.ink, 'stroke-width': 1 }));
+    // 모퉁이: 결정마다 수와 이름(바탕은 칠하지 않는다)
+    const corner = (x, y, anchor, n, label, col) => {
+      const g = sv('text', { x, y, 'text-anchor': anchor, fill: col });
+      g.append(sv('tspan', { 'font-size': 30, 'font-weight': 700, text: n }), sv('tspan', { dx: 7, 'font-size': 12, 'font-weight': 700, 'letter-spacing': ko ? null : '.08em', class: 'kt', text: label }));
+      svg.append(g);
+    };
+    corner(W - R0 - 4, T0 + 32, 'end', F.nKeep, t.q.keep, C.mute);
+    corner(W - R0 - 4, T0 + PH - 10, 'end', F.nRe, t.q.re, C.ink);
+    corner(L0 + 8, T0 + PH - 10, 'start', F.nEnd, t.q.end, C.dn);
+    // 원: 큰 것부터 그려 작은 것이 위에 오게
+    const pts = all.map((o, k) => ({ o, k, x: X(o.perf), y: Y(o.wk), r: R(o), a: actOf(o)[0] }));
+    const g = sv('g');
+    pts.slice().sort((a, b) => b.r - a.r).forEach((q, n) => g.append(sv('circle', { cx: q.x, cy: q.y, r: q.r, fill: actCol(q.a), stroke: '#fff', 'stroke-width': 1.5, class: anim(animate) ? 'pop' : null, style: anim(animate) ? { animationDelay: `${n * .02}s` } : null })));
+    svg.append(g);
+    // 주석 하나: 재주문 품목 이름(모두 같은 품목이면 한 번)
+    const re = pts.filter(q => q.a === 're');
+    if (re.length) {
+      const names = [...new Set(re.map(q => q.o.p))], top = Math.min(...re.map(q => q.y - q.r)), cx = (Math.min(...re.map(q => q.x - q.r)) + Math.max(...re.map(q => q.x + q.r))) / 2;
+      const txt = names.length === 1 ? nm(prodOf(names[0])) + (re.length > 1 && W >= 520 ? (ko ? ` · ${re.length}개 부문` : ` · ${re.length} departments`) : '') : (ko ? `${re.length}개 품목` : `${re.length} offers`);
+      const tx = sv('text', { x: cx, y: top - 9, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: C.ink, text: txt });
+      svg.append(tx);
+      // 오른쪽 끝을 넘으면 끝에 맞춘다
+      const est = txt.length * (ko ? 11 : 6.6);
+      if (cx + est / 2 > W - R0) { tx.setAttribute('x', W - R0); tx.setAttribute('text-anchor', 'end'); }
+    }
+    const ring = sv('circle', { r: 0, fill: 'none', stroke: C.ink, 'stroke-width': 2, opacity: 0 });
+    svg.append(ring);
+    plot.replaceChildren(svg);
+    const show = i => {
+      const q = pts[i], o = offsetIn(host, plot);
+      ring.setAttribute('cx', q.x); ring.setAttribute('cy', q.y); ring.setAttribute('r', q.r + 3); ring.setAttribute('opacity', 1);
+      placeTip(host, tipNodes(`${F.v === 'ALL' ? deptOf(q.o.d).tab + ' ' : ''}${nm(prodOf(q.o.p))}`, offerTip(t, q.o), offerSub(t, q.o)), o.x + q.x, o.y + q.y - q.r, o.y + q.y + q.r);
+    };
+    F5.say = i => sayRows(`${deptOf(all[i].d).tab} ${nm(prodOf(all[i].p))}`, offerTip(t, all[i]).map(r => ({ ...r, value: String(r.value).replace('▼', '−').replace('▲', '+') })));
+    wireItems(host, plot, pts.length, F5, (px, py) => { let b = -1, bd = 1e9; pts.forEach((q, k) => { const d = Math.hypot(q.x - px, q.y - py) - q.r; if (d < bd) { bd = d; b = k; } }); return bd < 24 ? b : -1; }, show, () => ring.setAttribute('opacity', 0));
+    $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, all.map(o => [`${deptOf(o.d).tab} ${nm(prodOf(o.p))}`, price(o.price), pcsL(o.sold), pcsL(o.plan), chg0(o.perf).replace('▼', '−').replace('▲', '+'), wks(o.wk), t.act[actOf(o)[0]]])));
+    renderT1(F, t);
+  }
+  function renderT1(F, t) {
+    const host = $('#t1'), list = $('#t1List'), rows = F.rows;
+    $('#t1T').textContent = glue(t.tTitle(F));
+    $('#t1S').textContent = glue(t.tSub(F));
+    $('#t1N').textContent = glue(t.note);
+    const mx = Math.max(...rows.map(o => Math.max(o.sold, o.plan)));
+    const sayOf = o => `${deptOf(o.d).tab} ${nm(prodOf(o.p))}: ${price(o.price)}, ${pcsL(o.sold)}, ${chg0(o.perf).replace('▼', '−').replace('▲', '+')}, ${wks(o.wk)}, ${t.act[actOf(o)[0]]}`;
+    list.replaceChildren(
       h('div', { class: 'pl-h', 'aria-hidden': 'true' }, t.cols.map((c, i) => h('span', { class: ['', '', 'c-u', '', 'c-w', ''][i] || null, text: c }))),
-      rest.map(o => {
+      ...rows.map(o => {
         const d = deptOf(o.d), bad = Math.round(o.perf * 100) < 0, [ak, ab] = actOf(o);
         return h('div', { class: 'pl-r', 'data-say': sayOf(o) },
-          h('div', { class: 'pl-i' }, h('span', { class: 'pt-t', text: `${d.tab}, ${d.range.replace('-', '–')}` }), h('span', { class: 'pl-n', text: nm(prodOf(o.p)) }), sw(o)),
+          h('div', { class: 'pl-i' }, h('span', { class: 'pt-t', text: `${d.tab}, ${d.range.replace('-', '–')}` }), h('span', { class: 'pl-n', text: nm(prodOf(o.p)) })),
           h('div', { class: 'pl-p' }, priceNode(o.price), h('s', { text: price(o.was) })),
           h('div', { class: 'pl-u' }, h('b', { text: pcs(o.sold) }), h('span', { class: 'ub' }, h('i', { style: { width: (o.sold / mx * 100).toFixed(1) + '%' } }), h('em', { style: { left: (o.plan / mx * 100).toFixed(1) + '%' } }))),
-          h('div', { class: 'pl-v' + (bad ? ' bad' : ''), text: chg0(o.perf) }),
+          h('div', { class: 'pl-v ' + (bad ? 'bad' : 'good'), text: chg0(o.perf) }),
           h('div', { class: 'pl-w' + (o.wk < 1 ? ' bad' : ''), text: wks(o.wk) }),
           h('div', { class: 'pl-a' }, h('em', { class: 'pt-act' + (ab ? ' on' : ''), text: t.act[ak] })));
       }));
-    grid.replaceChildren(...tiles, list);
-    tiles.forEach((el, i) => drawTile($('.pt-img', el), heroes[i], animate, i));
-    grid._w = Math.round(grid.clientWidth);
-    const order = heroes.concat(rest);
-    wireRows(host, grid, '.pt, .pl-r', F5, (i, el) => {
-      const o = order[i], r = offsetIn(host, el.classList.contains('pt') ? $('.pt-img', el) : el), outs = o.cols.filter(c => !c[1]).map(c => `${DATA.colors[c[0]].no} ${colName(DATA.colors[c[0]])}`);
-      const best = o.days.indexOf(Math.max(...o.days));
-      placeTip(host, tipNodes(nm(prodOf(o.p)), [{ value: pcsL(o.sold), label: `${t.tip.plan} ${pcs(o.plan)}` }, { value: pcsL(o.normal), label: t.tip.norm }, { value: pcsL(o.left), label: t.tip.left }, { value: pcs(o.days[best]), label: `${t.dayL[best]} · ${t.tip.day}` }, outs.length ? { value: outs.join(', '), label: t.tip.outs, tone: 'out' } : null], `${deptOf(o.d).tab}, ${deptOf(o.d).range} · ${price(o.price)} · ${t.until}`), r.x + r.w / 2, r.y, r.y + r.h);
+    wireRows(host, list, '.pl-r', T1, (i, el) => {
+      const o = rows[i], r = offsetIn(host, el);
+      placeTip(host, tipNodes(nm(prodOf(o.p)), offerTip(t, o), offerSub(t, o)), r.x + r.w / 2, r.y, r.y + r.h);
     });
-    $('#f5Sr').replaceChildren(srTable(t.srCap, t.sr, order.map(o => [`${deptOf(o.d).tab} ${nm(prodOf(o.p))}`, price(o.price), pcsL(o.sold), pcsL(o.plan), chg0(o.perf).replace('▼', '−').replace('▲', '+'), wks(o.wk), t.act[actOf(o)[0]]])));
   }
 
   /* ================= 만드는 법: 그림 2를 다시 그린다 ================= */
@@ -1302,23 +1315,23 @@
     };
     const J = {
       prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '12월 6~12일 겨울 세일 주간 보고 대시보드를 만들어 줘. 매출과 품목군, 기간한정 품목이 어떻게 팔렸는지 보는 보고서야.'], [0, ''],
-        [0, '첫 화면: 결과를 말하는 머리 문장, 가격처럼 세운 KPI 셋(매출 · 객수 · 객단가, 지난해와 계획 대비), 그림 1 품목군별 판매량을 옷걸이 레일로. 그 아래 그림 2 플리스 재킷의 색상별 판매량과 남은 재고를 줄무늬로.'], [0, ''],
-        [0, '01 사이즈와 가격: 그림 3 사이즈 가이드 줄자 위의 판매 비중 대 들여온 비중, 그림 4 가격대별 판매량.'], [0, '02 기간한정 품목: 그림 5 가장 많이 팔린 품목과 가장 부진한 품목의 누적 판매 대 계획, 나머지는 목록 줄(가격, 재고, 다음 주에 할 일).'], [0, ''],
+        [0, '첫 화면: 결과를 말하는 머리 문장, 가격처럼 세운 KPI 넷(매출 · 객수 · 판매 수량 · 객단가, 지난해와 계획 대비), 그림 1 품목군별 판매량을 옷걸이 레일로. 그 아래 그림 2 플리스 재킷의 색상별 판매량과 남은 재고를 줄무늬로.'], [0, ''],
+        [0, '01 사이즈와 가격: 그림 3 사이즈 가이드 줄자 위의 판매 비중 대 들여온 비중, 그림 4 가격대별 판매량.'], [0, '02 기간한정 품목: 그림 5 계획 대비와 남은 재고로 놓은 품목별 원, 표 1 다음 주에 결정이 필요한 품목.'], [0, ''],
         [0, '위에 부문 탭(전체 · WOMEN · MEN · KIDS · BABY)을 두고 모든 카드에 적용해 줘. 그림 2의 데이터는 colors.csv야.']]
         : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our winter sale week report for December 6–12: how sales, the product lines and the limited offers did.'], [0, ''],
-        [0, 'First screen: a headline that states the result, three KPIs set like price tags (net sales, customers, average purchase, against last year and plan), and Figure 1: pieces sold by line on a rail. Below, Figure 2: the fleece jacket’s pieces sold and stock left by color, as stripes.'], [0, ''],
-        [0, '01 Sizes and prices: Figure 3 share sold against share bought by size, on the size guide tape, Figure 4 pieces sold by price point.'], [0, '02 Limited-time offers: Figure 5 pieces sold so far against plan for the best and the weakest offer, the rest as list rows with price, stock and next week’s action.'], [0, ''],
+        [0, 'First screen: a headline that states the result, four KPIs set like price tags (net sales, customers, pieces sold, average purchase, against last year and plan), and Figure 1: pieces sold by line on a rail. Below, Figure 2: the fleece jacket’s pieces sold and stock left by color, as stripes.'], [0, ''],
+        [0, '01 Sizes and prices: Figure 3 share sold against share bought by size, on the size guide tape, Figure 4 pieces sold by price point.'], [0, '02 Limited-time offers: Figure 5 a circle per offer placed by sales vs plan and weeks of stock, Table 1 the offers that need a call next week.'], [0, ''],
         [0, 'Put the department tabs (ALL, WOMEN, MEN, KIDS, BABY) at the top and apply them to every card. Figure 2 reads colors.csv.']],
       plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 흰 바탕, 회사 이름 옆에 부문 탭'], [0, kv('부문 탭', '전체 · WOMEN · MEN · KIDS · BABY, 고른 탭은 먹 #33363b 밑줄')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
-        [0, '# 첫 화면 · 세일 주간이 계획대로였나'], [0, kv('결과 문장', '품절 소식만 빨강 #ee0000')], [0, kv('KPI 셋', '가격표처럼 큰 숫자, 소수는 위첨자, 지난해 · 계획 대비')], [0, kv('그림 1', '옷걸이 레일: 막대 길이가 판매량, 박음질 테두리가 계획')],
+        [0, '# 첫 화면 · 세일 주간이 계획대로였나'], [0, kv('결과 문장', '품절 소식만 빨강 #ee0000')], [0, kv('KPI 넷', '가격표처럼 큰 숫자, 소수는 위첨자, 지난해 · 계획 대비')], [0, kv('그림 1', '옷걸이 레일: 막대 길이가 판매량, 박음질 테두리가 계획')],
         [0, kv('그림 2', '줄무늬 원단: 색상별 판매량과 남은 재고, 품절은 빨간 글자')], [0, ''],
         [0, '# 01 · 사이즈와 가격'], [0, kv('그림 3', '사이즈 가이드 줄자: 치수 범위마다 판 비중 막대, 들여온 비중은 박음질 테두리, 아래 사이즈 칩')], [0, kv('그림 4', '가격 사다리: 가격대별 막대, 기간한정 가격은 빨강')], [0, ''],
-        [0, '# 02 · 기간한정 품목'], [0, kv('그림 5', '상품 목록 칸: 누적 판매 면과 누적 계획 선 → 색 칩 → 부문 · 사이즈 → 이름 → 빨간 가격 → 계획 대비 → 재고와 할 일')]]
+        [0, '# 02 · 기간한정 품목'], [0, kv('그림 5', '다음 주 결정 지도: 품목마다 원, 가로 계획 대비 · 세로 재고 · 크기 판매량, 모퉁이에 재주문 · 종료 · 연장 수')], [0, kv('표 1', '결정이 필요한 품목: 부문 · 사이즈 → 이름 → 빨간 가격 → 판매와 계획 → 파랑 · 빨강 계획 대비 → 재고 → 할 일')]]
         : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · white ground, department tabs beside the company name'], [0, kv('Tabs', 'ALL · WOMEN · MEN · KIDS · BABY, the chosen one underlined in ink #33363b')], [0, kv('EN/KO', 'far right')], [0, ''],
-        [0, '# First screen · did sale week go to plan'], [0, kv('Headline', 'only the sold-out news in red #ee0000')], [0, kv('Three KPIs', 'big numbers set like price tags, decimals raised, vs last year and plan')], [0, kv('Figure 1', 'the rail: bar length is pieces sold, stitched outline is plan')],
+        [0, '# First screen · did sale week go to plan'], [0, kv('Headline', 'only the sold-out news in red #ee0000')], [0, kv('Four KPIs', 'big numbers set like price tags, decimals raised, vs last year and plan')], [0, kv('Figure 1', 'the rail: bar length is pieces sold, stitched outline is plan')],
         [0, kv('Figure 2', 'striped cloth: pieces sold and stock left by color, sold out in red text')], [0, ''],
         [0, '# 01 · Sizes and prices'], [0, kv('Figure 3', 'size guide tape: a bar of share sold over each size’s range, share bought as a stitched outline, size chips below')], [0, kv('Figure 4', 'price ladder: a bar per price point, limited-offer prices in red')], [0, ''],
-        [0, '# 02 · Limited-time offers'], [0, kv('Figure 5', 'product tiles: sold-so-far area and plan-so-far line → color chips → department and sizes → name → red price → vs plan → stock and action')]],
+        [0, '# 02 · Limited-time offers'], [0, kv('Figure 5', 'next week’s call: a circle per offer, across vs plan, up weeks of stock, size pieces sold; reorder, end and extend counts in the corners')], [0, kv('Table 1', 'offers that need a call: department and sizes → name → red price → sold and plan → vs plan in blue or red → stock → action')]],
       js: [
         [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
         [0, `const dept = ${q(dept)};${' '.repeat(Math.max(1, 12 - dept.length))}// ${c.filter}`], [0, 'const rows = await load("colors.csv", { dept });'], [0, ''],
@@ -1573,7 +1586,7 @@
   }
   // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
   const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
-  const redraws = [['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#pgrid', () => renderF5(early())], ['#wbPlot', drawBench]];
+  const redraws = [['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())], ['#wbPlot', drawBench]];
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(entries => {
       for (const en of entries) {
