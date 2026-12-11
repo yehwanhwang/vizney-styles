@@ -1,0 +1,25 @@
+region,step_stars,reward,stars_redeemed_m,plan_m
+West,30,Add-on,4.1,4.4
+West,70,Brewed coffee or tea,10.7,7.6
+West,120,Bakery,9.0,9.8
+West,180,Handcrafted drink,30.2,30.1
+West,250,Lunch,13.7,13.1
+West,350,Coffee beans or mug,13.3,14.0
+Midwest,30,Add-on,2.9,3.1
+Midwest,70,Brewed coffee or tea,8.5,6.0
+Midwest,120,Bakery,6.7,6.9
+Midwest,180,Handcrafted drink,19.1,19.7
+Midwest,250,Lunch,9.3,8.9
+Midwest,350,Coffee beans or mug,7.9,8.8
+South,30,Add-on,4.5,4.8
+South,70,Brewed coffee or tea,12.2,8.8
+South,120,Bakery,9.6,10.1
+South,180,Handcrafted drink,29.4,29.7
+South,250,Lunch,14.8,14.0
+South,350,Coffee beans or mug,12.5,13.2
+Northeast,30,Add-on,2.5,2.7
+Northeast,70,Brewed coffee or tea,6.6,4.6
+Northeast,120,Bakery,5.7,6.2
+Northeast,180,Handcrafted drink,18.3,18.5
+Northeast,250,Lunch,8.2,8.0
+Northeast,350,Coffee beans or mug,8.3,9.0
