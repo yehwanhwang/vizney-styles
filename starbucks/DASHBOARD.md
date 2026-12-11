@@ -62,6 +62,7 @@ That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent ski
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/starbucks/DASHBOARD.md
 - Package: [starbucks-dashboard-style.zip](starbucks-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [starbucks.tps](starbucks.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [steps.csv](steps.csv) (the data behind the sample's Figure 1)
+- Blog post: [English](https://www.vizney.com/style-starbucks/) · [한국어](https://kr.vizney.com/style-starbucks/)
 - Catalog: VIZNEY STYLES · 12 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Starbucks design, and not affiliated with or endorsed by Starbucks. A reference style read from the design visible on its public website (starbucks.com) and other public touchpoints such as stores. It includes no logos, typefaces, photos or data. Trademarks belong to their owners. The sample's company, Vizney Roasters, its rewards program and all its numbers are fictional.
