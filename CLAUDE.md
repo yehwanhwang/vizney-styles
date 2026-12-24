@@ -124,14 +124,14 @@ Vizney Blocks와 블로그가 같은 값을 쓰는 헤더다. 아래 규격은 �
 - 블로그와 같이 다른 언어의 같은 페이지로 갑니다. 툴팁은 한국어 페이지에서 'Switch to English', 영어 페이지에서 '한글로 보기'.
 
 메뉴 항목 (표기는 두 언어 모두 영어, 순서 고정)
-- 한국어 페이지: Chart Guide https://kr.vizney.com/chart-guide/ · Blocks https://blocks.vizney.com/ko/ · Styles https://styles.vizney.com/?lang=ko · Tips & Tricks https://kr.vizney.com/tips/ · Knowledge Base https://kr.vizney.com/kb/ · Contact https://kr.vizney.com/contact-us/ · 로고 https://kr.vizney.com/
-- 영어 페이지: Chart Guide https://www.vizney.com/chart-guide/ · Blocks https://blocks.vizney.com/ · Styles https://styles.vizney.com/ · Tips & Tricks https://www.vizney.com/tips/ · Knowledge Base https://www.vizney.com/kb/ · Contact https://www.vizney.com/contact-us/ · 로고 https://www.vizney.com/
+- 한국어 페이지: Trends https://kr.vizney.com/trends/ · Chart Guide https://kr.vizney.com/chart-guide/ · Blocks https://blocks.vizney.com/ko/ · Styles https://styles.vizney.com/?lang=ko · Tips & Tricks https://kr.vizney.com/tips/ · Knowledge Base https://kr.vizney.com/kb/ · Contact https://kr.vizney.com/contact-us/ · 로고 https://kr.vizney.com/
+- 영어 페이지: Trends https://www.vizney.com/trends/ · Chart Guide https://www.vizney.com/chart-guide/ · Blocks https://blocks.vizney.com/ · Styles https://styles.vizney.com/ · Tips & Tricks https://www.vizney.com/tips/ · Knowledge Base https://www.vizney.com/kb/ · Contact https://www.vizney.com/contact-us/ · 로고 https://www.vizney.com/
 - 모든 링크는 같은 탭에서 열고 ↗ 표시를 붙이지 않습니다. 사용자에게는 한 사이트입니다.
-- 블로그 메뉴도 이 순서입니다(2026-11-14 확인. About은 메뉴에서 빠졌고, Vizney Blocks는 v0.46에서 같이 뺐습니다).
+- 블로그 메뉴도 이 순서입니다(2026-12-24 확인. 맨 앞에 Trends를 더했습니다. About은 2026-11-14에 메뉴에서 빠졌습니다).
 
 블로그 실측(2026-11-02, kr.vizney.com, 1440·800·390px)과 맞춘 점:
 
-- 1440px에서 헤더 136(80 + 56), 로고 중심 x 712.5, 지구본 x 112.5 · 돋보기 x 148.5, 첫 메뉴 x 360.8, 마지막 메뉴 오른쪽 끝 x 1064.2가 블로그와 같다(스크롤바 15px 포함한 창). 블로그에는 헤더 위에 공지 띠가 있고, 이 사이트에는 없다.
+- 1440px에서 헤더 136(80 + 56), 로고 중심 x 712.5, 지구본 x 112.5 · 돋보기 x 148.5, 첫 메뉴 x 357.8, 마지막 메뉴 오른쪽 끝 x 1067.2(메뉴 7개, 폭 709px. 2026-12-24 Trends를 더한 뒤의 값)가 블로그와 같다(스크롤바 15px 포함한 창). 블로그에는 헤더 위에 공지 띠가 있고, 이 사이트에는 없다.
 - 돋보기는 불투명도 1, 마우스를 올리면 .9다(블로그 테마 값). 지구본은 .9, 마우스를 올리면 1이다.
 - 1행과 2행 사이 선은 창 전체 폭이다(`.gh-menu::before`, top 80px). 블로그의 헤더 아래 끝 선(top 136px)은 흰 바탕 위라 보이지 않아 넣지 않는다.
 - 메뉴가 한 줄에 다 들어가지 않으면(예: 800px) 블로그처럼 뒤쪽 항목을 '⋯' 드롭다운으로 옮긴다(`nav 폭 + 64 > 메뉴 폭`일 때, 흰 바탕 200px, 그림자, 글자 `#15171a`).
