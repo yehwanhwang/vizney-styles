@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nintendo style · Vizney Games holiday season report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600;800&family=Pixelify+Sans:wght@400;500;700&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@v1.601/neodgm/style.css">
+<script src="/lib/embed.js" defer></script>
+<style>
+  /* Nintendo 스타일(VIZNEY STYLES · 13). nintendo.com/us(2026-12-20 실측)의 빨강 #e60012, 남색 #3946a0, 회색 사다리, 6~8px 모서리, 알약 단추,
+     Geologica 서체를 읽었고, 제품 화면과 인쇄물에서 숫자를 보여 주는 방식(화면 위 HUD의 외곽선 숫자, 왼쪽에서 오른쪽으로 가는 코스와 끝의 깃대,
+     점수판, 두 색 한 쌍, 월드맵의 길과 코스 점)을 대시보드 부품으로 옮겼다.
+     로고 · 캐릭터 · 게임 화면 · 제품 이름과 그림 · 전용 서체 · 사진 · 실제 판매 숫자는 쓰지 않는다.
+     글자는 Geologica(OFL), 한국어는 Pretendard(OFL). 라벨은 Pixelify Sans · Neo둥근모(OFL), 숫자는 Press Start 2P(OFL). */
+  :root{
+    --sky:#bfe6fb; --ground:#ecd29c; --land:#cfeab2; --road:#f6e3b4; --white:#ffffff; --panel:#f8f8f8;
+    --ink:#1e1e1e; --body:#3c3c3c; --soft:#5f6670; --g1:#c8c8c8; --g2:#dadada; --g3:#efefef;
+    --red:#e52521; --red-ui:#e60012; --red-t:#c4161c; --blue:#049cd8; --blue-t:#0a6fa8; --navy:#3946a0;
+    --gold:#eda400; --yellow:#fbd000; --green:#43b047; --green-d:#1d5a24;
+    --font:"Geologica",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --pix:"Pixelify Sans",var(--font); --px2:"Press Start 2P",ui-monospace,monospace;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ol:3px solid var(--ink); --pop:0 4px 0 var(--ink); --pad:32px; --gap:22px; --spring:cubic-bezier(.34,1.56,.64,1);
+  }
+  html[lang="ko"]{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--pix:"NeoDunggeunmo",var(--font)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{margin:0;background:var(--white);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.4;font-weight:300;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  html[lang="ko"] body{font-weight:400;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
+  h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  a{color:inherit}
+  b,strong{font-weight:600}
+  svg{display:block}
+  svg text{font-family:var(--font)}
+  svg .t-pix{font-family:var(--pix);font-weight:500;letter-spacing:.1em}
+  html[lang="ko"] svg .t-pix{font-weight:400;letter-spacing:.02em}
+  svg .t-px2{font-family:var(--px2)}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+  .fn{font-family:var(--pix);font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--body)}
+  html[lang="ko"] .fn{font-weight:400;font-size:14px;letter-spacing:.02em}
+
+  /* ---------- 머리: 회사 · 보고서 · 기간 | 권역 알약 | EN/KO. 하늘 위에 놓인다 ---------- */
+  .top{background:var(--sky)}
+  .top .hd{display:flex;align-items:center;gap:8px 18px;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .co{display:flex;align-items:baseline;gap:2px 14px;flex-wrap:wrap;min-width:0;margin-right:auto;color:var(--body);font-size:15px}
+  .co b{font-weight:800;font-size:19px;color:var(--ink);white-space:nowrap}
+  .co span{white-space:nowrap}
+  .seg{display:flex;gap:6px}
+  .seg button{height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:48px;background:var(--white);font-weight:600;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap;transition:transform .2s var(--spring)}
+  .seg button:hover{transform:scale(1.05)}
+  .seg button:active{transform:scale(.99)}
+  .seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .lang{display:flex;gap:2px}
+  .lang button{height:32px;padding:0 10px;border:0;border-radius:48px;background:none;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--red-ui);color:#fff}
+
+  /* ---------- 첫 화면 = 코스 한 판: 하늘, 위쪽 HUD, 바닥의 땅 ---------- */
+  .stage{position:relative;background:var(--sky);border-bottom:var(--ol)}
+  .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42px;background:var(--ground);border-top:var(--ol)}
+  .stage .wrap{position:relative;z-index:1}
+  /* HUD: 게임 화면 위 줄. 라벨 위, 외곽선 두른 흰 숫자, 아래에 계획 · 지난해 대비 */
+  .hud{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0 20px;padding-top:10px}
+  .hud li{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0}
+  .hud-l{font-family:var(--pix);font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  html[lang="ko"] .hud-l{font-weight:400;font-size:17px;letter-spacing:.02em}
+  .hud-v{display:block;font-family:var(--px2);font-weight:400;font-size:31px;line-height:1.3;color:#fff;margin-top:7px;white-space:nowrap;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;letter-spacing:1px;filter:drop-shadow(0 3px 0 var(--ink))}
+  .hud-v small{font-size:16px;margin-left:4px}
+  .hud-v small.pre{margin:0 4px 0 0}
+  .hud-v .dp{margin:0 -7px}
+  html[lang="ko"] .hud-v{font-size:27px}
+  html[lang="ko"] .hud-v small{font-family:var(--pix);font-size:18px;letter-spacing:0;margin-left:3px;-webkit-text-stroke-width:4.5px}
+  .hud-s{font-size:13.5px;color:var(--ink);margin-top:9px}
+  .hud-s b.ok{color:var(--green-d)} .hud-s b.bad{color:var(--red-t)}
+  .head{display:flex;align-items:flex-end;gap:12px 24px;padding-top:20px}
+  h1{flex:1;font-size:34px;line-height:1.16;font-weight:800;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+  html[lang="ko"] h1{font-size:32px;line-height:1.24;letter-spacing:-.02em}
+  h1 .s{color:var(--red-t)} h1 .g{color:var(--green-d)}
+  .key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:13px;color:var(--ink);padding-bottom:6px}
+  .key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .key .fn{color:var(--ink)}
+  .key i{display:inline-block;flex:none}
+  .key i.k-miss{width:16px;height:16px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink)}
+  .key i.k-hit{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+  .key i.k-next{width:13px;height:13px;border-radius:50%;background:var(--sky);border:2.5px solid var(--ink)}
+  .key i.k-need{width:16px;height:14px;border:2px dashed var(--ink);background:#ffffff73}
+  .key i.k-node{width:15px;height:15px;border-radius:50%;background:var(--c);border:2.5px solid var(--ink)}
+
+  /* ---------- 그림 공통 ---------- */
+  .fig{position:relative;min-width:0}
+  .plot{position:relative;outline-offset:4px;cursor:default;touch-action:pan-y}
+  .plot svg{overflow:visible}
+  #f1Plot{height:432px}
+  .tip{position:absolute;z-index:8;left:0;top:0;pointer-events:none;min-width:180px;max-width:320px;background:#fff;color:var(--body);border:2.5px solid var(--ink);border-radius:12px;padding:9px 13px 10px;box-shadow:0 3px 0 var(--ink);opacity:0;transition:opacity .12s ease}
+  .tip.on{opacity:1}
+  .tip-h{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+  .tip-s{font-size:12.5px;color:var(--soft);margin:-1px 0 5px;white-space:normal}
+  .tip-r{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.6;white-space:nowrap}
+  .tip-r i{width:11px;height:11px;flex:none;border-radius:3px;background:var(--c);box-shadow:0 0 0 1.5px var(--ink)}
+  .tip-r i.dot{border-radius:50%}
+  .tip-r i.need{background:#fff;box-shadow:none;border:1.5px dashed var(--ink)}
+  .tip-r b{font-size:14.5px;font-weight:600;color:var(--ink)}
+  .tip-r span{color:var(--soft)}
+  .tip-r .bad{color:var(--red-t);font-weight:600}
+  .tip-r .ok{color:var(--green-d);font-weight:600}
+
+  /* ---------- 절과 판 ---------- */
+  .sec{padding:36px 0 8px}
+  .sh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .sh .no{font-family:var(--px2);background:var(--gold);color:var(--ink);border:var(--ol);font-size:14px;line-height:1;padding:9px 10px 7px;border-radius:10px;box-shadow:0 3px 0 var(--ink)}
+  .sh h2{font-size:28px;font-weight:800;line-height:1.2;color:var(--ink)}
+  .g2{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:var(--gap)}
+  .card{display:flex;flex-direction:column;background:var(--white);border:var(--ol);border-radius:18px;box-shadow:var(--pop);padding:18px 22px 16px}
+  .card h3{font-size:20px;font-weight:600;color:var(--ink);margin:3px 0 1px;line-height:1.25;text-wrap:balance}
+  .card .sub{font-size:13.5px;color:var(--soft)}
+  .card .plot{flex:1;margin-top:10px}
+  #f2Plot{min-height:330px} #f3Plot{min-height:330px}
+  /* 월드맵: 바다 위의 땅 넷, 오른쪽에 권역(또는 도시) 순위 */
+  .wm{display:grid;grid-template-columns:minmax(0,1fr) 300px;padding:0;overflow:hidden;background:var(--sky)}
+  .wm-map{display:flex;flex-direction:column;min-width:0;padding:18px 0 14px 22px}
+  .wm-map .fn,.wm-map .sub{color:var(--ink)}
+  .wm-map .plot{flex:none}
+  .wm-map .key{padding:10px 0 0}
+  .wm-side{display:flex;flex-direction:column;background:var(--white);border-left:var(--ol);padding:18px 20px 8px}
+  .wm-rg{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0;border-bottom:2px dashed var(--g1)}
+  .wm-rg:last-child{border-bottom:0}
+  .wm-nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--pix);font-weight:500;letter-spacing:.1em;font-size:14px;text-transform:uppercase;color:var(--ink)}
+  html[lang="ko"] .wm-nm{font-weight:400;font-size:16px;letter-spacing:.02em}
+  .wm-nm span{font-family:var(--font);font-weight:300;letter-spacing:0;font-size:13px;text-transform:none;color:var(--soft);white-space:nowrap}
+  html[lang="ko"] .wm-nm span{font-weight:400}
+  .wm-pc{font-family:var(--px2);font-size:22px;line-height:1.2;color:var(--ink);margin:8px 0 6px;white-space:nowrap}
+  .wm-pc small{font-family:var(--font);font-size:13px;font-weight:300;color:var(--soft);margin-left:8px}
+  html[lang="ko"] .wm-pc small{font-weight:400}
+  .wm-rg.bad .wm-pc,.wm-rg.bad .wm-pc small{color:var(--red-t)}
+  .wm-rg svg{width:100%;height:16px;overflow:visible}
+  /* 표 1: 타이틀 × 권역(도시). 바탕을 칠하지 않고 못 미친 칸만 빨간 글자 */
+  .tbwrap{margin-top:var(--gap)}
+  .tb-list{position:relative;margin-top:12px;outline-offset:4px;overflow-x:auto}
+  .tb th .sm{display:none}
+  table.tb{width:100%;border-collapse:collapse;font-size:15px}
+  .tb th,.tb td{padding:11px 10px;text-align:right;white-space:nowrap;vertical-align:middle}
+  .tb thead th{padding:0 10px 8px;border-bottom:2.5px solid var(--ink);font-family:var(--pix);font-weight:500;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--body)}
+  html[lang="ko"] .tb thead th{font-weight:400;font-size:14px;letter-spacing:.02em}
+  .tb th:first-child,.tb td:first-child{text-align:left;padding-left:0}
+  .tb th:last-child,.tb td:last-child{padding-right:0}
+  .tb tbody tr{border-bottom:2px dashed var(--g1)}
+  .tb tbody tr.on{background:var(--panel)}
+  .tb tbody th{font-weight:600;font-size:16px;color:var(--ink)}
+  .tb tbody tr.hot th{color:var(--red-t)}
+  .tb .u{font-family:var(--px2);font-size:13px;color:var(--ink)}
+  .tb .u small{font-family:var(--font);font-size:12.5px;margin-left:2px}
+  .tb .u .dp{margin:0 -4px}
+  html[lang="ko"] .tb .u small{font-family:var(--pix);font-size:14px}
+  .tb .c-n{text-align:center}
+  .tb-n{display:inline-block;min-width:60px;padding:7px 6px 5px;border:2.5px solid var(--ink);border-radius:8px;box-shadow:0 2px 0 var(--ink);background:#fff;font-family:var(--px2);font-size:11px;line-height:1;color:var(--ink);text-align:center}
+  .tb-n.hi{background:var(--green)} .tb-n.lo{background:var(--red);color:#fff}
+  .tb tfoot .tb-n{font-weight:400}
+  .tb td .bad{color:var(--red-t);font-weight:600}
+  .tb td .gp{display:inline-block;min-width:4.2em;margin-left:6px;font-size:13px;color:var(--soft);text-align:right}
+  .tb td .bad + .gp{color:var(--red-t)}
+  .tb tfoot td,.tb tfoot th{border-top:2.5px solid var(--ink);font-weight:600;color:var(--ink)}
+  .tb tfoot th{font-size:16px}
+  .tb .c-need.bad{color:var(--red-t);font-weight:600}
+  .tb tbody .c-need.bad small{font-weight:300}
+  .tb .c-need small{color:var(--soft);font-size:13px;margin-left:6px}
+  .tb-note{margin-top:10px;font-size:12.5px;color:var(--soft)}
+
+  /* ---------- 03 만드는 법 ---------- */
+  .build-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;align-items:end}
+  .build-intro p{max-width:46em;font-size:16px;line-height:1.5;color:var(--body)}
+  .build-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border:2.5px solid var(--ink);border-radius:8px;background:var(--white);box-shadow:0 3px 0 var(--ink);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--ink)}
+  .btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+  .btn-p{background:var(--red-ui);color:#fff}
+  .btn-sm{height:32px;padding:0 12px;font-size:13.5px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+  .btn svg{width:14px;height:14px}
+  .btn-icon{width:32px;padding:0}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:22px}
+  .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:14px;padding-top:14px;border-top:2px dashed var(--g1)}
+  .steps .bn{grid-row:span 2;align-self:start;font-family:var(--px2);font-size:20px;line-height:1.2;color:var(--ink)}
+  .steps b{font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+  .steps p{margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--soft)}
+  .win{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.05fr);margin-top:28px;border:var(--ol);border-radius:18px;box-shadow:var(--pop);background:var(--white);overflow:hidden}
+  .side{padding:20px 16px;border-right:var(--ol);font-size:14px}
+  .side-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 6px 8px}
+  .side-h b{font-size:15px;font-weight:600;color:var(--ink)}
+  .side-h span{font-size:12.5px;color:var(--soft)}
+  .tree a,.tree .fi{display:block;padding:4px 6px;border-radius:6px;text-decoration:none;color:inherit}
+  .tree a:hover{background:var(--g3)}
+  .tree b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tree a b{text-decoration:underline;text-decoration-color:var(--g1);text-decoration-thickness:1px;text-underline-offset:3px}
+  .tree span{display:block;font-size:12px;line-height:1.35;color:var(--soft)}
+  .tree .in{padding-left:12px} .tree .in2{padding-left:24px} .tree .in3{padding-left:36px}
+  .get{margin-top:12px;padding:12px 6px 0;border-top:2px dashed var(--g1)}
+  .get-h{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .cmds{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
+  .cmd{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:8px;background:var(--g3)}
+  .cmd code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;line-height:1.5;letter-spacing:0;color:var(--ink);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .cmd code::-webkit-scrollbar{display:none}
+  .cmd code.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  .cmd button{flex:none;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--soft);cursor:pointer}
+  .cmd button:hover{background:#fff;color:var(--ink)}
+  .cmd button svg{width:13px;height:13px}
+  .get-note{margin:6px 0 10px;font-size:12px;line-height:1.45;color:var(--soft)}
+  .figpane{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 22px 22px;border-right:var(--ol)}
+  .figbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .modes{display:inline-flex;gap:6px}
+  .modes button{height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:48px;background:none;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+  .modes button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .scope{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:48px;background:var(--g3);font-family:var(--mono);font-size:11.5px;letter-spacing:0;color:var(--body);white-space:nowrap}
+  .wb-t{font-size:16px;font-weight:600;line-height:1.3;color:var(--ink)}
+  .wb-t .s{color:var(--red-t)} .wb-t .g{color:var(--green-d)}
+  .wb-s{margin:2px 0 10px;font-size:13px;color:var(--soft)}
+  .wb-scr{flex:1;display:flex;flex-direction:column}
+  #wbPlot{flex:1;min-height:250px;border-radius:10px;overflow:hidden}
+  .win:not(.without) #wbPlot{background:linear-gradient(var(--sky) calc(100% - 26px),var(--ground) 0)}
+  .wb-n{margin-top:8px;font-size:12px;color:var(--soft)}
+  .checks{margin-top:14px;padding-top:12px;border-top:2px dashed var(--g1)}
+  .checks-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
+  .checks-h .ok{color:var(--green-d)}
+  .checks-h .ok.bad{color:var(--red-t)}
+  .checks ul{display:grid;gap:3px}
+  .checks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;color:var(--body)}
+  .checks li svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--green-d)}
+  .checks li.no svg{color:var(--red-t)}
+  .checks code{font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--ink);white-space:nowrap}
+  .codepane{display:flex;flex-direction:column;min-width:0;background:var(--panel);contain:size;container-type:inline-size}
+  .cbar{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 18px;border-bottom:2px dashed var(--g1)}
+  .ctabs{flex:1;min-width:0;align-self:stretch;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+  .ctabs::-webkit-scrollbar{display:none}
+  @container (max-width:600px){
+    .cbar{flex-wrap:wrap;height:auto;padding:0 12px}
+    .cbtns{order:1;margin-left:auto;padding-top:8px}
+    .ctabs{order:2;flex:1 1 100%;height:44px;gap:16px}
+  }
+  .cbtns{flex:none;display:flex;gap:8px}
+  .ctab{position:relative;flex:none;display:flex;align-items:center;border:0;background:none;padding:0;font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer;white-space:nowrap}
+  .ctab[aria-selected="true"]{color:var(--ink)}
+  .ctab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red-ui)}
+  .ctab:focus-visible{outline-offset:-3px}
+  .code{position:relative;flex:1;margin:0;padding:10px 0;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.62;letter-spacing:0;font-weight:400;color:var(--ink);counter-reset:ln;tab-size:2;scrollbar-width:thin;scrollbar-color:var(--g1) transparent}
+  .code .ln{display:block;position:relative;min-height:1.62em;padding:0 16px 0 46px;white-space:pre;transition:background-color .2s ease}
+  .code.wrap .ln{white-space:pre-wrap}
+  .code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:30px;text-align:right;color:var(--soft)}
+  .code .ln.hl{background:#fde6e7}
+  .building .code .ln:not(.shown){visibility:hidden}
+  .code .caret::after{content:"";display:inline-block;width:7px;height:1.2em;margin-left:1px;vertical-align:-.22em;background:var(--ink);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .tk-c{color:var(--soft)} .tk-s{color:#2d7a13} .tk-n{color:#9a6500} .tk-k{color:#9531b9} .tk-f{color:#c4161c} .tk-p{color:#3946a0;font-weight:500}
+  .code .kv{display:inline-block;min-width:15ch;color:var(--soft)}
+  .tk-hex::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:4px;border-radius:2px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);vertical-align:-.04em}
+  .cstat{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;border-top:2px dashed var(--g1);font-size:12px;color:var(--soft)}
+  .cstat .dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 1.5px var(--ink);vertical-align:0}
+  .layer{transition:opacity .3s ease}
+  .building .layer:not(.on){opacity:0}
+  .focus-step .layer:not(.focus){opacity:.2}
+  .focus-step .layer[data-step="1"]:not(.focus){opacity:.5}
+  .build-cap{margin-top:14px;max-width:64em;font-size:13px;line-height:1.5;color:var(--soft)}
+
+  /* ---------- 바닥 ---------- */
+  .foot{margin-top:64px;border-top:var(--ol);color:var(--body);font-size:13px;line-height:1.6}
+  .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:22px;padding-bottom:36px}
+  .foot .back{flex:none;font-weight:600;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--g1);text-decoration-thickness:1px;text-underline-offset:4px}
+  .foot .back:hover{text-decoration-color:var(--ink)}
+  .foot p{max-width:108ch}
+  .foot p + p{margin-top:6px}
+  .foot .cat{font-weight:600;color:var(--ink)}
+  .foot .cat a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--g1)}
+  .foot .cat a:hover{text-decoration-color:var(--ink)}
+  .foot .cat .ser{font-size:12px;font-weight:600;letter-spacing:.08em;margin-right:10px}
+  .foot .cat .w{font-weight:300;color:var(--body);margin-left:6px}
+  html[lang="ko"] .foot .cat .w{font-weight:400}
+  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:9px 20px;border:2.5px solid var(--ink);border-radius:48px;background:var(--yellow);color:var(--ink);box-shadow:0 3px 0 var(--ink);font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s var(--spring)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- 움직임: 땅이 솟고, 깃발이 오르고, 코스 점이 튄다 ---------- */
+  @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .a-rise{transform-box:fill-box;transform-origin:50% 100%;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+  .a-growx{transform-box:fill-box;transform-origin:0 50%;animation:growx .55s cubic-bezier(.2,.8,.2,1) both}
+  .a-pop{transform-box:fill-box;transform-origin:50% 50%;animation:pop .4s var(--spring) both}
+  .a-fade{animation:fade .35s ease both}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  html.vz-embed .foot{display:none}
+  html.vz-embed main{padding-bottom:24px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.cbtns,.build-cta,.foot .back{display:none}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.fig{break-inside:avoid}}
+
+  @media (max-width:1359px){
+    :root{--pad:24px}
+    .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
+    .hud{gap:0 14px}
+    .hud-v{font-size:27px}
+    html[lang="ko"] .hud-v{font-size:24px} html[lang="ko"] .hud-v small{font-size:16px}
+  }
+  @media (max-width:1199px){
+    .hud-v,html[lang="ko"] .hud-v{font-size:22px;-webkit-text-stroke-width:4.5px}
+    .hud-v small{font-size:14px} html[lang="ko"] .hud-v small{font-size:15px}
+    .hud-v .dp{margin:0 -6px}
+    h1{font-size:30px} html[lang="ko"] h1{font-size:28px}
+    .head{flex-direction:column;align-items:flex-start}
+    .key{padding-bottom:2px}
+    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .side{grid-column:1 / -1;border-right:0;border-bottom:var(--ol);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+    .side-h{grid-column:1 / -1}
+    .get{margin-top:0;border-top:0;padding-top:0}
+    .codepane{contain:none;min-height:440px}
+    .wm{grid-template-columns:minmax(0,1fr)}
+    .wm-map{padding-right:22px}
+    .wm-side{border-left:0;border-top:var(--ol);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+    .wm-side .fn{grid-column:1 / -1}
+    .wm-rg:nth-last-child(2){border-bottom:0}
+  }
+  @media (max-width:1023px){
+    .g2{grid-template-columns:minmax(0,1fr)}
+    .build-intro{grid-template-columns:minmax(0,1fr)}
+    .build-cta{justify-content:flex-start}
+    .steps{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:899px){
+    .hud{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,auto);row-gap:0}
+    .hud li:nth-child(n+4){margin-top:14px}
+    .hud-v,html[lang="ko"] .hud-v{font-size:26px}
+    #f1Plot{height:380px}
+    .win{grid-template-columns:minmax(0,1fr)}
+    .side{grid-template-columns:minmax(0,1fr)}
+    .figpane{border-right:0;border-bottom:var(--ol)}
+  }
+  @media (max-width:639px){
+    :root{--pad:16px;--gap:16px}
+    .top .hd{gap:8px 10px}
+    .co{flex:1 1 100%}
+    .co b{font-size:17px}
+    .seg{flex:1 1 0;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 2px 2px 0}
+    .seg::-webkit-scrollbar{display:none}
+    .seg button{padding:0 11px;font-size:13px}
+    .hud{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(9,auto);gap:0 12px}
+    .hud li:nth-child(n+3){margin-top:14px}
+    .hud-l{font-size:13px} html[lang="ko"] .hud-l{font-size:15px}
+    .hud-v,html[lang="ko"] .hud-v{font-size:22px;-webkit-text-stroke-width:4px;margin-top:5px}
+    .hud-v small{font-size:12px} html[lang="ko"] .hud-v small{font-size:16px;-webkit-text-stroke-width:4px}
+    .hud-v .dp{margin:0 -5px}
+    .hud-s{font-size:12.5px;margin-top:6px}
+    h1{font-size:24px} html[lang="ko"] h1{font-size:23px}
+    #f1Plot{height:330px}
+    .sec{padding-top:28px}
+    .sh h2{font-size:24px}
+    .card{padding:16px 16px 14px;border-radius:16px}
+    .card h3{font-size:18px}
+    .wm{padding:0}
+    .wm-map{padding:16px 16px 12px}
+    .wm-side{grid-template-columns:minmax(0,1fr);padding:14px 16px 4px}
+    .wm-rg:nth-last-child(2){border-bottom:2px dashed var(--g1)}
+    .tb th,.tb td{padding:10px 6px}
+    table.tb{font-size:14px}
+    .tb tbody th,.tb tfoot th{font-size:14.5px}
+    .tb-n{min-width:38px;padding:6px 2px 4px;font-size:9px;border-width:2px}
+    .tb td .gp{display:none}
+    .tb .c-need,.tb .u,.tb .c-u,.tb .c-vs{display:none}
+    .tb th,.tb td{padding:10px 3px}
+    .tb th .lg{display:none} .tb th .sm{display:inline}
+    .tb thead th{letter-spacing:.04em}
+    .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
+    .modes button{padding:0 8px;font-size:12.5px}
+    .figpane{padding:16px}
+    .foot .wrap{flex-direction:column;align-items:flex-start}
+  }
+  /* 가로 막대(월드맵 옆 순위, 표 1): 잉크 외곽선, 초록 채움, 계획 눈금 */
+  .hbar{position:relative;height:15px;margin:1px 3px 1px 0;border:2.5px solid var(--ink);border-radius:5px;background:#e6e6e6}
+  .hbar i{position:absolute;left:0;top:0;bottom:0;border-right:2.5px solid var(--ink);border-radius:2px 0 0 2px}
+  .hbar u{position:absolute;top:-5px;bottom:-5px;width:2.5px;margin-left:-1.25px;background:var(--ink)}
+  .card .plot svg{position:absolute;left:0;top:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hd">
+    <div class="co"><b data-i18n="company">Vizney Games</b><span data-i18n="report">Holiday season report</span><span data-i18n="when">11/27/26 – 12/24/26</span></div>
+    <div class="seg" id="regSeg" role="tablist"></div>
+    <div class="lang" id="langSeg" role="group"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
+  </div>
+</header>
+
+<main id="panel" role="tabpanel">
+  <section class="stage" aria-labelledby="headline">
+    <div class="wrap">
+      <ul class="hud" id="hud"></ul>
+      <figure class="fig" id="f1" aria-labelledby="headline">
+        <div class="head">
+          <h1 id="headline"></h1>
+          <div class="key" id="f1Key"></div>
+        </div>
+        <div class="plot" id="f1Plot" tabindex="0"></div>
+        <div class="sr-only" id="f1Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="s1" aria-labelledby="s1T"><div class="wrap">
+    <div class="sh"><span class="no" aria-hidden="true">01</span><h2 id="s1T" data-i18n="s1"></h2></div>
+    <div class="g2">
+      <figure class="fig card" id="f2" aria-labelledby="f2T">
+        <p class="fn" data-i18n="f2.n"></p><h3 id="f2T"></h3><p class="sub" data-i18n="f2.sub"></p>
+        <div class="plot" id="f2Plot" tabindex="0"></div>
+        <div class="sr-only" id="f2Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+      <figure class="fig card" id="f3" aria-labelledby="f3T">
+        <p class="fn" data-i18n="f3.n"></p><h3 id="f3T"></h3><p class="sub" data-i18n="f3.sub"></p>
+        <div class="plot" id="f3Plot" tabindex="0"></div>
+        <div class="sr-only" id="f3Sr"></div>
+        <div class="tip" aria-hidden="true"></div>
+      </figure>
+    </div>
+  </div></section>
+
+  <section class="sec" id="s2" aria-labelledby="s2T"><div class="wrap">
+    <div class="sh"><span class="no" aria-hidden="true">02</span><h2 id="s2T" data-i18n="s2"></h2></div>
+    <figure class="fig card wm" id="f4" aria-labelledby="f4T">
+      <div class="wm-map">
+        <p class="fn" data-i18n="f4.n"></p><h3 id="f4T"></h3><p class="sub" data-i18n="f4.sub"></p>
+        <div class="plot" id="f4Plot" tabindex="0"></div>
+        <div class="key" id="f4Key"></div>
+      </div>
+      <div class="wm-side" id="f4Side"></div>
+      <div class="sr-only" id="f4Sr"></div>
+      <div class="tip" aria-hidden="true"></div>
+    </figure>
+    <figure class="fig card tbwrap" id="t1" aria-labelledby="t1T">
+      <p class="fn" id="t1N"></p><h3 id="t1T"></h3><p class="sub" id="t1Sub"></p>
+      <div class="tb-list" id="t1List" tabindex="0"></div>
+      <p class="tb-note" data-i18n="t1.note"></p>
+      <div class="tip" aria-hidden="true"></div>
+    </figure>
+  </div></section>
+
+  <section class="sec" id="s3" aria-labelledby="s3T"><div class="wrap">
+    <div class="sh"><span class="no" aria-hidden="true">03</span><h2 id="s3T" data-i18n="build.t"></h2></div>
+    <div class="build-intro">
+      <p data-i18n="build.p"></p>
+      <div class="build-cta"><a class="btn" href="DASHBOARD.html" target="_blank" rel="noopener" data-i18n="build.spec"></a><a class="btn btn-p" id="ctaLink" href="https://www.vizney.com/contact-us/" target="_blank" rel="noopener" data-i18n="build.cta"></a></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="win" id="win">
+      <aside class="side">
+        <div><div class="side-h"><b data-i18n="build.pkg"></b><span data-i18n="build.pkgSub"></span></div><ul class="tree" id="tree"></ul></div>
+        <div class="get">
+          <p class="get-h" data-i18n="build.get"></p>
+          <div class="cmds">
+            <div class="cmd"><code>npx @vizney/styles@latest add nintendo</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
+            <div class="cmd"><code>curl -fsSL https://styles.vizney.com/install.sh | sh -s -- nintendo</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
+          </div>
+          <p class="get-note" data-i18n="build.getNote"></p>
+          <a class="btn btn-sm" href="nintendo-dashboard-style.zip" data-i18n="build.zip"></a>
+        </div>
+      </aside>
+      <div class="figpane">
+        <div class="figbar"><div class="modes" id="modeSeg" role="tablist"></div><span class="scope" id="wbScope"></span></div>
+        <div class="wb-scr">
+          <p class="wb-t layer" data-step="5" id="wbTitle"></p>
+          <p class="wb-s layer" data-step="1" id="wbSub"></p>
+          <div class="plot" id="wbPlot"></div>
+          <p class="wb-n layer" data-step="1" id="wbNote"></p>
+        </div>
+        <div class="checks"><div class="checks-h"><span data-i18n="build.checksT"></span><span class="ok" id="checksOk"></span></div><ul id="checks"></ul></div>
+      </div>
+      <div class="codepane">
+        <div class="cbar"><div class="ctabs" id="ctabs" role="tablist"></div><div class="cbtns"><button type="button" class="btn btn-sm btn-icon" id="btnCopyCode" data-icon="copy"></button><button type="button" class="btn btn-sm" id="btnRun" data-icon="play"><span data-i18n="build.run"></span></button></div></div>
+        <pre class="code" id="code" tabindex="0"></pre>
+        <div class="cstat"><span id="cstatL"></span><span id="cstatR"></span></div>
+      </div>
+    </div>
+    <p class="build-cap" data-i18n="build.cap"></p>
+  </div></section>
+</main>
+
+<div class="sr-only" id="live" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="cat"><a class="ser" href="https://styles.vizney.com/">VIZNEY STYLES · 13</a><a href="DASHBOARD.html" data-i18n="catName">Nintendo style</a><span class="w" data-i18n="words">Playful, Course, Bright</span></p>
+      <p data-i18n="note"></p>
+      <p data-i18n="notice"></p>
+    </div>
+    <a class="back" id="backLink" href="https://styles.vizney.com/">← Back to the catalog</a>
+  </div>
+</footer>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 색: nintendo.com/us의 토큰(2026-12-20 실측)에서 읽었다. 빨강 #e60012(단추 · 고른 칸), 남색 #3946a0(포커스), 회색 #c8c8c8 · #dadada · #efefef · #f8f8f8.
+     데이터 색은 UI 값에서 한 단계 떨어진 놀이 원색이다: 초록 #43b047(땅과 진행 막대) · 빨강 #e52521과 파랑 #049cd8(두 모드의 쌍) · 노랑 #fbd000(못 미친 계획 점. 초록과 색각 이상 ΔE 14.9).
+     모든 표식은 3px 잉크 #1e1e1e 외곽선을 두르고, 색만으로 뜻을 전하지 않게 값이나 라벨이 함께 놓인다.
+       흰 판 위: 빨강과 파랑 색각 이상 ΔE 17.5 이상 · 일반 24.5(validate_palette.js --pairs all). 빨강과 초록은 한 그림에서 한 쌍으로 쓰지 않는다.
+       글자용 단계: 빨강 #c4161c, 파랑 #0a6fa8, 초록 #2b7d32. 빨간 글자는 계획에 5% 넘게 못 미친 값에만 쓴다. */
+  const C = {
+    ink: '#1e1e1e', body: '#3c3c3c', soft: '#5f6670', g1: '#c8c8c8', g3: '#efefef', white: '#ffffff', sky: '#bfe6fb', ground: '#ecd29c', land: '#cfeab2', landOff: '#e3f1d6', road: '#f6e3b4',
+    green: '#43b047', greenD: '#1d5a24', red: '#e52521', redUi: '#e60012', redT: '#c4161c', redL: '#ff5a4f', blue: '#049cd8', blueT: '#0a6fa8', gold: '#eda400', yellow: '#fbd000', track: '#e6e6e6',
+    generic: ['#4e79a7', '#f28e2b']
+  };
+
+  /* ================= 가상 데이터: 비즈니 게임즈(Vizney Games) 홀리데이 시즌 보고, 2026-11-27 ~ 12-24, 12-17 기준 =================
+     칸 = 도시 12 × 타이틀 5 × 날짜 28. 값은 10장 단위 정수라 어떤 합계도 그대로 맞는다. plan은 28일, act는 지난 21일.
+     Python(gen.py)으로 만들고 권역 필터의 모든 선택지에서 합계와 비율을 검산했다(check.py). 실제 회사의 타이틀 · 판매 숫자 · 거점 도시는 쓰지 않았다. */
+  const DATA = {"regions":[{"id":"W","en":"West","ko":"서부"},{"id":"MW","en":"Midwest","ko":"중서부"},{"id":"S","en":"South","ko":"남부"},{"id":"NE","en":"Northeast","ko":"북동부"}],"metros":[{"id":"LA","en":"Los Angeles","ko":"로스앤젤레스","r":"W","p":1965,"pl":1625,"h":13306,"hl":9841,"dg":15998,"ul":24708,"dl":13865},{"id":"PHX","en":"Phoenix","ko":"피닉스","r":"W","p":910,"pl":753,"h":6259,"hl":4694,"dg":7279,"ul":11080,"dl":6150},{"id":"DEN","en":"Denver","ko":"덴버","r":"W","p":1050,"pl":869,"h":7189,"hl":5235,"dg":8589,"ul":13476,"dl":7577},{"id":"MSP","en":"Minneapolis","ko":"미니애폴리스","r":"MW","p":674,"pl":562,"h":4359,"hl":3147,"dg":4980,"ul":8262,"dl":3985},{"id":"CHI","en":"Chicago","ko":"시카고","r":"MW","p":1532,"pl":1284,"h":9969,"hl":7428,"dg":11282,"ul":18150,"dl":8986},{"id":"CMH","en":"Columbus","ko":"콜럼버스","r":"MW","p":856,"pl":706,"h":5568,"hl":4007,"dg":6038,"ul":10378,"dl":4989},{"id":"DAL","en":"Dallas","ko":"댈러스","r":"S","p":1135,"pl":1030,"h":7283,"hl":5903,"dg":8240,"ul":14519,"dl":6989},{"id":"HOU","en":"Houston","ko":"휴스턴","r":"S","p":1269,"pl":1123,"h":8357,"hl":6472,"dg":9565,"ul":16206,"dl":8088},{"id":"BNA","en":"Nashville","ko":"내슈빌","r":"S","p":1244,"pl":1084,"h":8037,"hl":6322,"dg":9072,"ul":15283,"dl":7911},{"id":"MIA","en":"Miami","ko":"마이애미","r":"S","p":788,"pl":706,"h":5153,"hl":4008,"dg":5543,"ul":9582,"dl":4668},{"id":"PHL","en":"Philadelphia","ko":"필라델피아","r":"NE","p":1453,"pl":1187,"h":9887,"hl":7253,"dg":11183,"ul":17192,"dl":9079},{"id":"BOS","en":"Boston","ko":"보스턴","r":"NE","p":1296,"pl":1084,"h":8855,"hl":6591,"dg":10254,"ul":15300,"dl":8449}],"titles":[{"id":"SL","en":"Snowball League","ko":"스노볼 리그","price":49.99},{"id":"RP","en":"Rally Pals","ko":"랠리 팰즈","price":39.99},{"id":"CC","en":"Cloud Café Party","ko":"클라우드 카페 파티","price":34.99},{"id":"LV","en":"Lantern Valley","ko":"랜턴 밸리","price":39.99},{"id":"TH","en":"Tiny Harbor","ko":"타이니 하버","price":29.99}],"days":28,"done":21,"start":"2026-11-27","plan":[[[715,573,424,498,257,225,221,278,371,325,206,214,197,233,289,382,347,220,219,245,270,220,256,220,178,161,162,111],[532,416,330,358,192,165,161,196,260,244,144,145,148,156,216,268,244,163,161,172,182,158,198,170,122,113,113,80],[432,339,271,270,154,129,125,161,221,199,115,116,126,128,175,236,200,136,130,148,157,124,164,132,102,91,90,61],[607,447,372,409,211,183,181,229,317,272,166,175,172,181,239,307,292,185,187,195,218,175,229,201,149,129,131,90],[360,272,217,249,136,119,115,136,185,174,105,107,109,108,159,203,185,112,116,123,133,104,133,119,88,85,81,55]],[[326,264,207,212,119,99,106,130,169,157,94,94,89,98,131,178,162,103,100,111,124,93,122,102,85,70,76,48],[253,195,163,174,90,79,76,97,126,113,73,68,73,80,105,140,130,78,75,81,91,73,91,79,61,57,57,36],[231,175,132,156,79,67,67,86,113,102,63,62,66,66,91,122,108,70,72,74,83,67,86,70,53,48,52,34],[287,213,179,202,99,86,87,110,148,138,84,79,80,86,115,156,145,90,85,94,103,86,106,97,70,65,63,42],[186,142,108,124,66,55,56,70,93,82,49,52,49,55,73,98,90,54,55,63,62,51,69,59,46,42,38,27]],[[392,299,238,265,137,117,121,149,198,181,103,108,103,116,159,209,191,115,114,128,143,118,147,124,98,83,81,54],[302,242,184,207,111,95,92,123,153,135,89,85,89,94,129,159,149,97,98,97,108,92,112,93,72,69,66,44],[264,195,156,171,88,81,77,93,126,119,74,71,70,79,101,130,125,79,75,85,88,75,89,82,62,55,57,35],[380,279,217,228,127,107,109,140,189,165,102,98,106,115,154,200,170,114,114,122,134,106,128,116,85,82,81,51],[216,162,135,139,75,69,67,87,113,95,62,60,59,69,86,116,107,69,64,69,75,66,81,67,53,46,50,31]],[[270,189,163,174,96,79,79,102,136,123,71,75,74,78,104,140,125,83,76,86,90,75,95,79,62,54,56,38],[191,140,116,120,65,56,58,70,96,91,55,53,54,57,80,98,92,60,56,62,69,55,68,62,46,43,41,28],[172,124,104,106,61,53,53,63,88,76,49,50,46,50,72,87,83,50,50,56,63,50,64,55,41,37,36,25],[224,173,139,151,84,70,71,84,110,104,65,62,64,65,91,117,108,67,71,72,77,67,81,75,57,50,49,32],[137,101,81,90,47,40,39,48,67,57,38,36,35,41,54,69,63,39,41,45,46,39,45,40,32,29,30,19]],[[604,474,383,387,211,183,176,229,308,275,162,166,164,183,240,336,285,178,180,200,224,176,219,183,145,133,134,85],[432,322,249,280,145,120,127,161,197,186,111,112,116,125,165,226,195,124,124,131,145,123,149,135,105,91,92,57],[350,267,229,228,125,108,106,138,189,157,104,98,99,105,147,190,173,108,115,123,135,102,137,109,85,82,78,54],[464,352,297,315,174,145,140,188,238,218,137,135,131,142,189,260,219,137,147,162,160,141,178,147,110,100,104,71],[299,215,170,176,98,89,83,110,136,132,80,81,80,88,113,157,138,87,88,93,98,79,98,88,71,63,61,40]],[[334,239,188,217,109,97,99,126,162,143,90,84,88,98,128,168,147,96,93,104,107,89,112,102,78,70,71,45],[255,180,152,167,90,77,77,90,128,115,68,69,70,74,104,128,123,74,78,78,85,73,86,79,63,51,53,37],[218,159,134,145,75,63,65,81,112,100,58,58,62,64,86,119,102,62,67,70,79,60,78,66,54,48,45,31],[300,229,175,183,101,92,93,114,141,131,84,82,78,90,120,156,147,85,92,95,99,81,109,88,71,62,62,44],[168,117,95,107,55,47,49,60,81,72,45,46,44,47,63,83,82,49,50,54,58,49,56,52,40,36,34,24]],[[468,342,286,287,162,132,142,170,231,204,132,130,131,141,188,231,222,140,135,147,156,132,159,141,109,101,101,63],[332,255,205,229,122,102,107,125,178,150,99,95,92,104,145,183,170,104,101,106,117,94,124,107,80,75,74,49],[283,208,176,177,101,90,83,110,147,126,81,82,76,83,111,148,132,82,83,90,98,83,107,87,66,60,64,43],[386,299,243,247,141,125,125,152,200,178,107,107,115,118,165,209,184,120,116,136,136,114,143,123,91,85,84,56],[240,181,141,150,84,74,70,87,121,103,67,67,66,71,100,120,109,68,74,76,83,69,89,74,54,50,52,33]],[[562,418,312,369,194,160,160,199,263,244,147,157,157,170,212,298,255,167,170,177,189,151,191,174,134,121,123,82],[435,325,254,283,145,127,124,156,222,199,117,112,119,130,179,233,199,134,124,146,147,129,156,129,98,87,97,59],[373,270,205,222,123,111,113,130,186,163,98,96,94,105,150,190,176,104,108,120,123,108,124,109,85,78,75,52],[531,364,303,332,184,153,151,183,263,227,134,138,146,159,195,255,232,150,152,166,175,142,175,161,120,111,105,73],[272,212,178,190,98,82,85,109,147,124,76,77,75,83,119,147,129,86,86,92,103,85,97,90,68,61,61,40]],[[569,401,342,374,204,173,162,207,290,248,159,148,150,171,216,303,259,169,171,178,205,156,202,171,137,119,123,77],[406,289,243,263,140,118,124,151,189,175,112,114,114,120,159,203,188,124,121,132,134,117,145,130,93,86,83,57],[304,233,188,197,105,96,93,113,151,143,81,81,81,89,123,161,150,92,90,102,112,84,112,94,71,69,63,43],[430,330,259,291,150,134,132,167,229,201,117,118,126,139,173,228,218,131,134,149,157,125,158,138,109,91,98,62],[267,207,159,177,100,79,85,106,136,126,72,78,76,81,105,144,128,82,81,85,93,74,95,87,65,56,56,38]],[[305,237,181,193,105,94,97,122,157,143,88,89,87,91,123,161,149,95,89,97,113,92,114,93,71,65,65,46],[225,166,131,138,73,67,64,80,102,98,61,62,60,63,87,114,102,64,66,68,74,63,78,65,54,48,47,32],[196,141,114,126,70,61,57,72,101,87,52,52,57,59,78,102,94,57,61,65,71,54,72,61,47,43,44,27],[274,207,158,167,94,80,83,101,127,126,72,71,70,84,108,137,129,82,79,87,92,76,93,83,64,54,58,39],[150,113,85,97,50,43,43,54,73,66,39,41,39,43,57,73,70,46,43,49,49,42,53,43,34,30,33,22]],[[568,399,322,345,193,167,166,200,288,260,150,153,154,172,231,298,267,162,165,183,200,152,201,170,139,119,119,76],[405,307,254,266,137,116,120,154,205,180,114,110,111,128,158,215,197,128,118,129,140,117,142,132,99,89,91,57],[362,266,209,240,125,104,110,138,172,167,102,101,94,101,144,191,165,109,107,120,123,106,129,115,83,79,76,52],[447,363,283,305,170,133,140,178,239,202,124,132,131,133,184,242,232,135,137,146,165,127,168,142,110,101,96,68],[319,227,189,193,105,95,94,120,146,136,82,84,81,93,124,166,148,90,93,96,103,91,105,96,75,66,68,45]],[[517,404,301,322,184,161,152,192,263,229,145,137,140,163,207,279,249,156,155,174,183,150,184,163,130,116,107,74],[398,288,240,246,134,110,110,144,182,180,103,107,100,113,152,191,185,117,118,124,137,105,142,120,95,78,79,54],[317,238,201,210,112,93,100,119,155,145,89,88,90,98,131,173,155,97,99,104,110,96,114,98,78,69,72,47],[438,334,249,293,154,136,132,170,216,199,124,126,118,130,171,232,206,135,135,140,147,121,152,133,102,93,91,65],[255,184,144,169,90,71,78,95,118,112,66,66,67,72,96,125,119,74,78,82,87,73,86,78,57,55,51,37]]],"act":[[[966,753,563,568,267,258,247,287,408,359,221,237,203,254,404,581,503,318,291,356,367],[596,520,382,385,187,177,172,197,252,234,128,145,150,151,264,368,324,194,191,225,227],[542,414,322,274,150,137,128,158,238,205,110,126,119,130,231,342,256,169,168,201,213],[442,318,267,261,120,117,116,140,199,171,101,114,99,104,187,242,225,147,141,156,179],[386,303,231,238,128,112,114,119,181,161,92,106,102,99,196,260,218,139,142,146,165]],[[420,357,257,230,122,106,121,132,190,171,93,101,90,102,186,252,236,134,140,154,166],[302,217,193,176,88,75,75,87,117,111,68,68,69,83,124,176,176,99,91,106,114],[254,198,145,138,73,64,63,73,108,90,56,57,60,63,103,141,136,79,76,89,94],[183,145,121,118,55,51,56,58,91,79,48,49,43,47,81,118,104,65,60,71,78],[208,147,114,114,63,50,52,63,86,76,41,48,43,47,89,124,108,64,65,72,70]],[[478,336,288,272,132,123,137,146,201,171,94,105,107,118,218,296,254,142,150,177,186],[320,253,190,200,102,90,91,115,137,124,75,77,81,83,151,191,174,108,107,119,120],[287,224,163,163,83,76,76,80,118,113,66,67,66,71,128,157,149,93,91,107,106],[280,207,149,135,78,69,65,83,118,99,58,57,64,71,115,154,134,89,86,89,99],[245,192,159,143,75,65,66,79,104,94,55,62,55,66,107,141,135,86,74,84,94]],[[349,239,200,188,98,88,89,103,150,124,71,87,79,83,141,203,183,107,97,124,133],[220,154,130,122,64,55,59,63,88,83,51,54,52,57,102,121,111,73,66,78,82],[177,127,112,92,55,48,50,51,81,67,39,47,38,42,82,102,93,58,58,65,68],[160,118,103,94,53,44,43,51,68,61,36,39,39,38,70,94,82,53,55,56,56],[142,104,85,83,43,37,34,40,59,47,31,31,31,36,59,85,74,42,42,54,49]],[[787,568,460,436,228,196,197,224,314,268,158,180,161,182,313,465,402,229,229,267,291],[452,349,275,255,132,116,129,142,193,175,96,108,106,115,188,271,232,145,142,150,167],[418,307,254,238,120,115,113,139,184,156,98,101,92,100,194,257,218,128,143,154,175],[345,246,196,199,101,85,89,104,140,126,78,83,81,87,151,207,178,108,108,127,125],[351,228,178,182,89,91,85,102,133,130,76,79,73,81,136,201,181,105,106,110,124]],[[383,289,227,225,105,95,109,115,162,134,82,85,84,100,162,240,183,121,120,133,135],[300,193,165,169,82,77,76,80,121,103,64,67,65,72,121,174,150,88,90,99,107],[237,177,140,131,65,60,67,72,105,90,50,54,55,59,107,150,131,74,74,82,89],[193,154,105,97,52,49,52,59,73,70,44,44,40,50,88,116,109,58,60,68,68],[176,131,105,98,52,46,49,51,72,65,38,44,41,43,73,106,100,58,54,66,65]],[[544,407,343,291,148,133,147,165,239,185,127,131,120,143,226,314,285,163,166,189,204],[343,258,221,216,106,99,99,104,159,136,88,86,82,87,171,215,204,119,110,126,137],[295,213,171,164,90,85,75,92,126,107,70,76,64,75,130,182,159,90,90,104,112],[257,208,155,148,85,73,80,87,115,106,58,62,68,70,120,167,144,85,78,96,101],[257,195,144,134,77,71,65,78,110,94,60,65,59,68,122,147,126,83,80,94,98]],[[642,438,341,361,191,149,155,183,240,219,136,158,138,154,251,398,307,202,198,225,215],[428,292,242,223,117,102,112,128,182,156,91,93,95,99,186,240,218,135,128,162,149],[341,244,194,174,97,91,101,103,143,125,73,76,70,81,151,198,187,101,102,126,124],[319,233,197,182,96,85,89,94,143,120,71,76,72,87,129,177,165,104,99,116,114],[280,214,178,160,78,69,72,92,122,105,60,69,59,71,132,160,145,85,90,103,111]],[[619,463,358,367,199,162,151,187,263,223,137,146,133,158,256,384,299,201,199,203,235],[413,272,235,213,122,98,105,126,154,146,84,94,93,103,165,231,198,123,119,151,141],[286,239,179,160,83,84,76,86,124,121,62,66,64,69,127,183,161,96,97,109,123],[272,195,154,160,74,72,70,85,122,100,59,63,67,73,119,153,144,89,91,103,104],[264,209,146,150,82,69,71,84,115,97,59,70,65,71,107,153,134,82,86,96,100]],[[365,286,199,196,99,95,101,121,162,145,81,88,81,93,161,227,183,121,106,123,149],[256,171,148,138,67,65,62,67,96,87,53,57,54,56,109,134,121,73,77,77,91],[199,156,119,124,63,57,57,63,88,79,44,47,53,52,89,130,110,69,66,78,80],[165,127,98,97,48,46,45,55,72,70,37,38,39,43,77,101,96,55,50,63,63],[175,132,99,96,49,42,44,51,70,63,37,40,38,40,67,88,91,53,51,60,62]],[[714,490,393,368,186,174,170,184,299,269,143,162,159,165,287,413,368,199,204,246,248],[419,320,280,238,127,109,124,137,195,156,105,98,101,122,190,261,252,152,135,147,173],[417,283,232,233,119,106,107,125,167,157,95,103,84,100,179,230,216,123,129,150,150],[318,241,178,177,96,75,88,100,140,110,63,73,71,73,127,189,184,102,94,102,127],[368,250,221,202,99,100,97,110,142,130,74,88,80,93,152,216,181,116,110,121,134]],[[631,468,347,346,182,174,162,196,291,242,149,152,143,174,287,403,345,197,207,238,248],[429,331,273,243,122,100,108,126,163,158,90,107,87,110,186,239,240,137,130,157,162],[350,255,219,189,95,82,101,99,136,132,76,78,83,92,153,206,180,113,107,121,131],[266,206,147,154,80,76,77,84,114,104,63,71,60,73,116,170,152,96,92,93,98],[266,203,162,163,82,64,75,86,105,97,58,61,60,64,114,164,135,81,87,97,107]]],"hours":{"W":{"hh":[276,133,73,58,56,60,112,240,240,112,62,81,158,158,82,73,132,223,230,177,225,388,511,453],"tv":[39,30,30,29,29,29,30,31,41,70,116,140,117,84,105,195,260,257,355,644,823,630,291,95]},"MW":{"hh":[132,63,39,33,33,36,66,142,142,66,37,48,93,93,49,43,78,132,140,118,162,259,303,239],"tv":[28,24,24,24,24,24,24,26,33,57,94,114,95,68,86,159,218,241,365,597,653,427,173,55]},"S":{"hh":[230,110,64,54,53,58,107,229,229,107,59,77,151,151,79,69,126,213,223,182,245,403,491,402],"tv":[49,34,33,33,33,33,33,35,46,78,128,155,130,93,117,215,284,264,333,637,902,768,390,133]},"NE":{"hh":[194,94,50,38,37,40,74,158,158,74,41,53,104,104,54,48,87,147,151,112,138,244,333,308],"tv":[27,21,20,20,20,20,21,22,28,49,80,97,81,58,73,135,180,178,246,445,569,436,201,66]}}};
+  const M = DATA.metros, TT = DATA.titles, N = DATA.days, DONE = DATA.done, LEFT = N - DONE, P = DATA.plan, A = DATA.act;
+  const RIDS = DATA.regions.map(r => r.id);
+  const VIEWS = ['ALL'].concat(RIDS);
+  const PARAM = { ALL: null, W: 'west', MW: 'midwest', S: 'south', NE: 'northeast' };
+  const qs = new URLSearchParams(location.search);
+  const qReg = (qs.get('region') || '').toLowerCase();
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qReg) || 'ALL', mode: 'with', code: 'js' };
+  const L = () => T[state.lang];
+  const KO = () => state.lang === 'ko';
+  const nm = o => o[state.lang];
+  const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const BLOG = { ko: 'https://kr.vizney.com/', en: 'https://www.vizney.com/' };
+  const FROM_BLOG = (() => {
+    const hosts = ['kr.vizney.com', 'www.vizney.com', 'vizney.com'];
+    const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
+    return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
+  })();
+  const SLUG = location.pathname.split('/').filter(Boolean)[0] || 'nintendo';
+
+  /* ================= 도우미 ================= */
+  const sum = a => a.reduce((s, x) => s + x, 0);
+  const range = n => Array.from({ length: n }, (_, i) => i);
+  function setAttrs(e, a) {
+    if (!a) return;
+    for (const [k, v] of Object.entries(a)) {
+      if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k === 'style' && typeof v === 'object') for (const [p, x] of Object.entries(v)) e.style.setProperty(p, x);
+      else e.setAttribute(k, v === true ? '' : v);
+    }
+  }
+  function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k instanceof Node ? k : document.createTextNode(String(k))); } }
+  function h(tag, attrs, ...kids) { const e = document.createElement(tag); setAttrs(e, attrs); add(e, kids); return e; }
+  function sv(tag, attrs, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, attrs); add(e, kids); return e; }
+  const anim = a => a && !REDUCE;
+  // 한국어에서 숫자와 뒤따르는 말이 줄에서 갈라지지 않게 묶는다
+  const glue = str => KO() ? String(str).replace(/([0-9%])(?=[가-힣])/g, '$1\u2060') : String(str);
+  const plain = str => String(str).replace(/\u2060/g, '').replace(/<\/?[sg]>/g, '');
+  const trim = s => s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  const comma = n => Math.round(n).toLocaleString('en-US');
+  // 문장 안의 <s>…</s>(못 미침, 빨강)와 <g>…</g>(여유, 초록)를 span으로
+  function rich(str) {
+    const out = [], re = /<([sg])>(.*?)<\/\1>/g;
+    let last = 0, m;
+    const s = glue(str);
+    while ((m = re.exec(s))) { if (m.index > last) out.push(s.slice(last, m.index)); out.push(h('span', { class: m[1], text: m[2] })); last = m.index + m[0].length; }
+    if (last < s.length) out.push(s.slice(last));
+    return out;
+  }
+  const setRich = (el, str) => { el.replaceChildren(...rich(str)); return el; };
+  const ctx = document.createElement('canvas').getContext('2d');
+  const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k);
+  function tw(text, size, weight, fam) { ctx.font = `${weight || 300} ${size}px ${fam ? cssv(fam) : cssv('--font')}`; return ctx.measureText(text).width; }
+
+  /* 숫자 표기
+     판매 · 플레이어: 영어 1.86M · 590K · 8.6K, 한국어 186만 · 59.0만 · 8,600 (뒤에 장 · 명)
+     돈: 영어 $75.9M, 한국어 7,593만 달러. 비율: 82% · +6 pts / +6%p. 날짜: 12/17 · 12.17. 부호는 진짜 마이너스(−) */
+  function un(v) {
+    if (KO()) return v >= 1e6 ? comma(v / 1e4) + '만' : v >= 1e4 ? (v / 1e4).toFixed(1) + '만' : comma(Math.round(v / 100) * 100);
+    return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'K' : (v / 1e3).toFixed(1) + 'K';
+  }
+  const unU = v => un(v) + (KO() ? ' 장' : '');
+  // 표: 천 장 단위(590K · 59.0만), 합계도 같은 단위(1,860K · 186.0만)
+  const unK = k => KO() ? (k / 10).toFixed(1) + '만' : comma(k) + 'K';
+  function parts(s) { const m = /^([^\d]*)([\d.,:]+)(.*)$/.exec(s); return [m[1], m[2], m[3]]; }
+  const money = v => KO() ? comma(v / 1e4) + '만 달러' : '$' + (v / 1e6).toFixed(1) + 'M';
+  const pc = r => Math.round(r * 100);
+  // 상태 색 하나: 계획 이상 초록, 5% 이내 흰색, 5% 넘게 미달 빨강(그림 1의 주 띠, 점수판 막대, 월드맵, 표가 같이 쓴다)
+  const stFill = pr => pr >= 100 ? C.green : pr >= 95 ? '#fff' : C.red;
+  const sgn = (v, body) => (v < 0 ? '−' : '+') + body;
+  const dateOf = k => { const d = new Date(Date.UTC(2026, 10, 27 + k)); return { m: d.getUTCMonth() + 1, d: d.getUTCDate(), w: d.getUTCDay() }; };
+  const md = k => { const x = dateOf(k); return KO() ? `${x.m}.${x.d}` : `${x.m}/${x.d}`; };
+  const WD = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], ko: ['일', '월', '화', '수', '목', '금', '토'] };
+  const dayName = k => { const x = dateOf(k); return KO() ? `${x.m}월 ${x.d}일 ${WD.ko[x.w]}요일` : `${WD.en[x.w]} ${x.m}/${x.d}`; };
+  const hourName = hr => KO() ? (hr === 0 ? '자정' : hr === 12 ? '정오' : (hr < 12 ? '오전 ' : '오후 ') + (hr % 12) + '시') : (hr % 12 || 12) + (hr < 12 ? ' AM' : ' PM');
+  const hourShort = hr => KO() ? hr + '시' : (hr % 12 || 12) + (hr < 12 ? ' AM' : ' PM');
+  // 받침에 따라 조사 고르기(이/가, 은/는, 과/와)
+  function jo(word, pair) { const c = word.charCodeAt(word.length - 1); const has = c >= 0xac00 && c <= 0xd7a3 ? (c - 0xac00) % 28 > 0 : /[0-9]$/.test(word) ? /[013678]$/.test(word) : false; return word + (has ? pair[0] : pair[1]); }
+  const listOf = a => KO() ? a.map((x, i) => i < a.length - 1 ? jo(x, ['과', '와']) : x).join(' ') : a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  // 반올림한 값을 더하면 합계와 맞게, 나머지가 큰 줄부터 올린다
+  function roundSum(vals, unit) {
+    const ex = vals.map(v => v / unit), fl = ex.map(Math.floor), rest = Math.round(sum(vals) / unit) - sum(fl);
+    ex.map((v, i) => [v - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, rest)).forEach(([, i]) => fl[i]++);
+    return fl;
+  }
+
+  function tipNodes(head, rows, sub) {
+    return [h('div', { class: 'tip-h', text: glue(head) }), sub ? h('div', { class: 'tip-s', text: glue(sub) }) : null].concat(rows.filter(Boolean).map(r => h('div', { class: 'tip-r' },
+      r.key ? h('i', { class: r.kind || null, style: { '--c': r.key } }) : null,
+      h('b', { text: glue(r.value) }), r.label ? h('span', { class: r.tone || null, text: glue(r.label) }) : null)));
+  }
+  function placeTip(host, nodes, ax, ayTop, ayBottom) {
+    const tip = $(':scope > .tip', host);
+    tip.replaceChildren(...nodes.filter(Boolean));
+    const cw = host.clientWidth, ch = host.clientHeight, w = tip.offsetWidth, th = tip.offsetHeight, gap = 12, mid = (ayTop + ayBottom) / 2;
+    const cx = l => Math.max(4, Math.min(cw - w - 4, l)), cy = y => Math.max(4, Math.min(ch - th - 4, y));
+    const options = [
+      [cx(ax - w / 2), ayTop - gap - th, ayTop - gap - th >= 4],
+      [ax + gap, cy(mid - th / 2), ax + gap + w <= cw - 4],
+      [ax - gap - w, cy(mid - th / 2), ax - gap - w >= 4],
+      [cx(ax - w / 2), ayBottom + gap, ayBottom + gap + th <= ch - 4]
+    ];
+    const [left, top] = options.find(o => o[2]) || options[1];
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+    tip.classList.add('on');
+  }
+  const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height }; };
+  function keyStep(e, cur, n) {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = n - 1;
+    else if (k === 'Escape') i = -1;
+    if (i === null) return null;
+    e.preventDefault();
+    return k === 'Escape' ? -1 : Math.max(0, Math.min(n - 1, i));
+  }
+  function srTable(caption, head, rows) {
+    return h('table', null, h('caption', { text: plain(caption) }),
+      h('thead', null, h('tr', null, head.map(x => h('th', { scope: 'col', text: plain(x) })))),
+      h('tbody', null, rows.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', j ? { text: plain(c) } : { scope: 'row', text: plain(c) }))))));
+  }
+  const say = msg => { $('#live').textContent = plain(msg); };
+  const sayRows = (hd, rows) => hd + ': ' + rows.filter(Boolean).map(r => r.value + ' ' + (r.label || '')).join(', ');
+  // 여러 표식이 있는 그림: 포인터는 가장 가까운 것, 키보드는 방향키로 하나씩
+  function wireItems(host, plot, n, cur, nearest, show, clear) {
+    const go = i => { if (i == null || i < 0) { clear(); hideTip(host); return; } cur.i = i; show(i); };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(); go(nearest(e.clientX - b.left, e.clientY - b.top)); };
+    plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
+    plot.onfocus = () => go(Math.min(cur.i, n - 1));
+    plot.onblur = () => go(-1);
+    plot.onkeydown = e => { const i = keyStep(e, cur.i, n); if (i === null) return; go(i); if (i >= 0 && cur.say) say(cur.say(i)); };
+  }
+  function wireRows(host, list, rowSel, cur, show) {
+    const rows = () => $$(rowSel, list);
+    const pickRow = i => { rows().forEach((r, k) => r.classList.toggle('on', k === i)); if (i == null || i < 0) { hideTip(host); return; } cur.i = i; show(i, rows()[i]); };
+    list.onpointermove = e => { const r = e.target.closest(rowSel); if (r && list.contains(r)) pickRow(rows().indexOf(r)); };
+    list.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== list) pickRow(-1); };
+    list.onfocus = () => pickRow(Math.min(cur.i, rows().length - 1));
+    list.onblur = () => pickRow(-1);
+    list.onkeydown = e => { const i = keyStep(e, cur.i, rows().length); if (i === null) return; pickRow(i); if (i >= 0) say(rows()[i].dataset.say || rows()[i].textContent); };
+  }
+
+  /* ================= 사실: 권역 필터마다 =================
+     모든 카드는 칸을 더해 쓴다. Python 검산(check.py view)과 같은 식. */
+  const FC = {};
+  function facts(v = state.view) {
+    if (FC[v]) return FC[v];
+    const mi = range(M.length).filter(i => v === 'ALL' || M[i].r === v), J = range(TT.length);
+    const S = (arr, ii, jj, k0, k1) => { let s = 0; for (const i of ii) for (const j of jj) for (let k = k0; k < k1; k++) s += arr[i][j][k]; return s * 10; };
+    const dayA = range(DONE).map(k => S(A, mi, J, k, k + 1)), dayP = range(N).map(k => S(P, mi, J, k, k + 1));
+    const units = sum(dayA), planTd = sum(dayP.slice(0, DONE)), goal = sum(dayP), rest = goal - planTd;
+    const F = { v, mi, dayA, dayP, units, planTd, goal, rest, pg: units / goal, pace: planTd / goal, pp: units / planTd,
+      need: (goal - units) / LEFT, planDay: rest / LEFT, needR: (goal - units) / rest - 1 };
+    F.req = dayP.slice(DONE).map(p => p * (goal - units) / rest);
+    F.weeks = [0, 1, 2].map(w => sum(dayA.slice(7 * w, 7 * w + 7)) / sum(dayP.slice(7 * w, 7 * w + 7)));
+    F.rev = sum(J.map(j => S(A, mi, [j], 0, DONE) * TT[j].price)); F.revP = F.rev / sum(J.map(j => S(P, mi, [j], 0, DONE) * TT[j].price));
+    const ms = k => sum(mi.map(i => M[i][k]));
+    F.players = ms('p') * 100; F.playersG = ms('p') / ms('pl') - 1;
+    F.mins = ms('h') / ms('p') * 60; F.minsD = F.mins - ms('hl') / ms('pl') * 60;
+    F.dig = ms('dg') * 10 / units; F.digD = (F.dig - ms('dl') / ms('ul')) * 100;
+    const cell = (ii, jj) => { const u = S(A, ii, jj, 0, DONE), p = S(P, ii, jj, 0, DONE), g = S(P, ii, jj, 0, N); return { u, p, g, pp: u / p, pr: pc(u / p), pg: u / g, pace: p / g, togo: g - u, need: (g - u) / LEFT, planDay: (g - p) / LEFT }; };
+    F.titles = J.map(j => Object.assign(cell(mi, [j]), { j, t: TT[j] })).sort((a, b) => b.u - a.u);
+    F.metros = mi.map(i => Object.assign(cell([i], J), { i, m: M[i] }));
+    F.allMetros = range(M.length).map(i => Object.assign(cell([i], J), { i, m: M[i], on: mi.includes(i) }));
+    F.regions = DATA.regions.map(r => Object.assign(cell(range(M.length).filter(i => M[i].r === r.id), J), { r }));
+    F.region = DATA.regions.find(r => r.id === v) || null;
+    // 표 1의 열: 전체에서는 권역 넷, 권역을 고르면 그 권역의 도시
+    F.cols = v === 'ALL' ? DATA.regions.map(r => ({ o: r, ii: range(M.length).filter(i => M[i].r === r.id) })) : mi.map(i => ({ o: M[i], ii: [i] }));
+    F.grid = F.titles.map(t => F.cols.map(c => cell(c.ii, [t.j])));
+    F.colTot = F.cols.map(c => cell(c.ii, J));
+    const rr = v === 'ALL' ? RIDS : [v];
+    F.hh = range(24).map(hr => sum(rr.map(r => DATA.hours[r].hh[hr])) * 100); F.tv = range(24).map(hr => sum(rr.map(r => DATA.hours[r].tv[hr])) * 100);
+    F.hhShare = sum(F.hh) / (sum(F.hh) + sum(F.tv));
+    F.hhPeak = F.hh.indexOf(Math.max(...F.hh)); F.tvPeak = F.tv.indexOf(Math.max(...F.tv));
+    F.cross = range(24).slice(F.tvPeak).find(hr => F.hh[hr] > F.tv[hr]); if (F.cross === undefined) F.cross = null;
+    return (FC[v] = F);
+  }
+
+  /* ================= 문구 ================= */
+  const needEn = F => { const x = Math.round(F.needR * 100), n = un(F.need); return Math.abs(F.needR) < .01 ? `The last week needs ${n} a day, right on plan.` : x > 0 ? `The last week needs <s>${n} a day, ${x}% above plan</s>.` : `The last week needs only <g>${n} a day, ${-x}% below plan</g>.`; };
+  const needKo = F => { const x = Math.round(F.needR * 100), n = unU(F.need); return Math.abs(F.needR) < .01 ? `마지막 주에는 계획대로 하루 ${n}이면 됩니다.` : x > 0 ? `마지막 주에는 <s>하루 ${n}, 계획보다 ${x}% 더</s> 팔아야 합니다.` : `마지막 주에는 <g>하루 ${n}, 계획보다 ${-x}% 적게</g> 팔아도 됩니다.`; };
+  const missed = F => F.titles.filter(t => t.u < t.p), worst = F => F.titles.slice().sort((a, b) => a.pp - b.pp)[0];
+  const redMetros = F => F.metros.filter(m => m.pr < 95).sort((a, b) => a.pr - b.pr);
+  const T = {
+    en: {
+      docTitle: 'Nintendo style · Vizney Games holiday season report',
+      company: 'Vizney Games', report: 'Holiday season report', when: '11/27/26 – 12/24/26, as of 12/17', viewLabel: 'Region',
+      views: { ALL: 'All U.S.', W: 'West', MW: 'Midwest', S: 'South', NE: 'Northeast' },
+      the: { W: 'The West', MW: 'The Midwest', S: 'The South', NE: 'The Northeast' },
+      hud: {
+        label: 'Key numbers', units: 'Units', rev: 'Revenue', players: 'Players', time: 'Play time', digital: 'Digital', left: 'Time',
+        unitsS: F => `${pc(F.pp)}% of plan, ${pc(F.pg)}% of goal`, revS: F => `${pc(F.revP)}% of plan`,
+        ly: 'vs last year', timeS: 'h:m a week,', min: 'm', pts: ' pts', leftS: `days left, to ${'12/24'}`
+      },
+      headline: F => (F.region ? `${T.en.the[F.v]} is at ${pc(F.pg)}% of its goal with ${LEFT} days left. ` : `${pc(F.pg)}% of the goal with ${LEFT} days left. `) + needEn(F),
+      f1: {
+        n: 'Fig. 1 · Units a day', miss: 'Daily plan: missed', hit: 'reached', next: 'to come', need: 'needed a day',
+        week: w => `WEEK ${w}`, needs: 'WEEK 4 NEEDS', needsS: 'NEEDS', now: 'NOW', goal: 'GOAL', plan: 'plan', soFar: F => `${un(F.units)} so far`,
+        rate: F => `${un(F.need)} a day, plan ${un(F.planDay)}`, bf: 'Black Friday', cm: 'Cyber Monday',
+        aria: 'Units sold per day against the daily plan, with the season goal pole',
+        tUnits: 'units', tPlan: 'plan', tVs: 'vs plan', tNeed: 'needed', tCum: 'of the goal so far',
+        sr: 'Units and plan by day', srHead: ['Day', 'Units', 'Plan', 'Needed']
+      },
+      s1: 'Titles', s2: 'World map',
+      f2: {
+        n: 'Fig. 2 · Scoreboard', sub: 'Units against each title’s season goal; the dot is where the plan stands today',
+        title: F => { const ms = missed(F), n = ms.length, w = worst(F).t.en; return n === 0 ? 'All five titles are at or above plan' : n === 1 ? `${ms[0].t.en} is the one title behind plan` : n === 4 ? `Only ${F.titles.find(t => t.u >= t.p).t.en} is ahead of plan` : n === 5 ? `No title is at plan; ${w} is furthest behind` : `${n} titles are behind plan; ${w} is furthest behind`; },
+        cols: ['RANK', 'TITLE', 'UNITS', 'TO SEASON GOAL', 'TO GO'], ord: ['1ST', '2ND', '3RD', '4TH', '5TH'],
+        tUnits: 'units to date', tGoal: 'season goal', tPlan: 'plan to date', tVs: 'vs plan to date', tNeed: 'a day to reach the goal',
+        sr: 'Units by title against the season goal', srHead: ['Title', 'Units', 'Season goal', 'Of goal', 'Plan to date', 'To go']
+      },
+      f3: {
+        n: 'Fig. 3 · Handheld or TV', sub: 'Players by hour of day, average day this season',
+        title: F => { const d = (F.hhPeak - F.tvPeak + 24) % 24, a = `Handheld is ${pc(F.hhShare)}% of play time and peaks at ${hourName(F.hhPeak)}`; return d === 0 ? a + ', the same hour as TV' : d <= 12 ? `${a}, ${d} hour${d > 1 ? 's' : ''} after TV` : `${a}, ${24 - d} hour${24 - d > 1 ? 's' : ''} before TV`; },
+        hh: 'HANDHELD', tv: 'TV', of: 'of play time', tHh: 'handheld mode', tTv: 'TV mode',
+        sr: 'Players by hour and mode', srHead: ['Hour', 'Handheld mode', 'TV mode']
+      },
+      f4: {
+        n: 'Fig. 4 · Plan by metro', sub: 'Units by metro against plan to date; circle area is units',
+        title: F => {
+          if (F.region) { const red = redMetros(F), best = F.metros.slice().sort((a, b) => b.pr - a.pr)[0]; return red.length ? `${listOf(red.map(m => m.m.en))} ${red.length > 1 ? 'are' : 'is'} more than 5% behind plan` : `${best.m.en} leads ${T.en.the[F.v].replace('The', 'the')} at ${best.pr}% of plan`; }
+          const beh = F.regions.filter(r => r.pr < 95);
+          if (!beh.length) return 'Every region is within 5% of plan';
+          if (beh.length > 1) return `${listOf(beh.map(r => T.en.the[r.r.id]))} are more than 5% behind plan`;
+          const red = F.allMetros.filter(m => m.m.r === beh[0].r.id && m.pr < 95).sort((a, b) => a.pr - b.pr);
+          return `${T.en.the[beh[0].r.id]} is the one region more than 5% behind plan` + (red.length ? `: ${listOf(red.map(m => m.m.en))}` : '');
+        },
+        k1: 'At or above plan', k2: 'Within 5%', k3: 'More than 5% behind', side: 'Plan to date',
+        units: u => `${un(u)} units`, gap: c => c.pr === 100 ? 'on plan' : `${sgn(c.u - c.p, un(Math.abs(c.u - c.p)))} vs plan`,
+        tUnits: 'units to date', tPlan: 'plan to date', tVs: 'of plan',
+        sr: 'Units and plan to date by metro', srHead: ['Metro', 'Region', 'Units', 'Plan to date', 'Of plan']
+      },
+      t1: {
+        n: F => F.region ? 'Table 1 · Title by metro' : 'Table 1 · Title by region', sub: F => `Units to date, and % of plan to date by ${F.region ? 'metro' : 'region'}, in the map’s colours`,
+        title: F => { const w = worst(F), row = F.grid[F.titles.indexOf(w)], k = row.filter(c => c.pr < 95).length, n = row.length, word = F.region ? 'metro' : 'region'; return k === 0 ? `No title is more than 5% behind in any ${word}` : k === n ? `${w.t.en} is at ${Math.min(...row.map(c => c.pr))}–${Math.max(...row.map(c => c.pr))}% of plan in ${n === 2 ? 'both' : 'all ' + n} ${word}s` : `${w.t.en} is more than 5% behind in ${k} of ${n} ${word}s`; },
+        head: ['Title', 'Units', '', 'vs plan'], need: 'Needs a day', colNote: '% of plan', total: 'All titles', planDay: v => `plan ${v}`,
+        note: 'Units are rounded to the nearest thousand and add up to the total. “Needs a day” is the season goal minus units to date, over the 7 days left.',
+        tUnits: 'units to date', tPlan: 'plan to date', tGoal: 'season goal', tNeed: 'a day to reach the goal'
+      },
+      build: {
+        t: 'How it’s built',
+        p: 'An AI coding agent built this screen from one file, DASHBOARD.md. Add the same file to your project and ask for a dashboard in your own words.',
+        spec: 'Read DASHBOARD.md', cta: 'Get one for your company',
+        steps: [['Add the package', 'One command puts DASHBOARD.md and the agent skill in your project.'], ['Ask in your own words', 'Say which report you need. The agent follows the spec for layout, charts, numbers and colour.'], ['Check it against the spec', 'The spec ends with a checklist, so a person or the agent can review any screen.']],
+        pkg: 'Package', pkgSub: 'what gets added', files: { 'DASHBOARD.md': 'the spec', 'SKILL.md': 'agent skill', 'tokens.css': 'CSS tokens', 'prompt.md': 'prompts' },
+        get: 'Add it to a project', getNote: 'Run it in the project folder.', zip: 'Download the zip',
+        modes: ['Without the spec', 'With DASHBOARD.md'], checksT: 'DASHBOARD.md checks', checksOk: '5 of 5 pass', checksBad: '0 of 5 pass',
+        checks: () => state.mode === 'with' ? [[1, 'Sky #bfe6fb above a ground band, dates on the band'], [2, 'Ground height is units a day: one green #43b047 with a 3px ink outline'], [3, 'Plan is one dot a day: yellow #fbd000 where it was missed, hollow for days to come, a small ink dot where reached'], [4, 'Days left are dashed columns at the rate the goal needs'], [5, 'A goal pole carries the season total; the title states the result']]
+          : [[1, 'Field names as axis labels, a grid on white'], [2, 'One default colour per series'], [3, 'Plan is a second bar beside each day'], [4, 'Days left are blank'], [5, 'The title names the chart, not the result']],
+        generic: 'Sum of units and plan_units by date', genericSub: 'course.csv', generated: 'Drawn without the spec: default colours, field names, no goal.',
+        wbNote: 'Drawn from course.csv with the tokens in DASHBOARD.md.', run: 'Run again', built: 'Built', drawing: 'Drawing…', lines: n => `${n} lines`, copied: 'Copied', cmdCopied: 'Command copied',
+        cap: 'The same prompt and DASHBOARD.md work with any AI coding agent.'
+      },
+      catName: 'Nintendo style', words: 'Playful, Course, Bright',
+      note: 'A sample screen. Vizney Games, its titles and every number are fictional.',
+      notice: 'Not an official Nintendo design, and not affiliated with or endorsed by Nintendo. A reference style read from the design visible on its public website (nintendo.com) and other public touchpoints such as products and printed materials. It includes no logos, characters, proprietary typefaces, photos or data. Trademarks belong to their owners.',
+      back: { post: '← Back to the post', catalog: '← Back to the catalog' }
+    },
+    ko: {
+      docTitle: 'Nintendo 스타일 · 비즈니 게임즈 홀리데이 시즌 보고',
+      company: '비즈니 게임즈', report: '홀리데이 시즌 보고', when: '2026.11.27 – 12.24, 12.17 기준', viewLabel: '권역',
+      views: { ALL: '미국 전체', W: '서부', MW: '중서부', S: '남부', NE: '북동부' },
+      hud: {
+        label: '핵심 숫자', units: '판매', rev: '매출', players: '플레이어', time: '플레이 시간', digital: '디지털', left: '남은 날',
+        unitsS: F => `계획의 ${pc(F.pp)}%, 목표의 ${pc(F.pg)}%`, revS: F => `계획의 ${pc(F.revP)}%`,
+        ly: '지난해보다', timeS: '주당,', min: '분', pts: '%p', leftS: '12.24까지'
+      },
+      headline: F => (F.region ? `${T.ko.views[F.v]}는 ` : '') + `${LEFT}일을 남기고 목표의 ${pc(F.pg)}%. ` + needKo(F),
+      f1: {
+        n: '그림 1 · 하루 판매', miss: '하루 계획: 미달', hit: '달성', next: '남은 날', need: '필요한 하루치',
+        week: w => `${w}주`, needs: '4주 필요', needsS: '필요', now: '오늘', goal: '목표', plan: '계획', soFar: F => `지금 ${unU(F.units)}`,
+        rate: F => `하루 ${un(F.need)}, 계획 ${un(F.planDay)}`, bf: '블랙프라이데이', cm: '사이버먼데이',
+        aria: '하루 판매와 하루 계획, 시즌 목표 깃대',
+        tUnits: '판매', tPlan: '계획', tVs: '계획 대비', tNeed: '필요', tCum: '목표 대비 누적',
+        sr: '날짜별 판매와 계획', srHead: ['날짜', '판매', '계획', '필요']
+      },
+      s1: '타이틀', s2: '월드맵',
+      f2: {
+        n: '그림 2 · 점수판', sub: '타이틀별 시즌 목표 대비 판매. 점은 오늘까지의 계획',
+        title: F => { const ms = missed(F), n = ms.length, w = worst(F).t.ko; return n === 0 ? '다섯 타이틀 모두 오늘까지의 계획을 넘었습니다' : n === 1 ? `오늘까지의 계획에 못 미친 타이틀은 ${ms[0].t.ko} 하나입니다` : n === 4 ? `오늘까지의 계획을 넘은 타이틀은 ${F.titles.find(t => t.u >= t.p).t.ko} 하나입니다` : n === 5 ? `다섯 타이틀 모두 오늘까지의 계획에 못 미쳤습니다` : `타이틀 ${n}개가 오늘까지의 계획에 못 미쳤고, ${jo(w, ['이', '가'])} 가장 뒤처졌습니다`; },
+        cols: ['순위', '타이틀', '판매', '시즌 목표까지', '남은 수량'], ord: ['1위', '2위', '3위', '4위', '5위'],
+        tUnits: '오늘까지 판매', tGoal: '시즌 목표', tPlan: '오늘까지 계획', tVs: '오늘까지 계획 대비', tNeed: '목표까지 하루 필요',
+        sr: '타이틀별 판매와 시즌 목표', srHead: ['타이틀', '판매', '시즌 목표', '목표 대비', '오늘까지 계획', '남은 수량']
+      },
+      f3: {
+        n: '그림 3 · 휴대 모드와 TV 모드', sub: '시간대별 플레이어, 이번 시즌 하루 평균',
+        title: F => { const d = (F.hhPeak - F.tvPeak + 24) % 24, a = `휴대 모드는 플레이 시간의 ${pc(F.hhShare)}%`; return d === 0 ? `${a}, TV 모드와 같은 ${hourName(F.hhPeak)}에 가장 많습니다` : d <= 12 ? `${a}, TV 모드보다 ${d}시간 늦은 ${hourName(F.hhPeak)}에 가장 많습니다` : `${a}, TV 모드보다 ${24 - d}시간 이른 ${hourName(F.hhPeak)}에 가장 많습니다`; },
+        hh: '휴대 모드', tv: 'TV 모드', of: '플레이 시간에서', tHh: '휴대 모드', tTv: 'TV 모드',
+        sr: '시간대와 모드별 플레이어', srHead: ['시간', '휴대 모드', 'TV 모드']
+      },
+      f4: {
+        n: '그림 4 · 도시별 계획 대비', sub: '도시별 판매와 오늘까지의 계획 대비. 원의 넓이가 판매량',
+        title: F => {
+          if (F.region) { const red = redMetros(F), best = F.metros.slice().sort((a, b) => b.pr - a.pr)[0]; return red.length ? `${jo(listOf(red.map(m => m.m.ko)), ['이', '가'])} 계획에 5% 넘게 못 미쳤습니다` : `${T.ko.views[F.v]}에서는 ${jo(best.m.ko, ['이', '가'])} 계획의 ${best.pr}%로 가장 앞섭니다`; }
+          const beh = F.regions.filter(r => r.pr < 95);
+          if (!beh.length) return '모든 권역이 계획의 5% 안쪽입니다';
+          if (beh.length > 1) return `${jo(listOf(beh.map(r => r.r.ko)), ['이', '가'])} 계획에 5% 넘게 못 미쳤습니다`;
+          const red = F.allMetros.filter(m => m.m.r === beh[0].r.id && m.pr < 95).sort((a, b) => a.pr - b.pr);
+          return `계획에 5% 넘게 못 미친 권역은 ${beh[0].r.ko} 하나` + (red.length ? `, ${listOf(red.map(m => m.m.ko))}입니다` : '입니다');
+        },
+        k1: '계획 이상', k2: '5% 이내', k3: '5% 넘게 미달', side: '오늘까지 계획 대비',
+        units: u => unU(u), gap: c => c.pr === 100 ? '계획대로' : `계획보다 ${sgn(c.u - c.p, un(Math.abs(c.u - c.p)))}`,
+        tUnits: '오늘까지 판매', tPlan: '오늘까지 계획', tVs: '계획 대비',
+        sr: '도시별 오늘까지의 판매와 계획', srHead: ['도시', '권역', '판매', '오늘까지 계획', '계획 대비']
+      },
+      t1: {
+        n: F => F.region ? '표 1 · 타이틀과 도시' : '표 1 · 타이틀과 권역', sub: F => `오늘까지의 판매와 ${F.region ? '도시' : '권역'}별 계획 대비(%), 색은 월드맵과 같음`,
+        title: F => { const w = worst(F), row = F.grid[F.titles.indexOf(w)], k = row.filter(c => c.pr < 95).length, n = row.length, word = F.region ? '도시' : '권역', cnt = ['', '한', '두', '세', '네'][n] || n; return k === 0 ? `어느 ${word}에서도 계획에 5% 넘게 못 미친 타이틀이 없습니다` : k === n ? `${jo(w.t.ko, ['은', '는'])} ${cnt} ${word} 모두에서 계획의 ${Math.min(...row.map(c => c.pr))}~${Math.max(...row.map(c => c.pr))}%입니다` : `${jo(w.t.ko, ['은', '는'])} ${word} ${n}곳 중 ${k}곳에서 계획에 5% 넘게 못 미쳤습니다`; },
+        head: ['타이틀', '판매', '', '계획 대비'], need: '하루 필요', total: '전체', planDay: v => `계획 ${v}`,
+        note: '판매는 천 장 단위로 반올림했고 합계와 맞습니다. 하루 필요는 시즌 목표에서 오늘까지의 판매를 뺀 값을 남은 7일로 나눈 것입니다.',
+        tUnits: '오늘까지 판매', tPlan: '오늘까지 계획', tGoal: '시즌 목표', tNeed: '목표까지 하루 필요'
+      },
+      build: {
+        t: '만드는 법',
+        p: '이 화면은 AI 코딩 에이전트가 DASHBOARD.md 한 파일을 읽고 만들었습니다. 같은 파일을 프로젝트에 넣고 필요한 대시보드를 말로 요청하면 됩니다.',
+        spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
+        steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 에이전트 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '어떤 보고서가 필요한지 말하면 에이전트가 배치, 차트, 숫자, 색을 명세대로 맞춥니다.'], ['명세로 점검하기', '명세 끝의 점검 목록으로 사람이나 에이전트가 어느 화면이든 검토합니다.']],
+        pkg: '패키지', pkgSub: '프로젝트에 들어가는 것', files: { 'DASHBOARD.md': '명세', 'SKILL.md': '에이전트 스킬', 'tokens.css': 'CSS 토큰', 'prompt.md': '프롬프트' },
+        get: '프로젝트에 넣기', getNote: '프로젝트 폴더에서 실행합니다.', zip: 'zip 내려받기',
+        modes: ['명세 없이', 'DASHBOARD.md대로'], checksT: 'DASHBOARD.md 점검', checksOk: '5개 모두 통과', checksBad: '5개 모두 어긋남',
+        checks: () => state.mode === 'with' ? [[1, '하늘 #bfe6fb 아래 땅 띠, 날짜는 띠 위에'], [2, '땅 높이가 하루 판매: 초록 #43b047 하나에 3px 잉크 외곽선'], [3, '계획은 하루에 점 하나: 못 미친 날은 노랑 #fbd000, 넘은 날은 작은 초록'], [4, '남은 날은 목표에 필요한 하루치를 점선 기둥으로'], [5, '시즌 누적은 끝의 깃대에, 제목이 결과를 말함']]
+          : [[1, '축에 필드 이름, 흰 바탕에 격자'], [2, '계열마다 기본 색 하나씩'], [3, '계획은 날마다 옆에 선 둘째 막대'], [4, '남은 날은 비어 있음'], [5, '제목이 결과가 아니라 차트 이름']],
+        generic: 'Sum of units and plan_units by date', genericSub: 'course.csv', generated: '명세 없이 그린 그림: 기본 색, 필드 이름, 목표 없음.',
+        wbNote: 'course.csv를 DASHBOARD.md의 토큰으로 그렸습니다.', run: '다시 그리기', built: '완성', drawing: '그리는 중…', lines: n => `${n}줄`, copied: '복사했습니다', cmdCopied: '명령을 복사했습니다',
+        cap: '같은 프롬프트와 DASHBOARD.md를 어느 AI 코딩 에이전트에나 쓸 수 있습니다.'
+      },
+      catName: 'Nintendo 스타일', words: '놀이, 코스, 원색',
+      note: '샘플 화면입니다. 비즈니 게임즈와 타이틀, 모든 숫자는 가상입니다.',
+      notice: 'Nintendo의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(nintendo.com)와 제품·인쇄물 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·캐릭터·전용 서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
+      back: { post: '← 포스트로', catalog: '← 카탈로그로' }
+    }
+  };
+
+  /* ================= 머리: HUD와 결과 문장 ================= */
+  function hudVal(segs) {
+    const b = h('b', { class: 'hud-v' });
+    for (const [k, txt] of segs) {
+      if (k === 'n') String(txt).split(/([.,:])/).forEach(p => { if (p) b.append(/^[.,:]$/.test(p) ? h('span', { class: 'dp', text: p }) : p); });
+      else b.append(h('small', { class: k === 'p' ? 'pre' : null, text: txt }));
+    }
+    return b;
+  }
+  const numSegs = (s, unit) => { const [pre, n, suf] = parts(s); return [pre ? ['p', pre] : null, ['n', n], (suf || unit) ? ['s', suf + (unit || '')] : null].filter(Boolean); };
+  const dl = (v, body) => h('b', { class: v < 0 ? 'bad' : 'ok', text: glue(sgn(v, body) + (v < 0 ? ' ▼' : ' ▲')) });
+  function renderHead() {
+    const F = facts(), t = L(), ko = KO(), u = t.hud;
+    const hh = Math.floor(F.mins / 60), mm = String(Math.round(F.mins) % 60).padStart(2, '0');
+    const side = (b, txt) => ko ? [txt, ' ', b] : [b, ' ', txt];
+    const items = [
+      [u.units, hudVal(numSegs(un(F.units), ko ? ' 장' : '')), [u.unitsS(F)]],
+      [u.rev, hudVal(numSegs(money(F.rev))), [u.revS(F)]],
+      [u.players, hudVal(numSegs(un(F.players), ko ? ' 명' : '')), side(dl(F.playersG, Math.abs(pc(F.playersG)) + '%'), u.ly)],
+      [u.time, hudVal(ko ? [['n', hh], ['s', '시간'], ['n', mm], ['s', '분']] : [['n', `${hh}:${mm}`]]), [u.timeS, ' ', dl(F.minsD, Math.abs(Math.round(F.minsD)) + u.min)]],
+      [u.digital, hudVal([['n', pc(F.dig)], ['s', '%']]), side(dl(F.digD, Math.abs(Math.round(F.digD)) + u.pts), u.ly)],
+      [u.left, hudVal(ko ? [['n', String(LEFT).padStart(2, '0')], ['s', '일']] : [['n', String(LEFT).padStart(2, '0')]]), [u.leftS]]
+    ];
+    const hud = $('#hud');
+    hud.setAttribute('aria-label', u.label);
+    hud.replaceChildren(...items.map(([lab, val, sub]) => h('li', null, h('span', { class: 'hud-l', text: lab }), val, h('span', { class: 'hud-s' }, sub.map(x => typeof x === 'string' ? glue(x) : x)))));
+    setRich($('#headline'), t.headline(F));
+    $('#f1Key').replaceChildren(h('span', { class: 'fn', text: t.f1.n }), h('span', null, h('i', { class: 'k-miss' }), t.f1.miss), h('span', null, h('i', { class: 'k-hit' }), t.f1.hit), h('span', null, h('i', { class: 'k-next' }), t.f1.next), h('span', null, h('i', { class: 'k-need' }), t.f1.need));
+  }
+
+  /* SVG 숫자: Press Start 2P. 소수점과 쉼표는 양옆을 당기고, 한글 단위는 라벨 서체로 */
+  function numText(x, y, str, size, anchor, a) {
+    const [pre, n, suf] = parts(String(str)), tx = sv('text', Object.assign({ x, y, 'text-anchor': anchor || 'start', 'font-size': size, class: 't-px2' }, a));
+    let pull = false;
+    (pre + n).split(/([.,])/).forEach(p => { if (!p) return; const dot = /^[.,]$/.test(p); tx.append(sv('tspan', { dx: (dot || pull) ? (-size * .27).toFixed(1) : null, text: p })); pull = dot; });
+    if (suf) tx.append(/[가-힣]/.test(suf) ? sv('tspan', { class: 't-pix', 'font-size': size * 1.12, dx: 2, text: suf.trim() }) : sv('tspan', { text: suf }));
+    return tx;
+  }
+  const unAxis = v => KO() ? (v >= 1e4 ? trim((v / 1e4).toFixed(1)) + '만' : comma(v)) : trim((v / 1e3).toFixed(1)) + 'K';
+  const kp = n => KO() ? Math.round(n * 1.25) : n;   // 한글 라벨 서체는 같은 크기에서 작아 보인다
+  const outline = (w, extra) => Object.assign({ stroke: C.ink, 'stroke-width': w, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, extra);
+
+  /* ================= 그림 1 코스: 왼쪽에서 오른쪽으로 하루씩 =================
+     땅 높이 = 그날 판매, 점 = 그날 계획(못 미친 날은 노랑), 점선 기둥 = 목표까지 필요한 하루치, 끝의 깃대 = 시즌 누적(0~100%, 깃발이 오늘) */
+  function courseSvg(F, W, H, o = {}) {
+    const t = L().f1, c = !!o.compact, small = c || W < 620, mid = W < 900, an = o.animate;
+    const band = c ? 26 : 42, base = H - band;
+    const l = c ? 8 : small ? 30 : 46, rr = c ? 62 : small ? 64 : mid ? 132 : 176;
+    const cw = (W - l - rr) / N, top = c ? 44 : small ? 70 : 78;
+    const mx = Math.max(...F.dayA, ...F.dayP, ...F.req), step = [1e3, 2e3, 2.5e3, 5e3, 1e4, 2e4, 2.5e4, 5e4, 1e5, 2e5].find(s => mx / s <= 2.6), maxV = mx * 1.16;
+    const Y = v => base - (base - top) * v / maxV, X = i => l + i * cw;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.aria });
+    const G = k => sv('g', { class: 'layer', 'data-step': k });
+    const g1 = G(1), g2 = G(2), g4 = G(4), g3 = G(3), g4b = G(4), g5 = G(5);
+    // 1 틀: 흰 격자와 땅 띠의 요일 · 날짜
+    for (let v = step; v <= mx * 1.02; v += step) {
+      g1.append(sv('line', { x1: l, x2: W - rr + 6, y1: Y(v), y2: Y(v), stroke: '#fff', 'stroke-width': 2, opacity: .75 }));
+      if (!c) g1.append(sv('text', { x: l - 7, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': small ? 11 : 12, fill: C.ink, text: unAxis(v) }));
+    }
+    const wdRow = cw >= 16, wds = KO() ? WD.ko : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    if (wdRow) for (let k = 0; k < N; k++) { const w = dateOf(k).w, we = w === 0 || w === 6; g1.append(sv('text', { x: X(k) + cw / 2, y: base + 17, 'text-anchor': 'middle', 'font-size': 11, fill: C.ink, opacity: we ? 1 : .62, 'font-weight': we ? 600 : 300, text: wds[w] })); }
+    (small ? [0, 14, 27] : [0, 7, 14, 21, 27]).forEach(k => g1.append(sv('text', { x: k === 27 && small ? X(28) : k === 0 && small ? X(0) : X(k) + cw / 2, y: wdRow ? base + 33 : base + band / 2 + 5, 'text-anchor': small ? (k === 0 ? 'start' : k === 27 ? 'end' : 'middle') : 'middle', 'font-size': small ? 11 : 12, 'font-weight': 600, fill: C.ink, text: md(k) })));
+    // 2 땅: 지나온 날
+    let d = `M${X(0)} ${base}`;
+    F.dayA.forEach((v, k) => { d += ` L${X(k).toFixed(1)} ${Y(v).toFixed(1)} L${X(k + 1).toFixed(1)} ${Y(v).toFixed(1)}`; });
+    g2.append(sv('path', { d: d + ` L${X(DONE).toFixed(1)} ${base} Z`, fill: C.green, stroke: C.ink, 'stroke-width': c ? 2.5 : 3, 'stroke-linejoin': 'round', class: an ? 'a-rise' : null }));
+    // 4 남은 날: 목표까지 필요한 하루치
+    const gapx = cw > 14 ? 3 : 1;
+    F.req.forEach((v, j) => g4.append(sv('rect', { x: X(DONE + j) + gapx, y: Y(v), width: cw - gapx * 2, height: base - Y(v), fill: '#fff', 'fill-opacity': .45, stroke: C.ink, 'stroke-width': small ? 1.5 : 2.5, 'stroke-dasharray': small ? '4 3' : '6 5', class: an ? 'a-fade' : null })));
+    // 3 계획 점
+    const rHit = Math.max(2.4, Math.min(5, cw * .19)), rMiss = Math.max(3.2, Math.min(7.5, cw * .3));
+    F.dayP.forEach((p, k) => {
+      const cx = X(k) + cw / 2, cy = Y(p);
+      if (k < DONE && F.dayA[k] >= p) g3.append(sv('circle', { cx, cy, r: rHit, fill: C.ink }));
+      else if (k >= DONE) g3.append(sv('circle', { cx, cy, r: rMiss * .8, fill: C.sky, stroke: C.ink, 'stroke-width': rMiss > 5 ? 2.5 : 1.5 }));
+      else g3.append(sv('circle', { cx, cy, r: rMiss, fill: C.yellow, stroke: C.ink, 'stroke-width': rMiss > 5 ? 2.5 : 1.5 }));
+    });
+    // 주석: 첫날, 주별 계획 대비, 오늘
+    g4b.append(sv('text', { x: X(0) + 2, y: (F.dayA[0] >= F.dayP[0] ? Y(F.dayA[0]) : Y(F.dayP[0]) - rMiss) - (c ? 7 : 12), 'font-size': c ? 11.5 : small ? 12.5 : 14, 'font-weight': 600, fill: C.ink, text: small ? un(F.dayA[0]) : `${un(F.dayA[0])} · ${t.bf}` }));
+    const big = c ? 11 : small ? 12 : mid ? 18 : 24;
+    // 깃발 라벨(누적 %)과 4주 띠가 가로로 만나는 폭에서는 주 띠 전체를 깃발 라벨 아래로 내린다
+    const poleX = W - (small ? 20 : mid ? 54 : 64), flagY = base - (base - (c ? 30 : small ? 60 : 64)) * F.pg;
+    const flagL = poleX - 47 - 15 - (String(pc(F.pg)).length + 1) * 27, w4R = (X(21) + X(28)) / 2 + Math.max(tw(t.needs, kp(13), 700, '--pix'), 4 * (big + 1)) / 2;
+    const clash = !small && w4R + 12 > flagL;
+    let y1 = top + (base - top) * (small ? .34 : .256); if (clash) y1 = Math.max(y1, flagY + 36);
+    const y2 = y1 + (c ? 17 : small ? 19 : mid ? 28 : 32);
+    [0, 1, 2, 3].forEach(w => {
+      const cx = w === 0 ? (X(2) + X(7)) / 2 : (X(7 * w) + X(7 * w + 7)) / 2, p = w < 3 ? pc(F.weeks[w]) : 100 + Math.round(F.needR * 100);
+      g4b.append(sv('text', { x: cx, y: y1, 'text-anchor': 'middle', 'font-size': kp(small ? 11 : 13), fill: C.ink, class: 't-pix', text: w < 3 ? t.week(w + 1) : small ? t.needsS : t.needs }));
+      const wa = { x: cx, y: y2, 'text-anchor': 'middle', 'font-size': big, fill: w === 3 ? C.ink : stFill(p), 'letter-spacing': small ? 0 : 1, class: 't-px2', text: p + '%' };
+      g4b.append(sv('text', w === 3 ? wa : outline(small ? 3.5 : 5, wa)));   // 4주는 실적이 아니라 필요한 값이라 외곽선 없이 잉크색
+    });
+    if (!small) g4b.append(sv('text', { x: (X(DONE) + X(N)) / 2, y: y2 + 24, 'text-anchor': 'middle', 'font-size': 13.5, fill: C.ink, text: t.rate(F) }));
+    const nx = X(DONE), nw = Math.max(c ? 34 : 46, tw(t.now, kp(c ? 10 : 13), 700, '--pix') + (c ? 12 : 26)), nh = c ? 16 : 24, ny = top + (c ? -12 : 10);
+    g4b.append(sv('line', { x1: nx, x2: nx, y1: ny + nh, y2: base, stroke: C.ink, 'stroke-width': c ? 1.5 : 2, 'stroke-dasharray': '3 5' }),
+      sv('rect', { x: nx - nw / 2, y: ny, width: nw, height: nh, rx: nh / 2, fill: C.ink }),
+      sv('text', { x: nx, y: ny + nh / 2 + (c ? 3.5 : 4.5), 'text-anchor': 'middle', 'font-size': kp(c ? 10 : 13), fill: '#fff', class: 't-pix', text: t.now }));
+    // 5 깃대: 시즌 누적 대 목표
+    const px = W - (small ? 20 : mid ? 54 : 64), pt = c ? 30 : small ? 60 : 64, Pp = p => base - (base - pt) * p, bw = small ? 9 : 13;
+    g5.append(sv('rect', { x: px - bw, y: base - (small ? 14 : 20), width: bw * 2, height: small ? 14 : 20, fill: '#fff', stroke: C.ink, 'stroke-width': small ? 2.5 : 3, rx: 3 }),
+      sv('line', { x1: px, x2: px, y1: pt, y2: base - (small ? 14 : 20), stroke: C.ink, 'stroke-width': small ? 4.5 : 6, 'stroke-linecap': 'round' }),
+      sv('line', { x1: px, x2: px, y1: pt + 2, y2: base - (small ? 16 : 22), stroke: '#fff', 'stroke-width': small ? 1.5 : 2 }));
+    if (!small) [.25, .5, .75].forEach(p => g5.append(sv('line', { x1: px + 4, x2: px + 13, y1: Pp(p), y2: Pp(p), stroke: C.ink, 'stroke-width': 2 }), sv('text', { x: px + 18, y: Pp(p) + 4, 'font-size': 12, fill: C.ink, text: p * 100 + '%' })));
+    g5.append(sv('circle', { cx: px, cy: pt, r: small ? 6.5 : 10, fill: C.gold, stroke: C.ink, 'stroke-width': small ? 2.5 : 3 }));
+    if (!c) g5.append(sv('text', { x: small ? px + 10 : px, y: pt - (small ? 26 : 34), 'text-anchor': small ? 'end' : 'middle', 'font-size': kp(small ? 12 : 14), fill: C.ink, class: 't-pix', text: t.goal }),
+      sv('text', { x: small ? px + 10 : px, y: pt - (small ? 12 : 18), 'text-anchor': small ? 'end' : 'middle', 'font-size': small ? 12 : 13, 'font-weight': 600, fill: C.ink, text: un(F.goal) }));
+    const yp = Pp(F.pace);
+    g5.append(sv('line', { x1: px + (small ? -9 : 4), x2: px + (small ? 9 : 22), y1: yp, y2: yp, stroke: C.ink, 'stroke-width': 2.5, 'stroke-dasharray': small ? null : '4 3' }));
+    if (!small) g5.append(sv('text', { x: px + 26, y: yp - 1, 'font-size': 12, fill: C.ink, text: t.plan }), sv('text', { x: px + 26, y: yp + 13, 'font-size': 12, fill: C.ink, text: pc(F.pace) + '%' }));
+    const fy = Pp(F.pg), fw = small ? 26 : 47, fh = small ? 11 : 17, flag = sv('g', { class: an ? 'a-fade' : null });
+    flag.append(sv('path', { d: `M${px - 3} ${fy - fh} L${px - 3 - fw} ${fy} L${px - 3} ${fy + fh} Z`, fill: C.redUi, stroke: C.ink, 'stroke-width': small ? 2.5 : 3, 'stroke-linejoin': 'round' }),
+      sv('text', outline(small ? 3.5 : 5, { x: px - fw - (small ? 8 : 15), y: fy + (small ? 6 : 11), 'text-anchor': 'end', 'font-size': small ? 13 : 26, fill: '#fff', 'letter-spacing': small ? 0 : 1, class: 't-px2', text: pc(F.pg) + '%' })));
+    if (!small && !clash) flag.append(sv('text', { x: px - fw - 15, y: fy + 34, 'text-anchor': 'end', 'font-size': 13, fill: C.ink, text: t.soFar(F) }));
+    g5.append(flag);
+    svg.append(g1, g2, g4, g3, g4b, g5);
+    return { svg, X, Y, cw, base, top };
+  }
+  const curF1 = { i: 0 };
+  function renderF1(animate) {
+    const F = facts(), host = $('#f1'), plot = $('#f1Plot'), t = L().f1;
+    const W = Math.max(280, Math.round(plot.clientWidth)), H = Math.round(plot.clientHeight);
+    plot._w = Math.round(plot.clientWidth); plot._h = H;
+    const G = courseSvg(F, W, H, { animate: anim(animate) });
+    const hl = sv('rect', { fill: '#fff', opacity: 0, 'pointer-events': 'none' });
+    G.svg.insertBefore(hl, G.svg.children[1]);
+    plot.replaceChildren(G.svg);
+    plot.setAttribute('aria-label', plain(L().headline(F)));
+    const rowsOf = k => {
+      if (k < DONE) { const u = F.dayA[k], p = F.dayP[k], r = u / p - 1, cum = sum(F.dayA.slice(0, k + 1)) / F.goal;
+        return [{ key: C.green, value: un(u), label: t.tUnits }, { key: C.yellow, kind: 'dot', value: un(p), label: t.tPlan }, { value: sgn(r, Math.abs(Math.round(r * 100)) + '%'), label: t.tVs, tone: r < 0 ? 'bad' : 'ok' }, { value: pc(cum) + '%', label: t.tCum }]; }
+      return [{ key: C.sky, kind: 'dot', value: un(F.dayP[k]), label: t.tPlan }, { key: '#fff', kind: 'need', value: un(F.req[k - DONE]), label: t.tNeed }];
+    };
+    const head = k => dayName(k) + (k === 0 ? ` · ${t.bf}` : k === 3 ? ` · ${t.cm}` : '');
+    curF1.say = k => sayRows(head(k), rowsOf(k));
+    wireItems(host, plot, N, curF1, x => Math.max(0, Math.min(N - 1, Math.floor((x - G.X(0)) / G.cw))), k => {
+      const v = k < DONE ? Math.max(F.dayA[k], F.dayP[k]) : Math.max(F.req[k - DONE], F.dayP[k]), y = G.Y(v) - 12;
+      setAttrs(hl, { x: G.X(k), y, width: G.cw, height: G.base - y, opacity: .38 });
+      const o = offsetIn(host, plot);
+      placeTip(host, tipNodes(head(k), rowsOf(k)), o.x + G.X(k) + G.cw / 2, o.y + y, o.y + G.base);
+    }, () => hl.setAttribute('opacity', 0));
+    $('#f1Sr').replaceChildren(srTable(t.sr, t.srHead, range(N).map(k => [dayName(k), k < DONE ? unU(F.dayA[k]) : '–', unU(F.dayP[k]), k < DONE ? '–' : unU(F.req[k - DONE])])));
+  }
+
+  /* ================= 그림 2 점수판: 순위 · 타이틀 · 판매 · 시즌 목표까지의 막대(끝의 깃대 = 목표) · 오늘의 계획 점 ================= */
+  const curF2 = { i: 0 };
+  function renderF2(animate) {
+    const F = facts(), host = $('#f2'), plot = $('#f2Plot'), t = L().f2, an = anim(animate), ko = KO();
+    setRich($('#f2T'), t.title(F));
+    const W = Math.max(260, Math.round(plot.clientWidth)), small = W < 560;
+    plot.style.minHeight = small ? '352px' : '';
+    const H = Math.max(small ? 352 : 300, Math.round(plot.clientHeight));
+    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) });
+    const y0 = small ? 6 : 34, rowH = (H - y0 - 2) / 5, xT = small ? 44 : 70;
+    const tW = Math.max(...F.titles.map(x => tw(nm(x.t), 16, 600))), xU = small ? W - 46 : Math.max(W * .447, xT + tW + 92), x0 = small ? xT : xU + 30, x1 = small ? W - 22 : W - 112, bw = x1 - x0;
+    const hlr = sv('rect', { x: -8, width: W + 16, height: rowH - 2, rx: 8, fill: '#f4f4f4', opacity: 0 });
+    svg.append(hlr);
+    if (!small) {
+      [[t.cols[0], 0, 'start'], [t.cols[1], xT, 'start'], [t.cols[2], xU, 'end'], [t.cols[3], x0, 'start'], [t.cols[4], W - 2, 'end']].forEach(([s, x, a]) => svg.append(sv('text', { x, y: 14, 'text-anchor': a, 'font-size': ko ? 14 : 12, fill: C.soft, class: 't-pix', text: s })));
+      svg.append(sv('line', { x1: 0, x2: W, y1: 24, y2: 24, stroke: C.ink, 'stroke-width': 2.5 }));
+    }
+    const geo = [];
+    F.titles.forEach((x, i) => {
+      const y = y0 + i * rowH, cy = small ? y + rowH - 22 : y + rowH / 2, ty = small ? y + 24 : cy + 6, hot = x.pr < 95;
+      if (i) svg.append(sv('line', { x1: 0, x2: W, y1: y, y2: y, stroke: C.g1, 'stroke-width': 2, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round' }));
+      const ord = t.ord[i], rk = sv('text', { x: 0, y: ty, 'font-size': small ? 11 : 13, fill: C.ink, class: 't-px2' });
+      if (ko) rk.append(sv('tspan', { text: ord[0] }), sv('tspan', { class: 't-pix', 'font-size': small ? 13 : 15, dx: 1, text: ord.slice(1) })); else rk.textContent = ord;
+      svg.append(rk, sv('text', { x: xT, y: ty, 'font-size': small ? 15 : 16, 'font-weight': 600, fill: hot ? C.redT : C.ink, text: nm(x.t) }));
+      svg.append(numText(xU, ty + (small ? 0 : 1), un(x.u), small ? 12 : 15, 'end', { fill: C.ink }));
+      const bh = small ? 16 : 20;
+      svg.append(sv('rect', { x: x0, y: cy - bh / 2, width: bw, height: bh, rx: 5, fill: C.track, stroke: C.ink, 'stroke-width': 2.5 }),
+        sv('rect', { x: x0, y: cy - bh / 2, width: bw * Math.min(1, x.pg), height: bh, rx: 5, fill: stFill(x.pr), stroke: C.ink, 'stroke-width': 2.5, class: an ? 'a-growx' : null }),
+        sv('text', { x: x0 + 9, y: cy + 4.5, 'font-size': 13, 'font-weight': 600, fill: hot ? '#fff' : C.ink, text: pc(x.pg) + '%' }));
+      const dx = x0 + bw * x.pace;
+      svg.append(x.u >= x.p ? sv('circle', { cx: dx, cy, r: 4.5, fill: C.ink }) : sv('circle', { cx: dx, cy, r: small ? 7 : 8.5, fill: C.yellow, stroke: C.ink, 'stroke-width': 2.5, class: an ? 'a-pop' : null }));
+      svg.append(sv('line', { x1: x1, x2: x1, y1: cy - bh / 2 - 14, y2: cy + bh / 2, stroke: C.ink, 'stroke-width': 3.5, 'stroke-linecap': 'round' }),
+        sv('path', { d: `M${x1 + 2} ${cy - bh / 2 - 14} l15 6 l-15 6 z`, fill: C.redUi, stroke: C.ink, 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      if (!small) svg.append(sv('text', { x: W - 2, y: cy + 6, 'text-anchor': 'end', 'font-size': 15, 'font-weight': hot ? 600 : 300, fill: hot ? C.redT : C.ink, text: un(x.togo) }));
+      geo.push({ y, cy, dx });
+    });
+    plot.replaceChildren(svg);
+    const rowsOf = x => [{ key: stFill(x.pr), value: comma(x.u), label: t.tUnits }, { value: `${un(x.g)} · ${pc(x.pg)}%`, label: t.tGoal }, { key: x.u >= x.p ? C.ink : C.yellow, kind: 'dot', value: un(x.p), label: t.tPlan }, { value: x.pr + '%', label: t.tVs, tone: x.pr < 95 ? 'bad' : x.u >= x.p ? 'ok' : null }, { value: un(x.need), label: t.tNeed }];
+    curF2.say = i => sayRows(nm(F.titles[i].t), rowsOf(F.titles[i]));
+    wireItems(host, plot, 5, curF2, (x, y) => Math.max(0, Math.min(4, Math.floor((y - y0) / rowH))), i => {
+      setAttrs(hlr, { y: geo[i].y + 1, opacity: 1 });
+      const o = offsetIn(host, plot);
+      placeTip(host, tipNodes(nm(F.titles[i].t), rowsOf(F.titles[i])), o.x + Math.min(geo[i].dx, W - 40), o.y + geo[i].y + 4, o.y + geo[i].y + rowH - 4);
+    }, () => hlr.setAttribute('opacity', 0));
+    $('#f2Sr').replaceChildren(srTable(t.sr, t.srHead, F.titles.map(x => [nm(x.t), unU(x.u), unU(x.g), pc(x.pg) + '%', unU(x.p), unU(x.togo)])));
+  }
+
+  /* ================= 그림 3 두 색 한 쌍: 가운데 시간 띠 위로 휴대 모드(빨강), 아래로 TV 모드(파랑). 하루는 오전 6시에 시작 ================= */
+  const curF3 = { i: 16 };
+  function renderF3(animate) {
+    const F = facts(), host = $('#f3'), plot = $('#f3Plot'), t = L().f3, an = anim(animate), ko = KO();
+    setRich($('#f3T'), t.title(F));
+    const W = Math.max(260, Math.round(plot.clientWidth)), H = Math.max(300, Math.round(plot.clientHeight));
+    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) });
+    const l = 4, r = 4, band = 24, mid = Math.round(H / 2) - 6, amp = H / 2 - band / 2 - 34, hrs = range(24).map(i => (i + 6) % 24);
+    const hh = hrs.map(x => F.hh[x]), tv = hrs.map(x => F.tv[x]), mx = Math.max(...hh, ...tv), X = i => l + (W - l - r) * i / 23;
+    const yOf = (a, dir, i) => mid + dir * (band / 2 + amp * a[i] / mx);
+    // 점을 지나는 부드러운 곡선(Catmull-Rom). 띠 아래로 넘지 않게 조절점을 띠에서 자른다
+    const area = (a, dir) => {
+      const yb = mid + dir * band / 2, pts = a.map((_, i) => [X(i), yOf(a, dir, i)]), cl = y => dir < 0 ? Math.min(y, yb) : Math.max(y, yb);
+      let d = `M${X(0)} ${yb} L${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < 23; i++) { const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(23, i + 2)]; d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${cl(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${cl(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+      return d + ` L${X(23)} ${yb} Z`;
+    };
+    const up = sv('path', { d: area(hh, -1), fill: C.red, stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round', class: an ? 'a-rise' : null });
+    const dn = sv('path', { d: area(tv, 1), fill: C.blue, stroke: C.ink, 'stroke-width': 3, 'stroke-linejoin': 'round', class: an ? 'a-rise' : null });
+    if (an) dn.style.transformOrigin = '50% 0';
+    svg.append(up, dn);
+    [[0, 6], [6, 12], [12, 18], [18, 0], [23, 5]].forEach(([i, hr]) => svg.append(sv('text', { x: X(i), y: mid + 4.5, 'text-anchor': i === 0 ? 'start' : i === 23 ? 'end' : 'middle', 'font-size': 12, fill: C.ink, text: hourShort(hr) })));
+    const ph = hh.indexOf(Math.max(...hh)), pt = tv.indexOf(Math.max(...tv));
+    const peak = (i, a, dir, dy) => svg.append(sv('circle', { cx: X(i), cy: yOf(a, dir, i), r: 6, fill: '#fff', stroke: C.ink, 'stroke-width': 3 }), sv('text', { x: X(i) - 12, y: yOf(a, dir, i) + dy, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 600, fill: C.ink, text: `${hourShort(hrs[i])} · ${un(a[i])}` }));
+    peak(ph, hh, -1, 1); peak(pt, tv, 1, 9);
+    const lab = (y, name, share, fill) => { svg.append(sv('text', { x: l, y: y - 26, 'font-size': ko ? 16 : 14, fill: C.ink, class: 't-pix', text: name }), sv('text', { x: l, y, 'font-size': 20, fill, class: 't-px2', text: share + '%' }), sv('text', { x: l + 92, y: y - 2, 'font-size': 12.5, fill: C.soft, text: t.of })); };
+    lab(44, t.hh, pc(F.hhShare), C.redT); lab(H - 6, t.tv, 100 - pc(F.hhShare), C.blueT);
+    const cross = sv('g', { opacity: 0, 'pointer-events': 'none' }), cl = sv('line', { stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '3 4' }), c1 = sv('circle', { r: 5.5, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5 }), c2 = sv('circle', { r: 5.5, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5 });
+    cross.append(cl, c1, c2); svg.append(cross);
+    plot.replaceChildren(svg);
+    const rowsOf = i => [{ key: C.red, value: un(hh[i]), label: t.tHh }, { key: C.blue, value: un(tv[i]), label: t.tTv }];
+    curF3.say = i => sayRows(hourName(hrs[i]), rowsOf(i));
+    wireItems(host, plot, 24, curF3, x => Math.max(0, Math.min(23, Math.round((x - l) / ((W - l - r) / 23)))), i => {
+      const ya = yOf(hh, -1, i), yb = yOf(tv, 1, i);
+      setAttrs(cl, { x1: X(i), x2: X(i), y1: ya, y2: yb }); setAttrs(c1, { cx: X(i), cy: ya }); setAttrs(c2, { cx: X(i), cy: yb }); cross.setAttribute('opacity', 1);
+      const o = offsetIn(host, plot);
+      placeTip(host, tipNodes(hourName(hrs[i]), rowsOf(i)), o.x + X(i), o.y + ya, o.y + yb);
+    }, () => cross.setAttribute('opacity', 0));
+    $('#f3Sr').replaceChildren(srTable(t.sr, t.srHead, hrs.map((hr, i) => [hourName(hr), un(hh[i]), un(tv[i])])));
+  }
+
+  /* ================= 그림 4 월드맵: 권역 = 땅, 도시 = 코스 점(넓이 = 판매), 초록 = 계획 이상, 흰색 = 5% 이내, 빨강 = 5% 넘게 미달 =================
+     땅은 실제 지도가 아니라 권역 넷을 놓은 그림이다. 좁은 화면에서는 세로 배치를 쓴다. */
+  const MAP = {
+    wide: { w: 1010, h: 430,
+      lands: { W: { lx: 66, ly: 40, p: [[40, 110], [120, 60], [240, 66], [318, 120], [300, 210], [344, 300], [300, 392], [170, 404], [70, 340], [36, 220]] }, MW: { lx: 408, ly: 40, p: [[400, 96], [500, 60], [630, 66], [716, 112], [700, 196], [600, 226], [480, 214], [396, 166]] },
+        S: { lx: 440, ly: 270, p: [[392, 318], [500, 280], [650, 292], [780, 276], [900, 306], [930, 366], [850, 408], [680, 398], [520, 408], [404, 378]] }, NE: { lx: 796, ly: 40, p: [[780, 110], [866, 62], [960, 66], [1002, 124], [980, 214], [890, 250], [800, 220], [768, 150]] } },
+      at: { LA: [150, 300], PHX: [250, 326], DEN: [236, 150], MSP: [476, 128], CHI: [572, 126], CMH: [652, 150], DAL: [478, 340], HOU: [596, 346], BNA: [736, 336], MIA: [856, 350], PHL: [856, 160], BOS: [934, 112] } },
+    tall: { w: 360, h: 620,
+      lands: { W: { lx: 22, ly: 22, p: [[14, 70], [60, 34], [130, 36], [176, 74], [172, 150], [184, 236], [146, 292], [70, 296], [20, 246], [10, 150]] }, MW: { lx: 204, ly: 22, p: [[196, 64], [240, 34], [310, 36], [350, 74], [346, 160], [300, 206], [226, 204], [194, 140]] },
+        NE: { lx: 214, ly: 238, p: [[206, 278], [258, 250], [326, 254], [352, 294], [342, 356], [282, 374], [222, 352], [200, 312]] }, S: { lx: 22, ly: 342, p: [[14, 380], [70, 352], [150, 358], [196, 400], [270, 408], [346, 428], [350, 522], [300, 590], [190, 602], [90, 582], [24, 522], [10, 446]] } },
+      at: { LA: [54, 190], PHX: [134, 254], DEN: [112, 96], MSP: [236, 78], CHI: [312, 116], CMH: [240, 158], DAL: [62, 410], HOU: [84, 512], BNA: [214, 456], MIA: [288, 540], PHL: [250, 320], BOS: [316, 292] } },
+    roads: [['LA', 'PHX', 'DAL', 'HOU', 'BNA', 'MIA'], ['LA', 'DEN', 'MSP', 'CHI', 'CMH', 'PHL', 'BOS']]
+  };
+  const blob = p => { const n = p.length; let d = `M${p[0][0]} ${p[0][1]}`; for (let i = 0; i < n; i++) { const a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n]; d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`; } return d + 'Z'; };
+  const nodeFill = stFill;
+  const bar = p => h('div', { class: 'hbar' }, h('i', { style: { width: Math.min(100, p / 1.1 * 100).toFixed(1) + '%', background: stFill(Math.round(p * 100)) } }), h('u', { style: { left: (100 / 1.1).toFixed(2) + '%' } }));
+  const curF4 = { i: 0 };
+  function renderF4(animate) {
+    const F = facts(), host = $('#f4'), plot = $('#f4Plot'), t = L().f4, an = anim(animate), ko = KO();
+    setRich($('#f4T'), t.title(F));
+    const W = Math.max(260, Math.round(plot.clientWidth)), tall = W < 600, Mp = tall ? MAP.tall : MAP.wide, s = W / Mp.w, H = Math.round(Mp.h * s), rs = tall ? Math.min(1, s * .86) : Math.max(.74, Math.min(1, s));
+    plot.style.height = H + 'px'; plot._w = Math.round(plot.clientWidth); plot._h = null;
+    const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': plain(t.title(F)) });
+    const sc = p => [p[0] * s, p[1] * s], onR = id => F.v === 'ALL' || F.v === id;
+    for (const r of DATA.regions) { const pts = Mp.lands[r.id].p.map(sc), on = onR(r.id); svg.append(sv('path', { d: blob(pts), fill: on ? C.ink : '#8fb8cf', transform: 'translate(0,6)' }), sv('path', { d: blob(pts), fill: on ? C.land : C.landOff, stroke: on ? C.ink : '#8fb8cf', 'stroke-width': 3, 'stroke-linejoin': 'round' })); }
+    const byId = Object.fromEntries(F.allMetros.map(m => [m.m.id, m])), at = id => sc(Mp.at[id]);
+    for (const ids of MAP.roads) for (let i = 1; i < ids.length; i++) {
+      const [x0, y0] = at(ids[i - 1]), [x1, y1] = at(ids[i]), mxp = (x0 + x1) / 2, d = `M${x0.toFixed(1)} ${y0.toFixed(1)} C${mxp.toFixed(1)} ${y0.toFixed(1)} ${mxp.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`, on = byId[ids[i - 1]].on && byId[ids[i]].on;
+      svg.append(sv('path', { d, fill: 'none', stroke: C.road, 'stroke-width': 16 * rs, 'stroke-linecap': 'round', opacity: on ? 1 : .55 }), sv('path', { d, fill: 'none', stroke: C.ink, 'stroke-width': 3.5 * rs, 'stroke-dasharray': `1 ${(11 * rs).toFixed(1)}`, 'stroke-linecap': 'round', opacity: on ? 1 : .3 }));
+    }
+    for (const r of DATA.regions) { const Ld = Mp.lands[r.id]; svg.append(sv('text', { x: Ld.lx * s, y: Ld.ly * s + (tall ? 4 : 0), 'font-size': ko ? 17 : 15, fill: C.ink, opacity: onR(r.id) ? 1 : .45, class: 't-pix', 'letter-spacing': ko ? null : 2, text: (ko ? r.ko : r.en.toUpperCase()) })); }
+    const nodes = F.allMetros.filter(m => m.on), hlc = sv('circle', { fill: 'none', stroke: '#fff', 'stroke-width': 4, opacity: 0 });
+    F.allMetros.filter(m => !m.on).forEach(m => { const [x, y] = at(m.m.id); svg.append(sv('circle', { cx: x, cy: y, r: 6 * rs, fill: '#fff', stroke: '#8fb8cf', 'stroke-width': 2.5 })); });
+    const geo = nodes.map(m => { const [x, y] = at(m.m.id); return { x, y, r: Math.sqrt(m.u / 1000) * 1.75 * rs }; });
+    nodes.forEach((m, i) => {
+      const { x, y, r } = geo[i], g = sv('g', { class: an ? 'a-pop' : null });
+      g.append(sv('circle', { cx: x, cy: y + 4, r, fill: C.ink }), sv('circle', { cx: x, cy: y, r, fill: nodeFill(m.pr), stroke: C.ink, 'stroke-width': 3 }),
+        sv('text', { x: x + 1, y: y + (r < 17 ? 4 : 5), 'text-anchor': 'middle', 'font-size': m.pr >= 100 ? (r < 17 ? 7.5 : 9) : (r < 17 ? 9 : 11), fill: m.pr < 95 ? '#fff' : C.ink, class: 't-px2', text: m.pr }));
+      svg.append(g, sv('text', { x, y: y + r + (tall ? 16 : 19), 'text-anchor': 'middle', 'font-size': tall ? 12 : 13, 'font-weight': 600, fill: C.ink, stroke: C.land, 'stroke-width': 4, 'paint-order': 'stroke', text: nm(m.m) }));
+    });
+    svg.append(hlc);
+    plot.replaceChildren(svg);
+    $('#f4Key').replaceChildren(...[[C.green, t.k1], ['#fff', t.k2], [C.red, t.k3]].map(([c, s]) => h('span', null, h('i', { class: 'k-node', style: { '--c': c } }), s)));
+    const list = (F.region ? F.metros.map(m => [nm(m.m), m]) : F.regions.map(r => [nm(r.r), r])).sort((a, b) => a[1].pp - b[1].pp);
+    $('#f4Side').replaceChildren(h('p', { class: 'fn', text: t.side }), ...list.map(([name, c]) => h('div', { class: 'wm-rg' + (c.pr < 95 ? ' bad' : '') },
+      h('div', { class: 'wm-nm' }, name, h('span', { text: glue(t.units(c.u)) })), h('div', { class: 'wm-pc' }, c.pr + '%', h('small', { text: glue(t.gap(c)) })), bar(c.pp, c.pr < 95))));
+    const reg = id => nm(DATA.regions.find(r => r.id === id));
+    const rowsOf = m => [{ key: nodeFill(m.pr), kind: 'dot', value: comma(m.u), label: t.tUnits }, { value: comma(m.p), label: t.tPlan }, { value: m.pr + '%', label: t.tVs, tone: m.pr < 95 ? 'bad' : m.pr >= 100 ? 'ok' : null }];
+    curF4.say = i => sayRows(nm(nodes[i].m), rowsOf(nodes[i]));
+    wireItems(host, plot, nodes.length, curF4, (x, y) => { let b = -1, bd = 70 * 70; geo.forEach((g, i) => { const d = (g.x - x) ** 2 + (g.y - y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; }, i => {
+      const g = geo[i]; setAttrs(hlc, { cx: g.x, cy: g.y, r: g.r + 5, opacity: 1 });
+      const o = offsetIn(host, plot);
+      placeTip(host, tipNodes(nm(nodes[i].m), rowsOf(nodes[i]), reg(nodes[i].m.r)), o.x + g.x, o.y + g.y - g.r - 4, o.y + g.y + g.r + 8);
+    }, () => hlc.setAttribute('opacity', 0));
+    $('#f4Sr').replaceChildren(srTable(t.sr, t.srHead, nodes.map(m => [nm(m.m), reg(m.m.r), unU(m.u), unU(m.p), m.pr + '%'])));
+  }
+
+  /* ================= 표 1: 타이틀 × 권역(권역을 고르면 도시). 못 미친 칸만 빨간 글자, 줄마다 툴팁 ================= */
+  const curT1 = { i: 0 };
+  function renderT1() {
+    const F = facts(), t = L().t1, host = $('#t1'), list = $('#t1List');
+    $('#t1N').textContent = t.n(F); setRich($('#t1T'), t.title(F)); $('#t1Sub').textContent = t.sub(F);
+    const ks = roundSum(F.titles.map(x => x.u), 1000), gs = roundSum(F.titles.map(x => x.u - x.p), 1000);
+    const gap = k => sgn(k, KO() ? (Math.abs(k) / 10).toFixed(1) + '만' : Math.abs(k) + 'K');
+    const uCell = k => { const [, n, suf] = parts(unK(k)); return h('td', { class: 'u' }, n.split(/([.,])/).map(x => /^[.,]$/.test(x) ? h('span', { class: 'dp', text: x }) : x), h('small', { text: suf })); };
+    const pct = c => h('span', { class: c.pr < 95 ? 'bad' : null, text: c.pr + '%' });
+    const tile = c => h('span', { class: 'tb-n' + (c.pr >= 100 ? ' hi' : c.pr < 95 ? ' lo' : ''), text: c.pr });
+    const need = c => h('td', { class: 'c-need' + (c.need > c.planDay * 1.05 ? ' bad' : '') }, un(c.need), h('small', { text: glue(t.planDay(un(c.planDay))) }));
+    const tot = { u: F.units, p: F.planTd, pr: pc(F.pp), need: F.need, planDay: F.planDay };
+    const head = h('tr', null, h('th', { scope: 'col', text: t.head[0] }), h('th', { scope: 'col', class: 'c-u', text: t.head[1] }), h('th', { scope: 'col', class: 'c-vs', text: t.head[3] }), F.cols.map(c => h('th', { scope: 'col', class: 'c-n' }, h('span', { class: 'lg', text: nm(c.o) }), h('span', { class: 'sm', 'aria-hidden': 'true', text: KO() && !F.region ? c.o.ko : c.o.id }))), h('th', { scope: 'col', class: 'c-need', text: t.need }));
+    const rows = F.titles.map((x, i) => h('tr', { class: 'row' + (x.pr < 95 ? ' hot' : ''), 'data-say': `${nm(x.t)}: ${unU(x.u)}, ${t.head[3]} ${x.pr}%` },
+      h('th', { scope: 'row', text: nm(x.t) }), uCell(ks[i]),
+      h('td', { class: 'c-vs' }, pct(x), h('span', { class: 'gp', text: gap(gs[i]) })),
+      F.grid[i].map(c => h('td', { class: 'c-n' }, tile(c), h('span', { class: 'sr-only', text: '%' }))), need(x)));
+    const foot = h('tr', null, h('th', { scope: 'row', text: t.total }), uCell(sum(ks)), h('td', { class: 'c-vs' }, pct(tot), h('span', { class: 'gp', text: gap(sum(gs)) })), F.colTot.map(c => h('td', { class: 'c-n' }, tile(c), h('span', { class: 'sr-only', text: '%' }))), need(tot));
+    list.replaceChildren(h('table', { class: 'tb' }, h('thead', null, head), h('tbody', null, rows), h('tfoot', null, foot)));
+    wireRows(host, list, 'tr.row', curT1, (i, row) => {
+      const x = F.titles[i], o = offsetIn(host, row);
+      placeTip(host, tipNodes(nm(x.t), [{ key: stFill(x.pr), value: comma(x.u), label: t.tUnits }, { value: comma(x.p), label: t.tPlan }, { value: `${un(x.g)} · ${pc(x.pg)}%`, label: t.tGoal }, { value: un(x.need), label: t.tNeed }]), o.x + Math.min(o.w * .3, 320), o.y, o.y + o.h);
+    });
+  }
+
+  /* ================= 03 만드는 법: 그림 1을 층별로 다시 그린다 ================= */
+  function drawBench() {
+    const F = facts(), plot = $('#wbPlot'), without = state.mode === 'without';
+    const W = Math.max(240, Math.round(plot.clientWidth)), Hh = Math.max(220, Math.round(plot.clientHeight));
+    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
+    let svg;
+    if (!without) {
+      svg = courseSvg(F, W, Hh, { compact: true }).svg;
+      svg.setAttribute('aria-label', plain(L().headline(F)));
+    } else {
+      // 명세 없이: 기본 색 막대 둘(units · plan_units), Arial, 격자, 필드 이름 그대로. 목표도 남은 날도 없다
+      const font = { 'font-family': 'Arial, sans-serif' }, padL = 38, padR = 8, padT = 30, padB = 36, PW = W - padL - padR, PH = Hh - padT - padB;
+      const mx = Math.max(...F.dayA, ...F.dayP) / 1000, stepv = [1, 2, 5, 10, 20, 25, 50, 100].find(s => mx / s <= 5), top = Math.ceil(mx / stepv) * stepv, y = v => padT + (1 - v / top) * PH, gw = PW / N, bw = Math.max(2, gw * .38);
+      svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': L().build.generic });
+      const g1 = sv('g', { class: 'layer', 'data-step': 1 }), g2 = sv('g', { class: 'layer', 'data-step': 2 }), g3 = sv('g', { class: 'layer', 'data-step': 3 });
+      for (let v = 0; v <= top + 1e-9; v += stepv) g1.append(sv('line', { x1: padL, x2: W - padR, y1: y(v), y2: y(v), stroke: v ? '#cfcfcf' : '#888' }), sv('text', { x: padL - 5, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#666', ...font, text: v ? v + ',000' : '0' }));
+      range(N).forEach(k => {
+        const x = padL + k * gw + (gw - bw * 2) / 2;
+        if (k < DONE) g2.append(sv('rect', { x, y: y(F.dayA[k] / 1000), width: bw, height: padT + PH - y(F.dayA[k] / 1000), fill: C.generic[0] }));
+        g3.append(sv('rect', { x: x + bw, y: y(F.dayP[k] / 1000), width: bw, height: padT + PH - y(F.dayP[k] / 1000), fill: C.generic[1] }));
+        if (k % 7 === 0) { const dd = dateOf(k); g1.append(sv('text', { x: x + bw, y: Hh - 20, 'text-anchor': 'middle', 'font-size': 10, fill: '#666', ...font, text: `2026-${dd.m}-${String(dd.d).padStart(2, '0')}` })); }
+      });
+      g1.append(sv('text', { x: padL + PW / 2, y: Hh - 4, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#666', ...font, text: 'date' }));
+      g2.append(sv('rect', { x: padL + 4, y: 6, width: 9, height: 9, fill: C.generic[0] }), sv('text', { x: padL + 17, y: 14.5, 'font-size': 10.5, fill: '#333', ...font, text: 'units' }));
+      g3.append(sv('rect', { x: padL + 58, y: 6, width: 9, height: 9, fill: C.generic[1] }), sv('text', { x: padL + 71, y: 14.5, 'font-size': 10.5, fill: '#333', ...font, text: 'plan_units' }));
+      svg.append(g1, g2, g3);
+    }
+    plot.replaceChildren(svg);
+    const win = $('#win');
+    if (win.classList.contains('building')) $$('.layer', svg).forEach(el => { if ($$(`.layer[data-step="${el.dataset.step}"].on`, win).some(o => !svg.contains(o))) el.classList.add('on'); });
+    else $$('.layer', svg).forEach(el => el.classList.add('on'));
+  }
+
+  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'figure-1.js']];
+  const REG_ARG = v => v === 'ALL' ? 'all' : PARAM[v];
+  function codeLines(kind) {
+    const ko = KO(), F = facts(), ttl = plain(L().headline(F)), q = s => JSON.stringify(s), kv = (k, v) => k.padEnd(16) + v;
+    const reg = REG_ARG(F.v);
+    const c = ko ? {
+      head: '그림 1 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 권역 필터',
+      s1: '1 · 틀: 하늘, 땅 띠, 띠 위의 날짜', s2: '2 · 땅 높이 = 하루 판매, 외곽선 두른 초록 하나', s3: '3 · 계획 = 하루에 점 하나, 못 미친 날만 노랑',
+      s4: '4 · 남은 날: 목표에 필요한 하루치를 점선 기둥으로', s5: '5 · 끝의 깃대와 결과를 말하는 제목'
+    } : {
+      head: 'Figure 1 · drawn by an agent from DASHBOARD.md', filter: 'the region filter above',
+      s1: '1 · frame: sky, a ground band, dates on the band', s2: '2 · ground height = units a day, one outlined green', s3: '3 · plan = one dot a day, yellow only where it was missed',
+      s4: '4 · days left: dashed columns at the rate the goal needs', s5: '5 · the goal pole, and the result as the title'
+    };
+    const J = {
+      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 홀리데이 시즌 보고 대시보드를 만들어 줘. 12월 17일 기준이고, 남은 7일 동안 무엇을 해야 하는지가 보여야 해.'], [0, ''],
+        [0, '첫 화면: 위에 HUD 숫자 여섯(판매 · 매출 · 플레이어 · 플레이 시간 · 디지털 비중 · 남은 날), 결과를 말하는 머리 문장, 그림 1 하루 판매를 코스로(땅 높이가 판매, 점이 하루 계획, 남은 날은 필요한 하루치, 끝의 깃대가 시즌 목표).'], [0, ''],
+        [0, '01 타이틀: 그림 2 타이틀별 시즌 목표 대비 점수판, 그림 3 시간대별 휴대 모드와 TV 모드 플레이어.'], [0, '02 월드맵: 그림 4 도시별 계획 대비 지도와 권역 순위, 표 1 타이틀과 권역별 계획 대비.'], [0, ''],
+        [0, '위에 권역 필터 하나를 두고 모든 카드에 적용해 줘. 그림 1의 데이터는 course.csv야.']]
+        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our holiday season report for 2026, as of December 17. It should show what to do in the 7 days left.'], [0, ''],
+        [0, 'First screen: six HUD numbers on top (units, revenue, players, play time, digital share, days left), a headline that states the result, and Figure 1: units a day as a course (ground height is units, a dot is the daily plan, days left show the rate needed, the pole at the end is the season goal).'], [0, ''],
+        [0, '01 Titles: Figure 2 a scoreboard of titles against their season goals, Figure 3 players by hour in handheld mode and TV mode.'], [0, '02 World map: Figure 4 a map of metros against plan with a region ranking, Table 1 % of plan by title and region.'], [0, ''],
+        [0, 'Put one region filter at the top and apply it to every card. Figure 1 reads course.csv.']],
+      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 하늘 #bfe6fb 위에 회사와 보고서, 기간'], [0, kv('권역 필터', '알약 다섯, 고른 칸은 잉크 채움')], [0, kv('EN/KO', '오른쪽 끝, 고른 쪽은 빨강 #e60012')], [0, ''],
+        [0, '# 첫 화면 · 남은 7일에 얼마나 더 팔아야 하나'], [0, kv('HUD', '숫자 여섯: 외곽선 두른 흰 숫자, 아래에 계획 · 지난해 대비')], [0, kv('결과 문장', '목표 대비 %와 마지막 주에 필요한 하루치')],
+        [0, kv('그림 1', '코스: 땅 #43b047 = 하루 판매, 점 = 계획(미달은 노랑 #fbd000)')], [0, kv('', '남은 날은 점선 기둥, 끝의 깃대가 시즌 누적')], [0, ''],
+        [0, '# 01 · 어느 타이틀을 밀어야 하나, 언제 플레이하나'], [0, kv('그림 2', '점수판: 순위, 시즌 목표까지의 막대, 오늘의 계획 점')], [0, kv('그림 3', '두 색 한 쌍: 휴대 #e52521 위, TV #049cd8 아래, 시간대별')], [0, ''],
+        [0, '# 02 · 어디가 계획에 못 미쳤나'], [0, kv('그림 4', '월드맵: 권역 = 땅, 도시 = 코스 점, 넓이 = 판매')], [0, kv('', '초록 = 계획 이상, 흰색 = 5% 이내, 빨강 = 5% 넘게 미달')], [0, kv('표 1', '타이틀과 권역: 못 미친 칸만 빨간 글자 #c4161c')]]
+        : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · company, report and period on sky #bfe6fb'], [0, kv('Region filter', 'five pills, the chosen one filled ink')], [0, kv('EN/KO', 'far right, the chosen one red #e60012')], [0, ''],
+        [0, '# First screen · how much more a day in the 7 days left'], [0, kv('HUD', 'six numbers: outlined white digits, plan or last year below')], [0, kv('Headline', '% of the goal and the rate the last week needs')],
+        [0, kv('Figure 1', 'course: ground #43b047 = units a day, dot = plan (yellow #fbd000 if missed)')], [0, kv('', 'days left as dashed columns, the pole at the end = season to date')], [0, ''],
+        [0, '# 01 · Which title to push, and when people play'], [0, kv('Figure 2', 'scoreboard: rank, a bar to the season goal, today’s plan dot')], [0, kv('Figure 3', 'a two-colour pair: handheld #e52521 up, TV #049cd8 down, by hour')], [0, ''],
+        [0, '# 02 · Where the plan was missed'], [0, kv('Figure 4', 'world map: region = land, metro = course node, area = units')], [0, kv('', 'green = at plan, white = within 5%, red = more than 5% behind')], [0, kv('Table 1', 'title by region: only misses in red text #c4161c')]],
+      js: [
+        [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
+        [0, `const region = ${q(reg)};${' '.repeat(Math.max(1, 13 - reg.length))}// ${c.filter}`], [0, 'const days = await load("course.csv", { region });'], [0, ''],
+        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-1", {'], [1, '  surface: tokens.colors.sky,            // #bfe6fb'], [1, '  ground: tokens.colors.ground,          // #ecd29c'], [1, '  x: "date", unit: "units" });'], [1, ''],
+        [2, `// ${c.s2}`], [2, 'fig.steps(days, { y: "units", from: 0,'], [2, '  fill: tokens.data.primary,             // #43b047'], [2, '  stroke: tokens.colors.ink, width: 3 }); // #1e1e1e'], [2, ''],
+        [3, `// ${c.s3}`], [3, 'fig.dots(days, { y: "plan_units",'], [3, '  fill: d => d.units >= d.plan_units'], [3, '    ? tokens.data.reached                // #1d5a24'], [3, '    : tokens.data.missed });             // #fbd000'], [3, ''],
+        [4, `// ${c.s4}`], [4, 'fig.columns(fig.needed(days), { dash: [6, 5] });'], [4, 'fig.marker("NOW", { after: "2026-12-17" });'], [4, ''],
+        [5, `// ${c.s5}`], [5, `fig.pole({ value: ${F.pg.toFixed(2)}, plan: ${F.pace.toFixed(2)},`], [5, '  flag: tokens.colors.red });            // #e60012'], [5, `fig.title(${q(ttl)});`]
+      ]
+    };
+    return J[kind];
+  }
+  const KW = { js: 'import|from|const|let|await|async|return|new|true|false' };
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const hexify = s => s.replace(/#[0-9a-fA-F]{6}\b/g, m => `<span class="tk-hex" style="--sw:${m}">${m}</span>`);
+  function commentAt(text, kind) {
+    let qq = null;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (qq) { if (ch === '\\') { i++; continue; } if (ch === qq) qq = null; continue; }
+      if (ch === '"' || ch === "'" || ch === '`') { qq = ch; continue; }
+      if (kind === 'js' && ch === '/' && text[i + 1] === '/') return i;
+      if (kind === 'plan' && ch === '#' && (text[i + 1] === ' ' || i === text.length - 1)) return i;
+    }
+    return -1;
+  }
+  function highlight(text, kind) {
+    if (kind === 'prompt') return esc(text).replace(/"([^"]*)"/g, '<span class="tk-s">"$1"</span>');
+    if (kind === 'plan') { const m = /^([^#\s].*?|)\s{2,}(\S.*)$/.exec(text); if (m && !/^#/.test(text)) return `<span class="kv">${esc(m[1])}</span>${hexify(esc(m[2]))}`; return /^#/.test(text) ? `<span class="tk-c">${hexify(esc(text))}</span>` : esc(text); }
+    return highlightCode(text, kind);
+  }
+  function highlightCode(text, kind) {
+    const ci = commentAt(text, kind), code = ci < 0 ? text : text.slice(0, ci), comment = ci < 0 ? '' : text.slice(ci), kw = KW[kind];
+    const re = new RegExp('("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|`(?:[^`\\\\]|\\\\.)*`)|(#[0-9a-fA-F]{6}\\b)|(\\b\\d+(?:[._]\\d+)?\\b)' + (kw ? `|\\b(${kw})\\b` : '|(?!x)x()') + '|([A-Za-z_][\\w.]*)(?=\\s*\\()|(\\b[A-Za-z_]\\w*)(?=\\s*:)', 'g');
+    let out = '', last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index));
+      const [all, str, hex, nn, k, fn, prop] = m;
+      if (str) out += `<span class="tk-s">${hexify(esc(str))}</span>`;
+      else if (hex) out += hexify(hex);
+      else if (nn) out += `<span class="tk-n">${nn}</span>`;
+      else if (k) out += `<span class="tk-k">${k}</span>`;
+      else if (fn) out += `<span class="tk-f">${esc(fn)}</span>`;
+      else if (prop) out += `<span class="tk-p">${esc(prop)}</span>`;
+      else out += esc(all);
+      last = m.index + all.length;
+    }
+    out += esc(code.slice(last));
+    if (comment) out += `<span class="tk-c">${hexify(esc(comment))}</span>`;
+    return out;
+  }
+  function renderBuildStatic() {
+    const t = L();
+    $('#steps').replaceChildren(...t.build.steps.map(([b, p], i) => h('li', null, h('span', { class: 'bn', 'aria-hidden': 'true', text: i + 1 }), h('b', { text: b }), h('p', { text: p }))));
+    const item = (name, href, opt = {}) => {
+      const inner = [h('div', null, h('b', { text: name }), t.build.files[name] ? h('span', { text: t.build.files[name] }) : null)];
+      const el = href ? h('a', { href, target: '_blank', rel: 'noopener' }, inner) : h('div', { class: 'fi' }, inner);
+      return h('li', { class: opt.cls || null }, el);
+    };
+    $('#tree').replaceChildren(
+      item('your-project/', null),
+      item('DASHBOARD.md', 'DASHBOARD.html', { cls: 'in' }),
+      item('.claude/skills/', null, { cls: 'in' }), item('dashboard-style/', null, { cls: 'in2' }),
+      item('SKILL.md', 'skill/SKILL.html', { cls: 'in3' }), item('tokens.css', 'tokens.css', { cls: 'in3' }),
+      item('prompt.md', 'prompt.html', { cls: 'in3' }));
+    $('#modeSeg').replaceChildren(...t.build.modes.map((x, i) => {
+      const k = i ? 'with' : 'without';
+      const b = h('button', { type: 'button', role: 'tab', 'aria-selected': state.mode === k ? 'true' : 'false', tabindex: state.mode === k ? 0 : -1, text: x });
+      b.addEventListener('click', () => setMode(k));
+      return b;
+    }));
+    $('#modeSeg').setAttribute('aria-label', KO() ? '비교' : 'Compare');
+    $('#ctabs').setAttribute('aria-label', KO() ? '코드' : 'Code'); $('#code').setAttribute('aria-label', KO() ? '코드' : 'Code');
+  }
+  const BENCH = { built: true, playing: false, token: 0 };
+  function setMode(k) { if (state.mode === k) return; if (BENCH.playing) finishBench(); state.mode = k; renderBuildStatic(); renderBench(); }
+  function setCode(k) { if (state.code === k) return; if (BENCH.playing) finishBench(); state.code = k; renderCodeTabs(); renderCode(); }
+  function renderCodeTabs() {
+    $('#ctabs').replaceChildren(...CODE_TABS.map(([k, label]) => {
+      const b = h('button', { type: 'button', class: 'ctab', role: 'tab', 'aria-selected': state.code === k ? 'true' : 'false', tabindex: state.code === k ? 0 : -1, text: label || (KO() ? '프롬프트' : 'Prompt') });
+      b.addEventListener('click', () => setCode(k));
+      return b;
+    }));
+  }
+  function renderCode() {
+    const lines = codeLines(state.code), pre = $('#code');
+    pre.classList.toggle('wrap', state.code === 'prompt');
+    pre.replaceChildren(...lines.map(([step, text]) => {
+      const ln = h('span', { class: 'ln' + (BENCH.built ? ' shown' : ''), 'data-step': step, html: highlight(text, state.code) || ' ' });
+      if (step) { ln.addEventListener('mouseenter', () => focusStep(step)); ln.addEventListener('mouseleave', () => focusStep(0)); }
+      return ln;
+    }));
+    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), BENCH.built ? L().build.built : L().build.drawing);
+    $('#cstatR').textContent = L().build.lines(lines.length);
+  }
+  function focusStep(step) {
+    const win = $('#win'), on = step > 0 && BENCH.built && state.mode === 'with';
+    $$('.code .ln', win).forEach(ln => ln.classList.toggle('hl', step > 0 && Number(ln.dataset.step) === step));
+    win.classList.toggle('focus-step', on);
+    $$('.layer', win).forEach(el => el.classList.toggle('focus', Number(el.dataset.step) === step));
+  }
+  function renderBench() {
+    const t = L(), without = state.mode === 'without', F = facts();
+    $('#wbScope').textContent = `region = ${REG_ARG(F.v)}`;
+    if (without) $('#wbTitle').textContent = t.build.generic; else setRich($('#wbTitle'), t.headline(F));
+    $('#wbSub').textContent = without ? t.build.genericSub : t.f1.n.replace(/^.*· /, '') + ' · course.csv';
+    $('#wbNote').textContent = without ? t.build.generated : t.build.wbNote;
+    const ok = $('#checksOk'); ok.textContent = without ? t.build.checksBad : t.build.checksOk; ok.classList.toggle('bad', without);
+    const ic = () => sv('svg', { viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
+      sv('circle', { cx: 7, cy: 7, r: 6.2, 'stroke-width': 1.2 }), sv('path', { d: without ? 'M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4' : 'M4.3 7.2 6.2 9l3.5-3.8' }));
+    $('#checks').replaceChildren(...t.build.checks().map(([step, txt]) => h('li', { class: 'layer' + (without ? ' no' : '') + (BENCH.built ? ' on' : ''), 'data-step': step }, ic(),
+      h('span', null, txt.split(/(#[0-9a-f]{6})/).map(part => /^#[0-9a-f]{6}$/.test(part) ? h('code', { class: 'tk-hex', style: { '--sw': part }, text: part }) : part)))));
+    $('#win').classList.toggle('without', without);
+    renderCodeTabs(); renderCode();
+    drawBench();
+    if (BENCH.built) $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
+    if (BENCH.playing) playBench();
+  }
+  function flashScope() {
+    const lines = $$('.code .ln').filter(ln => ln.dataset.step === '0' && /const region/.test(ln.textContent));
+    lines.forEach(ln => ln.classList.add('hl'));
+    setTimeout(() => lines.forEach(ln => ln.classList.remove('hl')), 1400);
+  }
+  const sleep = ms => new Promise(res => setTimeout(res, ms));
+  async function playBench() {
+    const win = $('#win'), pre = $('#code'), token = ++BENCH.token;
+    if (REDUCE) { finishBench(); return; }
+    if (state.mode !== 'with') { state.mode = 'with'; renderBuildStatic(); }
+    BENCH.built = false; BENCH.playing = false;
+    win.classList.add('building');
+    renderBench();
+    BENCH.playing = true;
+    pre.scrollTop = 0;
+    $$('.layer', win).forEach(el => el.classList.remove('on'));
+    const lines = $$('.code .ln', win);
+    let prevStep = 0;
+    for (const ln of lines) {
+      if (token !== BENCH.token) return;
+      const step = Number(ln.dataset.step);
+      if (step !== prevStep && prevStep > 0) { revealStep(prevStep); await sleep(380); if (token !== BENCH.token) return; }
+      prevStep = step;
+      lines.forEach(x => x.classList.remove('caret'));
+      ln.classList.add('shown', 'caret');
+      const bottom = ln.offsetTop + ln.offsetHeight + 12;
+      if (bottom > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom - pre.clientHeight;
+      await sleep(ln.textContent.trim() ? 55 : 20);
+    }
+    if (token !== BENCH.token) return;
+    revealStep(prevStep);
+    await sleep(500);
+    if (token !== BENCH.token) return;
+    lines.forEach(x => x.classList.remove('caret'));
+    BENCH.built = true; BENCH.playing = false;
+    win.classList.remove('building');
+    $$('.layer', win).forEach(el => el.classList.add('on'));
+    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), L().build.built);
+  }
+  function finishBench() {
+    BENCH.token++; BENCH.playing = false; BENCH.built = true;
+    $('#win').classList.remove('building');
+    renderCode();
+    $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
+  }
+  function revealStep(step) { $$(`.layer[data-step="${step}"]`, $('#win')).forEach(el => el.classList.add('on')); }
+  $('#btnRun').addEventListener('click', () => playBench());
+  async function copyText(txt) {
+    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = h('textarea', { class: 'sr-only', text: txt }); document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+  }
+  let toastTimer = null;
+  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
+  const ICONS = {
+    copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',
+    play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>'
+  };
+  $$('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', ICONS[b.dataset.icon]));
+  $$('.btnCmd').forEach(b => b.addEventListener('click', async () => { await copyText(b.previousElementSibling.textContent); toast(L().build.cmdCopied); }));
+  const cmdFade = () => $$('.cmd code').forEach(c => {
+    const ov = c.scrollWidth > c.clientWidth + 1;
+    c.classList.toggle('more-r', ov && c.scrollLeft + c.clientWidth < c.scrollWidth - 2);
+    if (ov) c.setAttribute('tabindex', '0'); else c.removeAttribute('tabindex');
+  });
+  $$('.cmd code').forEach(c => c.addEventListener('scroll', cmdFade, { passive: true }));
+  addEventListener('resize', cmdFade);
+  if (document.fonts) document.fonts.ready.then(cmdFade);
+  cmdFade();
+  $('#btnCopyCode').addEventListener('click', async () => { await copyText(codeLines(state.code).map(l => l[1]).join('\n').replace(/\u2060/g, '')); toast(L().build.copied); });
+
+  /* ================= 필터: 권역(전체 · 서부 · 중서부 · 남부 · 북동부). 알약, 고른 칸은 잉크 채움 ================= */
+  const segEl = $('#regSeg');
+  for (const v of VIEWS) {
+    const b = h('button', { type: 'button', id: 'tab-' + v, role: 'tab', 'aria-controls': 'panel', 'data-k': v });
+    b.addEventListener('click', () => select(v));
+    segEl.append(b);
+  }
+  const arrowNav = (el, keysList, cur, go) => el.addEventListener('keydown', e => {
+    const idx = keysList.indexOf(cur()), next = { ArrowRight: idx + 1, ArrowLeft: idx - 1, Home: 0, End: keysList.length - 1 }[e.key];
+    if (next == null) return;
+    e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
+  });
+  arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
+  arrowNav($('#ctabs'), CODE_TABS.map(x => x[0]), () => state.code, k => { setCode(k); $$('.ctab')[CODE_TABS.findIndex(x => x[0] === k)].focus(); });
+  arrowNav($('#modeSeg'), ['without', 'with'], () => state.mode, k => { setMode(k); $$('#modeSeg button')[k === 'with' ? 1 : 0].focus(); });
+  function syncTabs() {
+    for (const b of $$('button', segEl)) {
+      const v = b.dataset.k, on = v === state.view;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      b.textContent = L().views[v];
+    }
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + state.view);
+  }
+
+  /* ================= 언어와 그리기 ================= */
+  function applyLang() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    $$('.tip').forEach(tip => { tip.classList.remove('on'); tip.replaceChildren(); });
+    document.title = t.docTitle;
+    for (const el of $$('[data-i18n]')) { const val = pick(t, el.dataset.i18n); if (typeof val === 'string') el.textContent = glue(val); }
+    segEl.setAttribute('aria-label', t.viewLabel);
+    for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
+    $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
+    $('#ctaLink').href = BLOG[state.lang] + 'contact-us/';
+    const cc = $('#btnCopyCode'); cc.setAttribute('aria-label', KO() ? '코드 복사' : 'Copy code'); cc.title = cc.getAttribute('aria-label');
+    $$('.btnCmd').forEach(cm => { cm.setAttribute('aria-label', KO() ? '설치 명령 복사' : 'Copy install command'); cm.title = cm.getAttribute('aria-label'); });
+    $('.foot .ser').href = 'https://styles.vizney.com/?lang=' + state.lang;
+    const back = $('#backLink');
+    back.textContent = FROM_BLOG ? t.back.post : t.back.catalog;
+    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : 'https://styles.vizney.com/?lang=' + state.lang;
+    syncTabs(); renderBuildStatic();
+  }
+  function renderAll(animate) {
+    renderHead(); renderF1(animate); renderF2(animate); renderF3(animate); renderF4(animate); renderT1(); renderBench();
+  }
+  function keepInUrl() {
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', state.lang);
+      if (state.view === 'ALL') u.searchParams.delete('region'); else u.searchParams.set('region', PARAM[state.view]);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* 주소를 못 바꾸는 환경에서는 화면만 바뀐다 */ }
+  }
+  function select(v) {
+    if (v === state.view) return;
+    state.view = v;
+    syncTabs(); renderAll(true); keepInUrl();
+    if (BENCH.built) flashScope();
+  }
+  for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
+
+  applyLang();
+  renderAll(true);
+  if (!REDUCE && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); playBench(); } }, { threshold: .35 });
+    io.observe($('#win'));
+  }
+  // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
+  const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
+  const redraws = [['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#wbPlot', drawBench]];
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(entries => {
+      for (const en of entries) {
+        const r = redraws.find(x => $(x[0]) === en.target);
+        if (!r) continue;
+        const el = en.target;
+        if (Math.round(el.clientWidth) !== el._w || (el._h != null && Math.round(el.clientHeight) !== el._h)) r[1]();
+      }
+    });
+    redraws.forEach(([sel]) => ro.observe($(sel)));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { renderHead(); redraws.forEach(r => r[1]()); });
+})();
+</script>
+</body>
+</html>
