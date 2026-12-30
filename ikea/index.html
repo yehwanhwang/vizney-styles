@@ -389,6 +389,7 @@
     .btn-icon{padding:0}
     .foot .wrap{flex-direction:column;align-items:flex-start}
   }
+  @media (max-width:345px){.top,main,.foot{zoom:.86}}
 </style>
 </head>
 <body>
@@ -663,7 +664,9 @@
     tip.classList.add('on');
   }
   const hideTip = host => { const tip = $(':scope > .tip', host); if (tip) tip.classList.remove('on'); };
-  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(); return { x: b.left - a.left - host.clientLeft, y: b.top - a.top - host.clientTop, w: b.width, h: b.height }; };
+  // 345px보다 좁은 화면은 CSS zoom으로 줄여 보인다. 화면에서 잰 값을 그림 안의 값으로 되돌린다
+  const zoomOf = el => { const z = el.getBoundingClientRect().width / el.offsetWidth; return z > .5 && Math.abs(z - 1) > .03 ? z : 1; };
+  const offsetIn = (host, el) => { const a = host.getBoundingClientRect(), b = el.getBoundingClientRect(), z = zoomOf(host); return { x: (b.left - a.left) / z - host.clientLeft, y: (b.top - a.top) / z - host.clientTop, w: b.width / z, h: b.height / z }; };
   function keyStep(e, cur, n) {
     const k = e.key;
     let i = null;
@@ -700,7 +703,7 @@
       items.forEach((it, i) => { const [x, y, w, hh] = it.hit || it.b, dx = Math.max(x - px, 0, px - x - w), dy = Math.max(y - py, 0, py - y - hh), d = dx * dx + dy * dy; if (d < bd || (d === 0 && bd === 0)) { bd = d; b = i; } });
       return b;
     };
-    plot.onpointermove = e => { const b = plot.getBoundingClientRect(); go(nearest(e.clientX - b.left, e.clientY - b.top)); };
+    plot.onpointermove = e => { const b = plot.getBoundingClientRect(), z = zoomOf(plot); go(nearest((e.clientX - b.left) / z, (e.clientY - b.top) / z)); };
     plot.onpointerleave = e => { if (e.pointerType === 'mouse' && document.activeElement !== plot) go(-1); };
     plot.onfocus = () => { if (plot.matches(':focus-visible')) go(Math.min(cur.i, items.length - 1)); };
     plot.onblur = () => go(-1);
@@ -808,7 +811,7 @@
       f8: {
         title: F => F.reach < 0 ? `Past ${TARGET.built}%, start with ${['spare kits', 'crews of two', 'wall photos'][F.bestFix]}` : [`Spare kits alone are enough to beat ${TARGET.built}%`, `Two fixes are enough to beat ${TARGET.built}%`, `It takes all three fixes to beat ${TARGET.built}%`, `Even all three fixes reach only ${pct(F.fixes[2].rate)}`][F.reach],
         sub: 'Tried on week 51, one fix at a time. The path is as wide as the second visits left', end: 'with all three',
-        row: ['Week 51', 'Spare kit in every van', `Two people over ${DATA.heavy} kg`, 'Photo of the wall first'],
+        row: ['Week 51', 'Spare kit in every van', `Two-person crew over ${DATA.heavy} kg`, 'Photo of the wall first'], crewS: 'Two-person crew',
         why: F => ['', F.fixes[0].n ? `${F.fixes[0].n} of ${F.missHomes} homes lacked only the common three` : 'No home lacked only the common three', F.fixes[1].n ? `A second person on ${F.crew[0].n} jobs` : 'No gain here', F.fixes[2].n ? `A photo would have caught ${F.fixes[2].n} of ${F.wall}` : 'A photo would have caught none'],
         sec: 'second visits', rate: 'in one visit', line: v => `${v}% target`,
         tip: { sec: 'second visits', rate: 'assembled in one visit', off: 'fewer', left: 'left' },
@@ -837,7 +840,7 @@
       docTitle: 'IKEA 스타일 · 비즈니 홈 배송 · 조립 주간 보고',
       co: '비즈니 홈', report: '배송 · 조립 주간 보고', when: '51주차 · 2026년 12월 14~20일', viewLabel: '가구 종류',
       views: { ALL: '전체 가구', W: '옷장', B: '침대', S: '수납장', K: '주방', F: '소파' },
-      h1: F => { const u = F.v === 'ALL' ? '집' : '건'; return [`${F.v === 'ALL' ? '' : L().views[F.v] + ' '}${F.second}${u}에 다시 방문했습니다.`, `그중 ${F.cause[0].n}${u}은 ${['부속이 빠져서', '파손돼서', '벽이나 자리가 준비되지 않아서', '시간이 모자라서'][F.cause[0].k]}였습니다.`]; },
+      h1: F => [`${F.v === 'ALL' ? '' : jo(L().views[F.v]) + ' '}${F.second}집에 다시 방문했습니다.`, `그중 ${F.cause[0].n}집은 ${['부속이 빠져서', '파손돼서', '벽이나 자리가 준비되지 않아서', '시간이 모자라서'][F.cause[0].k]}였습니다.`],
       st: ['예약', '빠짐없이 실음', '제때 도착', '한 번에 조립'],
       target: v => `목표 ${v}%`, plan: n => `계획 ${n}`, over: n => `${n} 넘음`, under: n => `${n} 모자람`, hop: ['상자 빠짐', '늦음'], hopKo: true, base: (p, n) => [`${n}집의 `, p],
       tipS: { homes: '예약', plan: '계획', last: '지난주', full: '빠짐없이 실음', box: '상자 빠짐, 52주차로 다시 예약', time: '제때 도착', late: '늦음, 52주차로 다시 예약' },
@@ -955,6 +958,7 @@
   function fittingStacks(F, o) {
     const g = range(5).map(i => sv('g', { class: 'layer on', 'data-step': i + 1 })), marks = [], n = F.fit.length, t = L(), bigH = o.big ? o.big + 11 : 0;
     const pitch = o.w / o.per, bw = Math.min(n < 4 ? 140 : 104, pitch - (pitch >= 44 ? 19 : 8)), mx = Math.max(...F.fit.map(x => x.n)), nameS = pitch < 57 ? 11 : pitch < 86 ? 12 : 13, numS = pitch < 86 ? 16 : 19;
+    const nmW = F.fit.map(f => tw(fitName(f.q), nameS)), pair = Math.max(1, ...nmW.slice(1).map((v, i) => (i + 1) % o.per ? (v + nmW[i]) / 2 : 0)), nameZ = nameS * Math.min(1, (pitch - 6) / pair); // 옆 이름과 닿으면 조금 줄인다
     let s = Math.min(n < 4 ? 46 : 38, bw / (n < 4 || pitch < 60 ? 3 : 2)), k = 1;
     for (; s > 5; s -= .25) { k = Math.floor(bw / s + 1e-6); if (Math.ceil(mx / k) * s <= o.colH && (!o.low || n < 4 || Math.ceil(F.fit[3].n / k) * s <= o.low)) break; }
     const rowsOf = q => Math.ceil(q / k), rowH = r => (r ? 34 + rowsOf(Math.max(...F.fit.slice(r * o.per, (r + 1) * o.per).map(x => x.n))) * s : o.tight ? rowsOf(mx) * s : o.colH) + 26 + bigH, top0 = o.y + 40, blk = k * s, lw = s >= 13 ? 1.1 : s >= 10 ? .9 : .7;
@@ -965,7 +969,7 @@
       for (let j = 0; j < f.n; j++) { const gx = x + (j % k) * s + gap, gy = b - (Math.floor(j / k) + 1) * s + gap; p += placeGlyph(G.p, gx, gy, s - 2 * gap); if (G.n && s >= G.m) q += placeGlyph(G.n, gx, gy, s - 2 * gap); }
       const pile = (fill, groove, line) => sv('g', { class: anim(o.animate) ? 'growy' : null, style: anim(o.animate) ? { 'animation-delay': 400 + i * 45 + 'ms' } : null }, sv('path', { d: p, fill, stroke: line, 'stroke-width': lw, 'stroke-linejoin': 'round' }), q ? sv('path', { d: q, fill: 'none', stroke: groove, 'stroke-width': lw * 1.1, 'stroke-linecap': 'round' }) : null);
       if (o.big) { const bx = x + blk / 2 - o.big / 2, by = b + 10; g[0].append(sv('path', { d: placeGlyph(G.p, bx, by, o.big), fill: '#fff', stroke: C.ink, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }), sv('path', { d: placeGlyph(G.d, bx, by, o.big), fill: 'none', stroke: C.ink, 'stroke-width': 1.3, 'stroke-linecap': 'round' })); }
-      g[0].append(tx(x + blk / 2, b + 19 + bigH, fitName(f.q), nameS, { a: 'middle', fill: C.body }));
+      g[0].append(tx(x + blk / 2, b + 19 + bigH, fitName(f.q), f1(nameZ), { a: 'middle', fill: C.body }));
       g[1].append(pile(C.mid, '#fff', 'none')); if (hot) g[2].append(pile(C.fix, '#fff', C.ink));
       g[3].append(Q(x + blk / 2, y - 7, f.n, numS, { a: 'middle' }));
       if (o.big || pitch - blk >= 16) g[3].append(tx(0, 0, DATA.fittings[f.q].no, 11, { t: `translate(${f1(o.big ? x + blk / 2 + o.big / 2 + 14 : x + blk + 12)} ${f1(o.big ? b + 11 + o.big : b - 3)}) rotate(-90)`, ls: '.06em', fill: C.body }));
@@ -1160,7 +1164,7 @@
     e.forEach((q, i) => { if (!F.fixes[i].n) return; const l = i === 1, x0 = l ? xl : i ? xb : xa, x1 = l ? 1 : W - 1, p = Math.min(16, q * .6) * (l ? 1 : -1), Y = y[i]; svg.append(sv('path', { d: `M${f1(x0)} ${f1(Y)}H${f1(x1 + p)}L${f1(x1)} ${f1(Y + q / 2)}L${f1(x1 + p)} ${f1(Y + q)}H${f1(x0)}Z`, fill: C.yellow, stroke: C.ink, 'stroke-width': 1.5, 'stroke-linejoin': 'round', class: a ? 'fade' : null, style: a ? { 'animation-delay': 220 + i * 140 + 'ms' } : null })); });
     // 길 위의 숫자, 비율, 흰 바닥 화살표. 마지막 비율만 길 밖에 크게
     w.forEach((q, i) => {
-      const left = i % 2, last = i === 3, yc = y[i] + q / 2, fs = Math.max(17, Math.min(42, q * .56)), rt = i ? F.fixes[i - 1].rate : F.rate, big = !i && q > 60, x0 = last ? x4 + hd + 8 : !i && W < 380 ? 16 : xl + 6, xr = (i < 2 ? xa : xb) - 6, hit = i === F.reach + 1 && i, ps = Math.max(15, Math.min(22, q * .36)) * (hit ? 1.15 : 1);
+      const left = i % 2, last = i === 3, yc = y[i] + q / 2, fs0 = Math.max(17, Math.min(42, q * .56)), rt = i ? F.fixes[i - 1].rate : F.rate, big = !i && q > 60, x0 = last ? x4 + hd + 8 : !i && W < 380 ? 16 : xl + 6, xr = (i < 2 ? xa : xb) - 6, hit = i === F.reach + 1 && i, ps0 = Math.max(15, Math.min(22, q * .36)) * (hit ? 1.15 : 1), fit = i && !last ? Math.min(1, (xr - x0 - 9) / (tw(comma(N[i]), fs0, 700) * .97 + tw(pct(rt), ps0))) : 1, fs = fs0 * fit, ps = ps0 * Math.max(fit, .75);
       const nw = tw(comma(N[i]), fs, 700) * .97, pw = last ? 0 : Math.max(tw(pct(rt), ps), big ? tw(t.rate, 13.5) : 0), under = big && xr - x0 - pw - nw - 7 - tw(t.sec, 13.5) < 16, both = !under || xr - x0 - 2 - tw(t.sec, 13.5) - tw(t.rate, 13.5) > 9, nx = last ? xr - nw : x0;
       svg.append(tx(nx, yc + (under ? 4 : fs * .36), comma(N[i]), f1(fs), { w: 700, fill: '#fff', ls: '-.03em' })); if (!last) svg.append(tx(xr, yc + (under ? 4 : big ? -1 : ps * .36), pct(rt), f1(ps), { a: 'end', w: hit ? 700 : 400, fill: '#fff' }));
       if (big) svg.append(tx(xr, yc + (under ? 23 : 17), t.rate, 13.5, { a: 'end', fill: '#fff' }), under ? both && tx(nx + 1, yc + 23, t.sec, 13.5, { fill: '#fff' }) || '' : tx(nx + nw + 7, yc + fs * .36, t.sec, 13.5, { fill: '#fff' }));
@@ -1170,13 +1174,13 @@
     });
     const yf = Math.min(H - 3, y[3] + w[3] / 2 + fsz * .36 + 6); svg.append(tx(-2, yf, fin, f1(fsz), { w: 700, ls: '-.04em' }), tx(0, yf - fsz * .74 - 8, t.end, 14, { fill: C.body }));
     // 조치 이름은 저마다의 지름길 바로 위에
-    const why = t.why(F);
-    F.fixes.forEach((f, i) => { const l = i === 1, x = l ? 0 : W, an = l ? null : 'end', n = f.n ? '−' + comma(f.n) : '0', nw = tw(n, 17, 700), rw = tw(t.row[i + 1], 15, 700), y1 = y[i] - 26; svg.append(tx(l ? 0 : W - rw - 7, y1, n, 17, { w: 700, a: l ? null : 'end' }), tx(l ? nw + 7 : W, y1, t.row[i + 1], 15, { w: 700, a: an }), tx(x, y[i] - 8, why[i + 1], 13, { a: an, fill: C.body })); });
+    const why = t.why(F), goal = TARGET.built + '%', crewW = tw('−' + comma(F.fixes[1].n), 17, 700) + 7, crew = t.crewS && crewW + tw(t.row[2], 15, 700) > (F.reach === 0 ? xa + 7 - tw(goal, 15, 700) : xa + 18) ? t.crewS : t.row[2];
+    F.fixes.forEach((f, i) => { const l = i === 1, x = l ? 0 : W, an = l ? null : 'end', n = f.n ? '−' + comma(f.n) : '0', nw = tw(n, 17, 700), nm = l ? crew : t.row[i + 1], rw = tw(nm, 15, 700), y1 = y[i] - 26; svg.append(tx(l ? 0 : W - rw - 7, y1, n, 17, { w: 700, a: l ? null : 'end' }), tx(l ? nw + 7 : W, y1, nm, 15, { w: 700, a: an }), tx(x, y[i] - 8, why[i + 1], 13, { a: an, fill: C.body })); });
     // 목표를 넘는 자리의 점선
     let tl = t.line(TARGET.built); const dash = (x1, y1, x2, y2) => svg.append(sv('line', { x1: f1(x1), y1: f1(y1), x2: f1(x2), y2: f1(y2), stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '5 3.5' })), R = F.reach;
-    if (R === -1) { dash(9, y[0] - 8, 9, y[0] + w[0] + 4); svg.append(tx(0, y[0] - 13, tl, 15, { w: 700 })); }
+    if (R === -1) { if (W - Math.max(tw(why[1], 13), tw('−' + comma(F.fixes[0].n), 17, 700) + 7 + tw(t.row[1], 15, 700)) - tw(tl, 15, 700) < 14) tl = goal; dash(9, y[0] - 8, 9, y[0] + w[0] + 4); svg.append(tx(0, y[0] - 13, tl, 15, { w: 700 })); }
     else if (R === 3) { const x = x4 - 13; dash(x, y[3] - 9, x, y[3] + w[3] + 9); svg.append(tx(x + 6, y[3] - 9, tl, 15, { w: 700 })); }
-    else { const l = R === 1, gr = G[R] / 2, yc = y[R] + w[R] + gr, xr = R ? xb : xa, xi = l ? xl - gr : xr + gr, xo = l ? xi - w[R + 1] : xi + w[R + 1], o = l ? -1 : 1; const fw2 = Math.max(tw(why[R + 2], 13), tw('−' + comma(F.fixes[R + 1].n), 17, 700) + 7 + tw(t.row[R + 2], 15, 700)); if (W - 9 - (l ? xi : W - xi) - tw(tl, 15, 700) - fw2 < 16) tl = TARGET.built + '%';
+    else { const l = R === 1, gr = G[R] / 2, yc = y[R] + w[R] + gr, xr = R ? xb : xa, xi = l ? xl - gr : xr + gr, xo = l ? xi - w[R + 1] : xi + w[R + 1], o = l ? -1 : 1; const fw2 = Math.max(tw(why[R + 2], 13), tw('−' + comma(F.fixes[R + 1].n), 17, 700) + 7 + tw(R ? t.row[R + 2] : crew, 15, 700)); if (W - 9 - (l ? xi : W - xi) - tw(tl, 15, 700) - fw2 < 16) tl = goal;
       dash(xi - o * 5, yc, xo + o * 6, yc); svg.append(tx(xi - o * 9, yc + 5, tl, 15, { w: 700, a: l ? null : 'end' })); }
     plot.replaceChildren(svg);
     wireMarks(host, plot, items, f8Cur, svg);
