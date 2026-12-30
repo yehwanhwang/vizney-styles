@@ -92,6 +92,7 @@
   .sub,.note{text-wrap:pretty}
   .sub b.x{color:var(--dred)}
   .key{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:14px;line-height:20px;color:var(--ink)}
+  .key[hidden]{display:none}
   .key li{display:flex;align-items:center;gap:7px;white-space:nowrap}
   .key i{display:block;flex:none;width:26px;height:10px;border-radius:5px;background:var(--c)}
   .key i.car{height:14px;background:#fff;border:2px solid var(--ink)}
@@ -121,7 +122,9 @@
   .r57{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   /* ---------- 그림 2 주문 번호판: 잉크 화면. 놓친 매장은 큰 흰 번호와 그 아래 놓친 만큼, 둘 다 지킨 매장은 작은 금색 번호 ---------- */
   .board{background:var(--ink);color:#fff}
-  .board .no,.board .sub{color:var(--b-soft)}
+  .board .no,.board .sub,.board .key{color:var(--b-soft)}
+  .tg{display:inline-block;border-radius:9px;padding:0 7px;font-size:13px;line-height:18px;font-weight:700;font-style:normal;letter-spacing:0;color:var(--ink);background:#fff}
+  .dv .tg{margin-left:7px;vertical-align:2px}
   .ob{display:grid;grid-template-columns:var(--g);grid-template-rows:auto auto auto;margin-top:20px;outline-offset:6px}
   .ob-g{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;padding:0 22px;border-left:2px solid var(--b-line)}
   .ob-g:first-child{padding-left:0;border-left:0}
@@ -328,6 +331,7 @@
     .mb-r .t{font-size:27px}
     .mb-h .t b{font-size:25px}
     .ob-g{padding:0 16px}
+    .dv .tg{margin-left:5px;padding:0 5px;font-size:12px;line-height:16px;border-radius:8px}
     .ob-n b{font-size:56px;line-height:58px}
     .ob .ok .ob-n b{font-size:32px;line-height:35px}
     .ob.few .ob-n b{font-size:78px;line-height:76px}
@@ -362,6 +366,7 @@
     .ob-n b{font-size:46px;line-height:49px;letter-spacing:-1.6px}
     .build-intro{grid-template-columns:minmax(0,1fr) auto}
     .build-cta{flex-wrap:nowrap}
+    .ob-l{grid-template-columns:repeat(var(--c),auto);justify-content:space-between}   /* 표시가 붙은 칸이 넓다 */
     .ob-n .dv{font-size:18px;line-height:20px}
     .ob-n .dv small{font-size:14px}
     .ob .ok .ob-n b{font-size:27px;line-height:31px}
@@ -398,7 +403,7 @@
     .ob h4{font-size:18px;gap:9px;flex-wrap:nowrap}
     .ob h4 small{flex:none;line-height:26px}
     .ob .ob-f{margin-bottom:8px}
-    .ob-l{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .ob-l{grid-template-columns:repeat(5,minmax(0,1fr));justify-content:normal}
     .ob .ok .ob-l{grid-template-columns:repeat(6,minmax(0,1fr))}
     .ob .ok .ob-n b{font-size:34px;line-height:38px}
     .ob.few .ob-l,.ob.few .ok .ob-l{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -438,19 +443,21 @@
     .menu{padding:0}
     .menu .hd{padding:16px 16px 12px}
     .menu .note{padding:10px 16px 12px}
-    .ob-l{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px;margin:0 -4px}
+    .ob-l{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px;margin:0 -4px}
     .ob .ok .ob-l{grid-template-columns:repeat(6,minmax(0,1fr))}
     .ob.few .ob-l,.ob.few .ok .ob-l{grid-template-columns:repeat(3,minmax(0,1fr))}
     .ob-n{padding:0 4px 4px}
-    .ob-n b{font-size:clamp(30px,10vw,44px);line-height:1.06;letter-spacing:-1.3px}
+    .ob-n b{font-size:clamp(36px,12vw,54px);line-height:1.06;letter-spacing:-1.5px}
     html[lang=ko] .ob-n b{letter-spacing:-2.2px}
     .ob .ok .ob-n b{font-size:clamp(21px,6.5vw,28px);line-height:32px;letter-spacing:-.8px}
     .ob-n .dv{font-size:16px;line-height:19px}
+    .dv .tg{margin-left:4px;font-size:11px;line-height:15px;vertical-align:1px}
     .ob-n .dv small{font-size:13px}
     .ob.few .ob-n b{font-size:clamp(44px,14.4vw,60px);line-height:1.04}
     html[lang=ko] .ob.few .ob-n:not(.ok .ob-n) b{font-size:clamp(40px,13.3vw,56px)}
     .ob.few .ok .ob-n b{font-size:40px;line-height:46px}
-    .ob.few .ob-n .dv{font-size:20px;line-height:23px}
+    .ob.few .ob-n .dv{font-size:18px;line-height:21px}
+    .ob.few .ob-n .dv small{font-size:13px}
     .mb{grid-template-columns:minmax(0,1fr)}
     #f4Plot{min-height:488px}
     #f3Plot{min-height:392px}
@@ -517,7 +524,7 @@
       <div class="sh"><span class="sn" aria-hidden="true">01</span><h2 id="s1T" data-i18n="s1"></h2></div>
       <div class="row">
         <figure class="fig card board" id="f2" aria-labelledby="f2T">
-          <div class="ft"><p class="no" data-i18n="f2.n"></p> <h3 id="f2T"></h3></div><p class="sub" data-i18n="f2.sub"></p>
+          <div class="ft"><p class="no" data-i18n="f2.n"></p> <h3 id="f2T"></h3></div><div class="fs"><p class="sub" data-i18n="f2.sub"></p><ul class="key" id="f2K"></ul></div>
           <div class="ob" id="f2Box" tabindex="0"></div>
           <div class="sr-only" id="f2Sr"></div>
           <div class="tip" aria-hidden="true"></div>
@@ -780,7 +787,7 @@
   const RS = DATA.restaurants.map(r => {
     const t = Math.round(r.time / r.cars), segE = r.seg.map(v => v / r.cars);
     const acc = r1(r.correct / r.orders * 100), lastAcc = r1(r.last.correct / r.last.orders * 100), goal = r1(P.accuracy * 100);
-    return { ...r, no: String(r.id), t, d: t - P.total, over: t > P.total, segE, segR: apportion(segE, t), acc, accD: r1(acc - goal), miss: acc < goal, lastAcc, lastMiss: lastAcc < goal, lastOver: r.last.t > P.total,
+    return { ...r, no: String(r.id), t, d: t - P.total, over: t > P.total, segE, segR: apportion(segE, t), acc, accD: r1(acc - goal), miss: acc < goal, lastAcc, lastMiss: lastAcc < goal, lastOver: r.last.t > P.total, fresh: (t > P.total || acc < goal) && r.last.t <= P.total && lastAcc >= goal,
       // 금요일 받기가 목표(55초)였다면 이 매장의 한 주 평균 총 시간
       runT: Math.round((r.time - Math.max(0, r.fri[0] - P.seg[3] * r.fri[1])) / r.cars), gd: r.orders / r.target_guests - 1, pullP: r1(r.pull / r.cars * 100), friP: Math.round(r.fri[0] / r.fri[1]) };
   });
@@ -866,7 +873,7 @@
           if (!b) return `Every ${rg}restaurant beats ${z}, but ${nw(a)} miss${a > 1 ? '' : 'es'} accuracy`;
           return `${Nw(a)} ${rs(a)} miss${a > 1 ? '' : 'es'} accuracy, ${nw(b)} miss${b > 1 ? '' : 'es'} ${z}, ${F.both ? `${nw(F.both)} miss${F.both > 1 ? '' : 'es'}` : 'none misses'} both`;
         },
-        last: n => `last week ${n}`, u: [' s', ' pts'],
+        last: n => `last week ${n}`, u: [' s', ' pts'], neu: ['new', 'met both targets last week'],
         why: k => `${k} is the top cause (Figure 3).`, day: (d, n) => `${d}’s pick-up pushed ${n > 1 ? 'them' : 'it'} over (Figure 4).`, span: (a, b) => a === b ? `Total time was ${a}.` : `${a} to ${b} total time.`, none: 'No restaurant this week.',
         sr: ['Restaurant', 'Group', 'Total time', 'Against target', 'Order accuracy', 'Last week’s total time']
       },
@@ -967,7 +974,7 @@
           if (!b) return `${rg}매장은 모두 ${z} 안이지만, ${a}곳이 정확도를 놓쳤습니다`;
           return `${rg}매장 ${a}곳은 정확도를, ${b}곳은 ${z}을 놓쳤고, 둘 다 놓친 곳은 ${F.both ? F.both + '곳입니다' : '없습니다'}`;
         },
-        last: n => `지난주 ${n}`, u: ['초', '%p'],
+        last: n => `지난주 ${n}`, u: ['초', '%p'], neu: ['새로', '지난주에는 두 목표를 모두 지킴'],
         why: k => `가장 큰 원인은 ${k}입니다(그림 3).`, day: d => `${d}의 느린 받기 때문입니다(그림 4).`, span: (a, b) => a === b ? `총 시간은 ${a}입니다.` : `총 시간은 ${a}~${b}입니다.`, none: '이번 주에는 없습니다.',
         sr: ['매장', '묶음', '총 시간', '목표 대비', '주문 정확도', '지난주 총 시간']
       },
@@ -1288,7 +1295,7 @@
       { value: pct1(r.pullP), label: t.rt.pull }
     ], `${regOf(r)} · ${t.rt.lanes[r.lanes - 1]}`);
   }
-  const restSay = r => `${r.no} ${rName(r)}, ${mmss(r.t)}, ${vsT(r.d)}, ${L().rt.acc} ${pct1(r.acc)}, ${L().groups[groupOf(r)]}`;
+  const restSay = r => `${r.no} ${rName(r)}, ${mmss(r.t)}, ${vsT(r.d)}, ${L().rt.acc} ${pct1(r.acc)}, ${L().groups[groupOf(r)]}${r.fresh ? ', ' + L().f2.neu[1] : ''}`;
 
   /* ================= 그림 2: 주문 번호판 =================
      잉크 화면에 매장 번호를 세 묶음으로 띄운다: 정확도 미달, 3:30 초과, 둘 다 지킴. 찾아가야 할 두 묶음은 크게 두 줄로 세우고 많이 놓친 매장이 앞이다.
@@ -1305,17 +1312,19 @@
     const miss = [r => [sgn(r.d), t.f2.u[0]], r => [sg1(r.accD), t.f2.u[1]], null];
     const groups = [[1, F.inacc], [0, F.late], [2, F.good]].map(([g, R]) => {
       const c = Math.max(1, Math.ceil(R.length / rows)), last = h('small', { text: t.f2.last(F.lastN[g]) });
-      return { g, c, el: h('div', { class: 'ob-g' + (g === 2 ? ' ok' : ''), style: { '--c': c } }, h('h4', null, head(g, R.length), last), h('p', { class: 'ob-f', text: glue(R.length ? why[g] : t.f2.none) }),
-        h('div', { class: 'ob-l' }, R.map(r => { const m = miss[g] && miss[g](r); return h('div', { class: 'ob-n', 'data-id': r.id, 'data-say': restSay(r) }, h('b', { text: r.no }), m ? h('span', { class: 'dv' }, m[0], h('small', { text: m[1] })) : null); }))) };
+      return { g, c, w: c + (g ? 0 : .2) + (R.some(r => r.fresh) ? .35 : 0), el: h('div', { class: 'ob-g' + (g === 2 ? ' ok' : ''), style: { '--c': c } }, h('h4', null, head(g, R.length), last), h('p', { class: 'ob-f', text: glue(R.length ? why[g] : t.f2.none) }),
+        h('div', { class: 'ob-l' }, R.map(r => { const m = miss[g] && miss[g](r); return h('div', { class: 'ob-n', 'data-id': r.id, 'data-say': restSay(r) }, h('b', { text: r.no }), m ? h('span', { class: 'dv' }, m[0], h('small', { text: m[1] }), r.fresh ? h('i', { class: 'tg', text: t.f2.neu[0] }) : null) : null); }))) };
     });
     // 묶음의 폭은 번호 칸 수만큼(가운데 묶음은 양쪽 여백만큼 더). 빈 묶음과 한 칸짜리 묶음도 머리가 들어갈 폭을 남긴다
-    box.style.setProperty('--g', groups.map(({ g, c }) => few ? `minmax(0,${Math.max(1.9, c * (g === 2 ? .85 : 1.15)).toFixed(2)}fr)` : `minmax(0,${g === 2 ? 2.1 : g ? c : c + .2}fr)`).join(' '));
+    box.style.setProperty('--g', groups.map(({ g, c, w }) => few ? `minmax(0,${Math.max(1.9, c * (g === 2 ? .85 : 1.15)).toFixed(2)}fr)` : `minmax(0,${g === 2 ? 2.1 : w}fr)`).join(' '));
     box.classList.toggle('few', few);
     box.replaceChildren(...groups.map(x => x.el));
+    // 새로 놓친 매장이 있을 때만 범례를 보인다
+    const key = $('#f2K'); key.hidden = !F.missR.concat(F.late).some(r => r.fresh); key.replaceChildren(h('li', null, h('b', { class: 'tg', text: t.f2.neu[0] }), t.f2.neu[1]));
     const list = F.inacc.concat(F.late, F.good);
     wireRows(host, box, '[data-id]', f2Cur, (i, el) => { const o = offsetIn(host, el); placeTip(host, restTip(list[i]), o.x + o.w / 2, o.y, o.y + o.h, { l: o.x, r: o.x + o.w }); });
     box.setAttribute('aria-label', plain(t.f2.title(F)));
-    $('#f2Sr').replaceChildren(srTable(t.f2.title(F), t.f2.sr, list.map(r => [`${r.no} ${rName(r)}`, t.groups[groupOf(r)], mmss(r.t), sgn(r.d), pct1(r.acc), mmss(r.last.t)])));
+    $('#f2Sr').replaceChildren(srTable(t.f2.title(F), t.f2.sr, list.map(r => [`${r.no} ${rName(r)}`, t.groups[groupOf(r)] + (r.fresh ? ` (${t.f2.neu[0]})` : ''), mmss(r.t), sgn(r.d), pct1(r.acc), mmss(r.last.t)])));
   }
 
   /* ================= 표 1: 메뉴판 =================
