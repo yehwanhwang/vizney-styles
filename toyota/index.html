@@ -420,7 +420,7 @@
   }
   @media (max-width:899px){
     .win{grid-template-columns:minmax(0,1fr)}
-    .side{grid-template-columns:minmax(0,1fr)}
+    .side{grid-template-columns:minmax(0,1fr)} .get{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
     .figpane{border-right:0;border-bottom:1px solid #000}
   }
   @media (max-width:639px){
@@ -858,7 +858,7 @@
       b8: { n: 'Follow-up actions', title: F => F.v === 'A' ? 'One more week and Booth A can be signed off' : 'Booth B needs all four January weeks to make Jan 29',
         head: 'Week of', today: 'Today', off: 'Shutdown|to Jan 3', offS: 'Off', lg: ['met the goal', 'still to meet'], so: 'Sign off', short: { seal: 'Reseal', std: '{5} Standard work', roll: '{1}{2}{3} To primer booths', next: 'Next A3' },
         long: { seal: 'Reseal Booth B’s filter joint', std: 'Make 1–3 standard on both shifts', roll: 'to the primer booths', next: 'Open the next A3: sags and runs' }, shut: b => `Sign off ${b} after four weeks at the goal`,
-        who: { seal: 'Maintenance', std: 'Paint production', roll: 'Paint production', next: 'Paint quality', close: 'Paint quality' }, wk: d => `week of ${d}`, tip: { if: 'if every week is 5.0 or less', late: 'planned for Dec 5', who: 'owner', r: 'per 100 bodies', c: u => `nibs on ${u} bodies`, over: 'over the goal', in: 'within the goal' } },
+        who: { seal: 'Maintenance', std: 'Paint production', roll: 'Paint production', next: 'Paint quality', close: 'Paint quality' }, wk: d => `week of ${d}`, tip: { if: 'if every week is 5.0 or less, a miss restarts the count', late: 'planned for Dec 5', who: 'owner', r: 'per 100 bodies', c: u => `nibs on ${u} bodies`, over: 'over the goal', in: 'within the goal' } },
       s1: 'Attachments',
       c1: { n: 'Attachment 1 · Cloth test {1}', s: F => `One mark is one fiber, ${F.cloths === 6 ? 'six' : 'three'} test cloths stacked`, title: 'A cloth sheds far more after its 15th body', x: 'Bodies wiped with one cloth', rule: 'New rule: change here', span: ['fibers a body,|per cloth', 'after the|15th body'],
         tip: { h: n => `Body ${n}`, m: 'fibers on average', r: 'fewest to most' }, sr: 'Fibers left on the body, by bodies wiped with one cloth', head: ['Body', 'Average', 'Fewest', 'Most'] },
@@ -917,7 +917,7 @@
       b8: { n: '후속 조치', title: F => F.v === 'A' ? '한 주만 더 지키면 A부스는 완료 승인을 받습니다' : 'B부스가 1월 네 주를 모두 지켜야 1월 29일에 끝납니다',
         head: '주 시작일', today: '오늘', off: '휴무,|1월 3일까지', offS: '휴무', lg: ['목표를 지킨 주', '지켜야 할 주'], so: '완료 승인', short: { seal: '밀봉', std: '{5} 표준 작업', roll: '{1}{2}{3} 프라이머 부스에도', next: '다음 A3' },
         long: { seal: 'B부스 천장 필터 이음매 밀봉', std: '1~3번을 두 조의 표준 작업으로', roll: '프라이머 부스로 넓히기', next: '다음 A3 열기: 도료 흐름' }, shut: b => `4주 연속 목표를 지키면 ${b} 완료 승인`,
-        who: { seal: '설비 보전', std: '도장 생산', roll: '도장 생산', next: '도장 품질', close: '도장 품질' }, wk: d => `${d} 주`, tip: { if: '주마다 5.0 이하일 때', late: '원래 12월 5일', who: '담당', r: '100대당', c: u => `건, ${u}대 검사`, over: '목표 초과', in: '목표 안' } },
+        who: { seal: '설비 보전', std: '도장 생산', roll: '도장 생산', next: '도장 품질', close: '도장 품질' }, wk: d => `${d} 주`, tip: { if: '주마다 5.0 이하일 때, 한 주라도 넘으면 처음부터', late: '원래 12월 5일', who: '담당', r: '100대당', c: u => `건, ${u}대 검사`, over: '목표 초과', in: '목표 안' } },
       s1: '첨부',
       c1: { n: '첨부 1 · 택 클로스 시험 {1}', s: F => `가는 선 하나가 섬유 한 올, 클로스 ${F.cloths}장을 겹침`, title: '택 클로스는 15대를 넘기면 보풀이 크게 늘어납니다', x: '한 장으로 닦은 대수', rule: '새 기준: 여기서 교체', span: ['올, 한 장이|한 대에 남김', '올, 15대를|넘긴 뒤'],
         tip: { h: n => `${n}대째`, m: '올, 평균', r: '올, 가장 적은 장~많은 장' }, sr: '한 장으로 닦은 대수마다 남은 섬유', head: ['대수', '평균', '최소', '최대'] },
