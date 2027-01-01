@@ -371,7 +371,6 @@
     const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
     return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
   })();
-  const SLUG = location.pathname.split('/').filter(Boolean)[0] || 'new-york';
 
   /* ================= 도우미 ================= */
   const sum = a => a.reduce((s, x) => s + x, 0);
@@ -1262,7 +1261,7 @@
     $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
     const back = $('#backLink');
     back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
-    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-' + SLUG + '/' : 'gallery/');
+    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-new-york/' : 'gallery/');   // 화면의 주소가 바뀌어도 같은 포스트와 갤러리로 간다
     syncTabs();
   }
   function renderAll(animate) {
