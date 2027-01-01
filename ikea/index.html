@@ -10,14 +10,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap">
 <script src="/lib/embed.js" defer></script>
 <style>
-  /* IKEA 스타일(VIZNEY STYLES · 14). ikea.com(2026-12-30 실측)의 파랑 · 노랑과 알약 단추, 조립 설명서의 단계 숫자, 부품 목록(56x와 세로 부품 번호),
+  /* IKEA 스타일. ikea.com(2026-12-30 실측)의 파랑 · 노랑과 알약 단추, 조립 설명서의 단계 숫자, 부품 목록(56x와 세로 부품 번호),
      꼬리 달린 확대 원과 굵은 X, 치수 도면의 파란 치수선을 읽었다. 로고 · 자체 서체(Noto IKEA) · 사진 · 설명서의 그림 · 실제 제품 이름과 번호는 쓰지 않는다.
      글자는 Noto Sans(OFL), 한국어는 Noto Sans KR(OFL). 굵기는 400과 700 둘뿐이다. */
   :root{
-    --page:#ffffff; --ink:#111111; --body:#484848; --muted:#767676; --line:#dfdfdf; --panel:#f5f5f5; --grey:#dfdfdf; --ghost:#cccccc;
+    --page:#ffffff; --ink:#111111; --body:#484848; --muted:#767676; --line:#dfdfdf; --panel:#f5f5f5; --ghost:#cccccc;
     --blue:#0058a3; --yellow:#fdca0c; --fix:#007cc1;
     --font:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --pad:32px; --sec:64px; --rule:1.5px solid var(--ink); --ease:cubic-bezier(.4,0,.4,1);
   }
   html[lang="ko"]{--font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -85,10 +84,9 @@
   .plot:focus-visible,.tb:focus-visible{box-shadow:none}
   .plot > svg{display:block;overflow:visible}
   .plot text{font-family:var(--font)}
-  .h12{font-size:12px}
   /* ---------- 절: 제목 아래 설명서 한 쪽, 그림 둘을 잉크 선 하나로 나눈다 ---------- */
   .sec{margin-top:var(--sec)}
-  .sec > h2,.build h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+  .sec > h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
   .sec .page{display:grid;margin-top:16px}
   .g57{grid-template-columns:minmax(0,500fr) minmax(0,836fr)}
   .g75{grid-template-columns:minmax(0,800fr) minmax(0,536fr)}
@@ -166,118 +164,14 @@
   .tip-r{display:flex;align-items:baseline;gap:7px;font-size:13.5px;line-height:21px;white-space:nowrap}
   .tip-r b{font-size:15px;font-weight:700;color:var(--ink)}
   .tip .tail{position:absolute;width:14px;height:19px}
-  /* ---------- 만드는 법: 파란 띠 위의 설명서 한 쪽 ---------- */
-  .build{margin-top:80px;padding:48px 0 56px;background:var(--blue);color:#fff}
-  .build h2{color:#fff}
-  .build :focus-visible{outline-color:var(--yellow);box-shadow:none}
-  .build .page :focus-visible{outline-color:var(--ink)}
-  .build-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-top:8px}
-  .build-intro p{max-width:46em;font-size:16px;line-height:26px}
-  .build-cta{display:flex;flex:none;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border:0;border-radius:64px;font-size:15px;font-weight:700;line-height:1;color:var(--ink);background:var(--panel);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease)}
-  .btn:hover{background:var(--line)}
-  .btn-y{background:var(--yellow)} .btn-y:hover{background:#f2c200}
-  .btn-w{background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff} .btn-w:hover{background:rgba(255,255,255,.14)}
-  .btn-k{background:var(--ink);color:#fff} .btn-k:hover{background:var(--body)}
-  .btn-sm{height:36px;padding:0 16px;font-size:13.5px}
-  .btn svg{width:14px;height:14px}
-  .btn-icon{width:36px;padding:0}
-  .build .page{margin-top:24px;color:var(--body);overflow:hidden}
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--rule)}
-  .steps li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:18px;padding:22px 34px 20px 28px}
-  .steps .no{grid-row:span 2;font-size:60px;min-width:38px;margin-top:3px}
-  .steps b{font-size:17px;line-height:23px;font-weight:700;color:var(--ink)}
-  .steps p{margin-top:2px;font-size:14px;line-height:20px}
-  .steps .arr{position:absolute;right:-15px;top:50%;z-index:2;width:30px;height:26px;margin-top:-13px;background:var(--page)}
-  .win{position:relative;display:grid;grid-template-columns:252px minmax(0,1fr) minmax(0,1.05fr)}
-  .side{padding:20px 20px 22px 28px;border-right:var(--rule);font-size:14px}
-  .side-h{font-size:15px;line-height:20px;font-weight:700;color:var(--ink)}
-  .kit{margin-top:8px}
-  .kit li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
-  .kit .k{font-size:17px;line-height:20px;font-weight:700;color:var(--ink)}
-  .kit a{color:inherit;text-decoration:none}
-  .kit code{display:block;font-family:var(--mono);font-size:12.5px;line-height:20px;letter-spacing:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--ghost);text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .kit a:hover code{text-decoration-color:var(--ink)}
-  .kit span.d{display:block;font-size:12.5px;line-height:17px;color:var(--body)}
-  .get-h{margin:16px 0 6px;font-size:14px;line-height:20px;font-weight:700;color:var(--ink)}
-  .cmds{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-  .cmd{position:relative;padding:9px 12px 10px;background:var(--ink);color:#fff}
-  .cmd code{display:block;font-family:var(--mono);font-size:11px;line-height:1.65;letter-spacing:0}
-  .cmd button{position:absolute;right:4px;bottom:5px;width:24px;height:24px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}
-  .cmd button:hover{background:var(--body)}
-  .cmd + .cmd button{top:5px;bottom:auto}
-  .cmd button svg{width:13px;height:13px}
-  .get-note{margin:6px 0 12px;font-size:12.5px;line-height:18px}
-  .figpane{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 24px 22px;border-right:var(--rule)}
-  .figbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-  .modes{display:inline-flex;gap:6px}
-  .modes button{height:36px;padding:0 14px;border:0;border-radius:64px;background:var(--panel);font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap}
-  .modes button:hover{background:var(--line)}
-  .modes button[aria-selected="true"]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
-  .scope{font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--body);white-space:nowrap}
-  .wb-t{font-size:16px;line-height:22px;font-weight:700;color:var(--ink)}
-  .wb-s{margin:2px 0 8px;font-size:13px;line-height:18px}
-  .wb-scr{position:relative;flex:1;display:flex;flex-direction:column}
-  #wbPlot{flex:1;min-height:292px}
-  #wbPlot > svg{position:absolute;left:0;top:0}
-  .wb-n{margin-top:8px;font-size:12.5px;line-height:18px;color:var(--muted)}
-  .checks{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-  .checks-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;line-height:20px;font-weight:700;color:var(--ink)}
-  .checks ul{display:grid;gap:3px}
-  .checks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:19px}
-  .checks li svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--ink)}
-  .checks code{font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--ink);white-space:nowrap}
-  .codepane{display:flex;flex-direction:column;min-width:0;contain:size;container-type:inline-size}
-  .cbar{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px 0 20px;border-bottom:1px solid var(--line)}
-  .ctabs{flex:1;min-width:0;align-self:stretch;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
-  .ctabs::-webkit-scrollbar{display:none}
-  @container (max-width:480px){
-    html[lang="en"] .cbar{flex-wrap:wrap;height:auto;padding:0 12px}
-    html[lang="en"] .cbtns{order:1;margin-left:auto;padding-top:8px}
-    html[lang="en"] .ctabs{order:2;flex:1 1 100%;height:44px;gap:16px}
-  }
-  @container (max-width:400px){
-    .cbar{flex-wrap:wrap;height:auto;padding:0 12px}
-    .cbtns{order:1;margin-left:auto;padding-top:8px}
-    .ctabs{order:2;flex:1 1 100%;height:44px;gap:16px}
-  }
-  .cbtns{flex:none;display:flex;gap:6px}
-  .ctab{position:relative;flex:none;display:flex;align-items:center;border:0;background:none;padding:0;font-size:14.5px;font-weight:400;color:var(--body);cursor:pointer;white-space:nowrap}
-  .ctab[aria-selected="true"]{color:var(--ink);font-weight:700}
-  .ctab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink)}
-  .ctab:focus-visible{outline-offset:-3px}
-  .code{position:relative;flex:1;margin:0;padding:12px 0;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.62;letter-spacing:0;color:var(--ink);counter-reset:ln;tab-size:2;scrollbar-width:thin;scrollbar-color:var(--ghost) transparent}
-  .code .ln{display:block;position:relative;min-height:1.62em;padding:0 16px 0 48px;white-space:pre;transition:background-color .2s ease}
-  .code.wrap{max-width:none}
-  .code.wrap .ln{white-space:pre-wrap}
-  .code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:32px;text-align:right;color:var(--muted)}
-  .code .ln.hl{background:#fff0a8}
-  .building .code .ln:not(.shown){visibility:hidden}
-  .code .caret::after{content:"";display:inline-block;width:7px;height:1.2em;margin-left:1px;vertical-align:-.22em;background:var(--ink);animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .tk-c{color:#707070} .tk-s{color:#0a6b1a} .tk-n{color:#8a4b00} .tk-k{color:#7a2a8c} .tk-f{color:#b3003b} .tk-p{color:var(--blue)}
-  .code .kv{display:inline-block;min-width:15ch;color:#707070}
-  .tk-hex::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:4px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);vertical-align:-.04em}
-  .cstat{display:flex;justify-content:space-between;gap:12px;padding:8px 20px;border-top:1px solid var(--line);font-size:12.5px;line-height:18px}
-  .layer{transition:opacity .3s ease}
-  .building .layer:not(.on){opacity:0}
-  .focus-step .layer:not(.focus){opacity:.2}
-  .focus-step .layer[data-step="1"]:not(.focus){opacity:.5}
-  .build-cap{margin-top:14px;font-size:14px;line-height:20px}
   /* ---------- 바닥 ---------- */
-  .foot{color:var(--body);font-size:13px;line-height:21px}
+  main{padding-bottom:72px}
+  .foot{border-top:1px solid var(--line);color:var(--body);font-size:13px;line-height:21px}
   .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:28px;padding-bottom:36px}
   .foot .back{flex:none;font-weight:700;color:var(--ink);white-space:nowrap;text-underline-offset:4px;text-decoration-color:var(--ghost)}
   .foot .back:hover{text-decoration-color:var(--ink)}
   .foot p{max-width:112ch}
   .foot p + p{margin-top:4px}
-  .foot .cat{font-weight:700;color:var(--ink)}
-  .foot .cat a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--ghost)}
-  .foot .cat a:hover{text-decoration-color:var(--ink)}
-  .foot .cat .ser{font-size:12px;letter-spacing:.06em;margin-right:10px}
-  .foot .cat a:not(.ser){margin-right:6px} .foot .cat .w{font-weight:400;color:var(--body);display:inline-block}
-  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:10px 22px;border-radius:64px;background:var(--ink);color:#fff;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
   /* ---------- 움직임 ---------- */
   .fade{animation:fade .35s ease both}
   @keyframes fade{from{opacity:0}}
@@ -292,8 +186,8 @@
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   /* ---------- 임베드(?embed=1 · lib/embed.js) ---------- */
   html.vz-embed .foot{display:none}
-  html.vz-embed .build{margin-top:56px;padding-bottom:40px}
-  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.cbtns,.build-cta,.foot .back,.more{display:none}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.page{break-inside:avoid}}
+  html.vz-embed main{padding-bottom:40px}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.foot .back,.more{display:none}.page{break-inside:avoid}}
   /* ---------- 반응형 ---------- */
   @media (max-width:1359px){
     :root{--pad:24px}
@@ -303,8 +197,6 @@
     .hop{padding:0 14px}
     h1 span{display:block}
     .s4h{grid-template-columns:auto auto minmax(0,1fr) minmax(0,400px) 176px}
-    .win{grid-template-columns:236px minmax(0,1fr) minmax(0,1fr)}
-    .side{padding-left:24px}
   }
   @media (max-width:1279px){
     .hd{gap:10px 18px} .seg{gap:4px} .seg button{padding:0 11px}
@@ -320,10 +212,6 @@
     .g57{grid-template-columns:minmax(0,420fr) minmax(0,560fr)}
     .g75{grid-template-columns:minmax(0,560fr) minmax(0,420fr)}
     .t .md{display:none}
-    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .side{grid-column:1 / -1;border-right:0;border-bottom:var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;padding-right:24px}
-    .get-h{margin-top:0}
-    .codepane{contain:none;min-height:460px}
   }
   @media (max-width:959px){
     .stp .nt{grid-column:2 / 4;grid-row:3} .stp .no{grid-row:span 3}
@@ -331,9 +219,6 @@
     .g57,.g75{grid-template-columns:minmax(0,1fr)}
     .fig + .fig{border-left:0;border-top:var(--rule)}
     .t .md{display:table-cell}
-    .build-intro{flex-direction:column;align-items:flex-start}
-    .win{grid-template-columns:minmax(0,1fr)}
-    .figpane{border-right:0;border-bottom:var(--rule)}
   }
   @media (max-width:719px){
     :root{--pad:16px;--sec:48px}
@@ -367,7 +252,7 @@
     .no{font-size:58px}
     .fh{gap:0 14px}
     .fh h3{font-size:18px;line-height:24px}
-    .sec > h2,.build h2{font-size:26px;line-height:34px}
+    .sec > h2{font-size:26px;line-height:34px}
     .t .xs2,.t .md{display:none}
     .t{font-size:14px} .t th{vertical-align:bottom} .t th:last-child,.t th:nth-last-child(2){white-space:normal;text-wrap:balance}
     .t th,.t td{padding-left:10px}
@@ -375,18 +260,6 @@
     .t .nm{white-space:normal;padding-top:6px;padding-bottom:6px}
     .t .an{font-size:0} .t th:first-child{font-size:0;padding:0} .t .nm,.t th:nth-child(2){padding-left:0}
     #f5Plot{min-height:400px} #f7Plot{min-height:352px} #f8Plot{min-height:430px}
-    .steps{grid-template-columns:minmax(0,1fr)}
-    .steps li{padding:18px 16px}
-    .steps li + li{border-top:1px solid var(--line)}
-    .steps .arr{display:none}
-    .side{grid-template-columns:minmax(0,1fr);padding:18px 16px}
-    .get-h{margin-top:16px}
-    .figpane{padding:18px 16px}
-    .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
-    .modes button{padding:0 8px;font-size:12.5px}
-    .btn{height:44px;padding:0 20px}
-    .btn-sm{height:36px;padding:0 14px}
-    .btn-icon{padding:0}
     .foot .wrap{flex-direction:column;align-items:flex-start}
   }
   @media (max-width:345px){.top,main,.foot{zoom:.86}}
@@ -448,66 +321,14 @@
     </section>
   </div>
 
-  <section class="build" id="s3" aria-labelledby="s3T"><div class="wrap">
-    <h2 id="s3T" data-i18n="build.t"></h2>
-    <div class="build-intro">
-      <p data-i18n="build.p"></p>
-      <div class="build-cta"><a class="btn btn-w" href="DASHBOARD.html" target="_blank" rel="noopener" data-i18n="build.spec"></a><a class="btn btn-y" id="ctaLink" href="https://www.vizney.com/contact-us/" target="_blank" rel="noopener" data-i18n="build.cta"></a></div>
-    </div>
-    <div class="page">
-      <ol class="steps" id="steps"></ol>
-      <div class="win" id="win">
-        <aside class="side" aria-label="Package">
-          <div>
-            <p class="side-h" data-i18n="build.pkg"></p>
-            <ul class="kit" id="kit"></ul>
-          </div>
-          <div>
-            <p class="get-h" data-i18n="build.get"></p>
-            <div class="cmds">
-              <div class="cmd"><code>npx @vizney/styles@latest add ikea</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
-              <div class="cmd"><code>curl -fsSL https://styles.vizney.com/<wbr>install.sh | sh -s -- ikea</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
-            </div>
-            <p class="get-note" data-i18n="build.getNote"></p>
-            <a class="btn btn-sm" href="ikea-dashboard-style.zip" download data-i18n="build.zip"></a>
-          </div>
-        </aside>
-        <div class="figpane">
-          <div class="figbar"><div class="modes" id="modeSeg" role="tablist"></div><span class="scope" id="wbScope"></span></div>
-          <p class="wb-t layer" data-step="5" id="wbTitle"></p>
-          <p class="wb-s layer" data-step="5" id="wbSub"></p>
-          <div class="wb-scr"><div class="plot" id="wbPlot"></div></div>
-          <p class="wb-n layer" data-step="5" id="wbNote"></p>
-          <div class="checks">
-            <p class="checks-h"><span data-i18n="build.checksT"></span><span class="layer" data-step="5" id="checksOk"></span></p>
-            <ul id="checks"></ul>
-          </div>
-        </div>
-        <div class="codepane">
-          <div class="cbar">
-            <div class="ctabs" id="ctabs" role="tablist" aria-label="Code"></div>
-            <div class="cbtns">
-              <button type="button" class="btn btn-sm btn-icon" id="btnCopyCode" data-icon="copy"></button>
-              <button type="button" class="btn btn-sm btn-k" id="btnRun" data-icon="play"><span data-i18n="build.run"></span></button>
-            </div>
-          </div>
-          <pre class="code" id="code" tabindex="0" aria-label="Code"></pre>
-          <div class="cstat"><span id="cstatL"></span><span id="cstatR"></span></div>
-        </div>
-      </div>
-    </div>
-    <p class="build-cap" data-i18n="build.cap"></p>
-  </div></section>
   <p class="sr-only" id="live" aria-live="polite"></p>
-  <div class="toast" id="toast" role="status"></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div>
-  <p class="cat"><a class="ser" href="https://styles.vizney.com/">VIZNEY STYLES · 14</a> <a href="https://styles.vizney.com/ikea/DASHBOARD.html" data-i18n="catName"></a> <span class="w" data-i18n="words"></span></p>
   <p data-i18n="note"></p>
   <p data-i18n="notice"></p>
   </div>
-  <a class="back" id="backLink" href="https://styles.vizney.com/">← Back to the catalog</a>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
 </div></footer>
 <script>
 (() => {
@@ -522,8 +343,7 @@
      두 색은 색각 이상 ΔE 36.5 · 일반 42.5로 구분된다. 노랑은 흰 면 대비가 1.5:1이라 늘 잉크 테 · 값 라벨 · 표가 받친다. 맥락은 회색이다.
      빨강 · 초록은 쓰지 않고, 틀린 것은 굵은 잉크 X로 한 번 더 표시한다. */
   const C = {
-    ink: '#111111', body: '#484848', muted: '#767676', line: '#dfdfdf', panel: '#f5f5f5', grey: '#dfdfdf', ghost: '#cccccc', mid: '#929292', pack: '#ededed', blue: '#0058a3', yellow: '#fdca0c', fix: '#007cc1',
-    generic: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948', '#b07aa1', '#ff9da7']
+    ink: '#111111', body: '#484848', muted: '#767676', line: '#dfdfdf', panel: '#f5f5f5', grey: '#dfdfdf', ghost: '#cccccc', mid: '#929292', pack: '#ededed', blue: '#0058a3', yellow: '#fdca0c', fix: '#007cc1'
   };
 
   /* ================= 가상 데이터: 비즈니 홈(Vizney Home) 배송 · 조립 서비스, 2026년 51주차(12월 14~20일) =================
@@ -535,7 +355,7 @@
   const TARGET = DATA.target, KIT = DATA.kit;
   const qs = new URLSearchParams(location.search);
   const qFam = (qs.get('furniture') || '').toLowerCase();
-  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qFam) || 'ALL', mode: 'with', code: 'js', all: false };
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qFam) || 'ALL', all: false };
   const L = () => T[state.lang];
   const KO = () => state.lang === 'ko';
   const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -573,7 +393,6 @@
   const usd = v => KO() ? comma(v) + '달러' : '$' + comma(v);
   const plain = str => String(str).replace(/⁠/g, '');
   /* 수량: 설명서의 56x. 숫자는 굵게, x는 보통 굵기. 24px 이상에서만 x를 작게 쓴다 */
-  const qx = (n, small) => [h('span', { text: typeof n === 'string' ? n : comma(n) }), h('span', { class: small ? 'x' : 'xs', text: 'x' })];
   const cntr = n => comma(n) + 'x';
   // 문장 속 '1,200x'의 x도 보통 굵기로
   const rich = str => glue(str).split(/(\d[\d,]*x)(?![\w])/).map((s, i) => i % 2 ? h('span', { style: { 'white-space': 'nowrap' } }, s.slice(0, -1), h('span', { class: 'xs', text: 'x' })) : s);
@@ -600,7 +419,6 @@
     return sv('text', { x: f1(x), y: f1(y), 'font-size': size, 'text-anchor': o.a, fill: o.fill || C.ink, 'letter-spacing': size >= 30 ? '-.03em' : null, class: o.cls },
       sv('tspan', { 'font-weight': 700, text: (o.pre || '') + comma(n) }), sv('tspan', { 'font-size': small ? f1(size * .62) : null, 'letter-spacing': 0, text: 'x' }));
   }
-  const qW = (n, size, pre) => tw((pre || '') + comma(n), size, 700) * (size >= 30 ? .955 : 1) + tw('x', size >= 24 ? size * .62 : size, 400);
   function cross(x1, y1, x2, y2, w, animate, color) {
     const a = anim(animate), l = (d, delay) => sv('path', { d, fill: 'none', stroke: color || C.ink, 'stroke-width': w, pathLength: a ? 1 : null, class: a ? 'stroke' : null, style: a ? { 'animation-delay': delay + 'ms' } : null });
     return sv('g', { 'pointer-events': 'none' }, l(`M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`, 420), l(`M${f1(x2)} ${f1(y1)}L${f1(x1)} ${f1(y2)}`, 620));
@@ -639,7 +457,6 @@
     });
   }
   const ARROW = 'M2 9.5h12V2.5L28 13 14 23.5v-7H2z';
-  const arrowEl = () => sv('svg', { class: 'arr', viewBox: '0 0 30 26', 'aria-hidden': 'true' }, sv('path', { d: ARROW, fill: C.ink }));
 
   /* 툴팁: 확대 원처럼 흰 바탕에 잉크 테, 짚은 곳으로 뻗은 꼬리 */
   function tipNodes(title, rows) {
@@ -817,24 +634,9 @@
         tip: { sec: 'second visits', rate: 'assembled in one visit', off: 'fewer', left: 'left' },
         sr: 'Second visits after each fix', head: ['Fix', 'Fewer', 'Left', 'Assembled in one visit']
       },
-      build: {
-        t: 'How it’s built',
-        p: 'An AI coding agent built this screen from one file, DASHBOARD.md. Add the same file to your project and ask for a dashboard in your own words.',
-        spec: 'Read DASHBOARD.md', cta: 'Get one for your company',
-        steps: [['Add the package', 'One command puts DASHBOARD.md and the agent skill in your project.'], ['Ask in your own words', 'Say which report you need. The agent follows the spec for layout, charts, numbers and color.'], ['Check it against the spec', 'The spec ends with a checklist, so a person or the agent can review any screen.']],
-        pkg: 'In the package', files: { 'DASHBOARD.md': 'the spec', 'SKILL.md': 'agent skill', 'tokens.css': 'CSS tokens', 'prompt.md': 'prompts' },
-        get: 'Add it to a project', getNote: 'Run it in the project folder.', zip: 'Download the zip',
-        modes: ['Without the spec', 'With DASHBOARD.md'], checksT: 'DASHBOARD.md checks', checksOk: '5 of 5 pass', checksBad: '0 of 5 pass',
-        checks: F => state.mode === 'with' ? [[1, 'One stack per fitting, most missing first'], [2, 'One mark = one missing piece, in the shape of the fitting'], [3, F.fit.length > 3 ? 'Blue #007cc1 only for the three the title names' : 'Too few fittings to single one out, so no blue'], [4, 'Counts end in x, part numbers stand on their side'], [5, F.fit.length > 3 ? 'A #0058a3 dimension line adds up the three, the title states the result' : 'The title states the result']]
-          : [[1, 'Field names as axis labels'], [2, 'One default color per column'], [3, 'Nothing is singled out'], [4, 'Decimals on counts, no part numbers'], [5, 'The title names the chart, not the result']],
-        generic: 'Sum of missing_pcs by fitting', genericSub: 'fittings.csv', generated: 'Drawn without the spec: default colors, field names, decimals.', wbSub: 'Fittings missing on second visits, week 51',
-        wbNote: 'Drawn from fittings.csv with the tokens in DASHBOARD.md.', run: 'Run again', built: 'Built', drawing: 'Drawing…', lines: n => `${n} lines`, copied: 'Copied', cmdCopied: 'Command copied',
-        cap: 'The same prompt and DASHBOARD.md work with any AI coding agent.'
-      },
-      catName: 'IKEA style', words: 'Scandinavian, Step-by-Step, Clear',
       note: 'A sample screen. Vizney Home, its products, part numbers and every figure are fictional.',
       notice: 'Not an official IKEA design, and not affiliated with or endorsed by IKEA. A reference style read from the design visible on its public website (ikea.com) and other public touchpoints such as assembly instructions and stores. It includes no logos, typefaces, photos or data. Trademarks belong to their owners.',
-      back: { post: '← Back to the post', catalog: '← Back to the catalog' }
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
     },
     ko: {
       docTitle: 'IKEA 스타일 · 비즈니 홈 배송 · 조립 주간 보고',
@@ -881,24 +683,9 @@
         tip: { sec: '다시 방문', rate: '한 번에 조립', off: '줄어듦', left: '남음' },
         sr: '조치마다 남는 다시 방문', head: ['조치', '줄어듦', '남음', '한 번에 조립']
       },
-      build: {
-        t: '만드는 법',
-        p: '이 화면은 AI 코딩 에이전트가 DASHBOARD.md 한 파일을 읽고 만들었습니다. 같은 파일을 프로젝트에 넣고 필요한 대시보드를 말로 요청하면 됩니다.',
-        spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
-        steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 에이전트 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '어떤 보고서가 필요한지 말하면 에이전트가 배치, 차트, 숫자, 색을 명세대로 맞춥니다.'], ['명세로 점검하기', '명세 끝의 점검 목록으로 사람이나 에이전트가 어느 화면이든 검토합니다.']],
-        pkg: '패키지에 든 것', files: { 'DASHBOARD.md': '명세', 'SKILL.md': '에이전트 스킬', 'tokens.css': 'CSS 토큰', 'prompt.md': '프롬프트' },
-        get: '프로젝트에 넣기', getNote: '프로젝트 폴더에서 실행합니다.', zip: 'zip 내려받기',
-        modes: ['명세 없이', 'DASHBOARD.md대로'], checksT: 'DASHBOARD.md 점검', checksOk: '5개 모두 통과', checksBad: '5개 모두 어긋남',
-        checks: F => state.mode === 'with' ? [[1, '부속마다 더미 하나, 많이 빠진 것부터'], [2, '표식 하나가 빠진 조각 하나, 그 부속의 옆모습'], [3, F.fit.length > 3 ? '파랑 #007cc1은 제목이 짚은 셋에만' : '강조할 만큼 부속이 많지 않아 파랑을 쓰지 않음'], [4, '수량은 x로 끝나고 부품 번호는 세로로'], [5, F.fit.length > 3 ? '셋의 합은 #0058a3 치수선, 제목이 결과를 말함' : '제목이 결과를 말함']]
-          : [[1, '축에 필드 이름'], [2, '기둥마다 기본 색 하나씩'], [3, '강조한 것이 없음'], [4, '개수에 소수점, 부품 번호 없음'], [5, '제목이 결과가 아니라 차트 이름']],
-        generic: 'Sum of missing_pcs by fitting', genericSub: 'fittings.csv', generated: '명세 없이 그린 그림: 기본 색, 필드 이름, 소수점.', wbSub: '51주차에 다시 가게 한 빠진 부속',
-        wbNote: 'fittings.csv를 DASHBOARD.md의 토큰으로 그렸습니다.', run: '다시 그리기', built: '완성', drawing: '그리는 중…', lines: n => `${n}줄`, copied: '복사했습니다', cmdCopied: '명령을 복사했습니다',
-        cap: '같은 프롬프트와 DASHBOARD.md를 어느 AI 코딩 에이전트에나 쓸 수 있습니다.'
-      },
-      catName: 'IKEA 스타일', words: '북유럽, 조립 설명서, 명쾌함',
       note: '샘플 화면입니다. 비즈니 홈과 제품, 부품 번호, 모든 숫자는 가상입니다.',
       notice: 'IKEA의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(ikea.com)와 조립 설명서·매장 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
-      back: { post: '← 포스트로', catalog: '← 카탈로그로' }
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
     }
   };
   // 받침에 따라 은/는
@@ -953,10 +740,9 @@
   }
 
   /* ================= 부품 목록: 부속마다 더미 하나. 표식 하나가 빠진 조각 하나이고 그 부속의 옆모습이다. 위에 56x, 옆에 세로로 쓴 부품 번호, 아래에 크게 한 번 그린 견본과 이름.
-     가장 많은 셋만 파랑이고 치수선으로 묶는다. 단계 4와 만드는 법이 함께 쓴다. o = {x, y, w, colH, per, animate, low, tight, big}. low = 넷째 더미부터의 높이 한도(그 위에 제목이 놓일 때), tight = 첫 줄 높이를 더미에 맞춤, big = 견본의 크기.
-     층(layer) 1~5는 만드는 법에서 차례로 나타난다. ================= */
+     가장 많은 셋만 파랑이고 치수선으로 묶는다. o = {x, y, w, colH, per, animate, low, tight, big}. low = 넷째 더미부터의 높이 한도(그 위에 제목이 놓일 때), tight = 첫 줄 높이를 더미에 맞춤, big = 견본의 크기. ================= */
   function fittingStacks(F, o) {
-    const g = range(5).map(i => sv('g', { class: 'layer on', 'data-step': i + 1 })), marks = [], n = F.fit.length, t = L(), bigH = o.big ? o.big + 11 : 0;
+    const g = range(5).map(() => sv('g')), marks = [], n = F.fit.length, t = L(), bigH = o.big ? o.big + 11 : 0;
     const pitch = o.w / o.per, bw = Math.min(n < 4 ? 140 : 104, pitch - (pitch >= 44 ? 19 : 8)), mx = Math.max(...F.fit.map(x => x.n)), nameS = pitch < 57 ? 11 : pitch < 86 ? 12 : 13, numS = pitch < 86 ? 16 : 19;
     const nmW = F.fit.map(f => tw(fitName(f.q), nameS)), pair = Math.max(1, ...nmW.slice(1).map((v, i) => (i + 1) % o.per ? (v + nmW[i]) / 2 : 0)), nameZ = nameS * Math.min(1, (pitch - 6) / pair); // 옆 이름과 닿으면 조금 줄인다
     let s = Math.min(n < 4 ? 46 : 38, bw / (n < 4 || pitch < 60 ? 3 : 2)), k = 1;
@@ -1187,229 +973,6 @@
     $('#f8Sr').replaceChildren(srTable(t.sr, t.head, items.map((c, i) => [t.row[i], i ? comma(F.fixes[i - 1].n) : '', comma(N[i]), pct(i ? F.fixes[i - 1].rate : F.rate)])));
   }
 
-
-  /* ================= 만드는 법: 단계 4의 부품 목록을 층별로 다시 그린다 ================= */
-  function drawBench() {
-    const F = facts(), plot = $('#wbPlot'), without = state.mode === 'without';
-    const W = Math.max(240, Math.round(plot.clientWidth)), Hh = Math.max(220, Math.round(plot.clientHeight));
-    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
-    const svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': plain(without ? L().build.generic : L().inv(F)) });
-    if (!without) {
-      const per = W / 8 >= 46 ? 8 : 4, two = F.fit.length > per, k = two ? 1 + F.fit[per].n / F.fit[0].n : 1;
-      svg.append(...fittingStacks(F, { x: 8, y: 0, w: W - 8, colH: Math.max(60, (Hh - 48 - 26 - 4 - (two ? 62 : 0)) / k), per }).g);
-    } else {
-      // 명세 없이: 부속마다 기본 색 기둥 하나. Arial, 격자, 필드 이름과 소수점. 강조도 결과도 없다
-      const font = { style: { 'font-family': 'Arial, sans-serif' } }, padL = 36, padR = 6, padT = 24, padB = 38, PW = W - padL - padR, PH = Hh - padT - padB;
-      const fit = F.fit.slice().sort((a, b) => a.q - b.q), mx = Math.max(...fit.map(x => x.n)), stepv = [1, 2, 5, 10, 20, 25, 50].find(s => mx / s <= 6), top = Math.ceil(mx / stepv) * stepv, y = v => padT + (1 - v / top) * PH, gw = PW / fit.length, bw = Math.min(46, gw * .62);
-      const g1 = sv('g', { class: 'layer', 'data-step': 1 }), g2 = sv('g', { class: 'layer', 'data-step': 2 }), g4 = sv('g', { class: 'layer', 'data-step': 4 });
-      for (let v = 0; v <= top + 1e-9; v += stepv) g1.append(sv('line', { x1: padL, x2: W - padR, y1: f1(y(v)), y2: f1(y(v)), stroke: v ? '#cfcfcf' : '#888888' }), sv('text', { x: padL - 5, y: f1(y(v) + 4), 'text-anchor': 'end', 'font-size': 10.5, fill: '#666666', ...font, text: String(v) }));
-      fit.forEach((f, i) => {
-        const x = padL + i * gw + (gw - bw) / 2;
-        g2.append(sv('rect', { x: f1(x), y: f1(y(f.n)), width: f1(bw), height: f1(padT + PH - y(f.n)), fill: C.generic[f.q] }));
-        g4.append(sv('text', { x: f1(x + bw / 2), y: f1(y(f.n) - 4), 'text-anchor': 'middle', 'font-size': 10, fill: '#333333', ...font, text: f.n.toFixed(2) }));
-        g1.append(sv('text', { x: f1(x + bw / 2), y: Hh - 21, 'text-anchor': 'middle', 'font-size': 10, fill: '#666666', ...font, text: DATA.fittings[f.q].en }));
-      });
-      g1.append(sv('text', { x: f1(padL + PW / 2), y: Hh - 4, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#666666', ...font, text: 'fitting' }), sv('text', { 'font-size': 10.5, 'text-anchor': 'middle', fill: '#666666', ...font, transform: `translate(9 ${f1(padT + PH / 2)}) rotate(-90)`, text: 'missing_pcs' }));
-      svg.append(g1, g2, g4);
-    }
-    plot.replaceChildren(svg);
-    const win = $('#win');
-    $$('.layer', svg).forEach(el => el.classList.remove('on'));
-    if (win.classList.contains('building')) $$('.layer', svg).forEach(el => { if ($$(`.layer[data-step="${el.dataset.step}"].on`, win).some(o => !svg.contains(o))) el.classList.add('on'); });
-    else $$('.layer', svg).forEach(el => el.classList.add('on'));
-  }
-
-  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'parts-list.js']];
-  const FAM_ARG = v => v === 'ALL' ? 'all' : PARAM[v];
-  function codeLines(kind) {
-    const ko = KO(), F = facts(), few = F.fit.length <= 3, ttl = plain(L().inv(F)), q = s => JSON.stringify(s), kv = (k, v) => k.padEnd(16) + v, one = FAM_ARG(F.v);
-    const c = ko ? {
-      head: '단계 4의 부품 목록 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 가구 종류 필터',
-      s1: '1 · 틀: 부속마다 더미 하나, 아래에 이름', s2: '2 · 표식 하나가 빠진 조각 하나, 그 부속의 옆모습',
-      s3: few ? `3 · 부속이 ${F.fit.length}가지뿐이라 강조하지 않음` : '3 · 파랑은 제목이 짚은 셋에만', s4: '4 · 수량은 x로 끝나고 부품 번호는 세로로', s5: few ? '5 · 결과를 제목으로' : '5 · 셋의 합은 치수선으로, 결과는 제목으로'
-    } : {
-      head: 'Parts list in step 4 · drawn by an agent from DASHBOARD.md', filter: 'the furniture filter above',
-      s1: '1 · frame: one stack per fitting, name underneath', s2: '2 · one mark per missing piece, in the shape of the fitting',
-      s3: few ? `3 · only ${F.fit.length} fittings, nothing to single out` : '3 · blue only for the three the title names', s4: '4 · counts end in x, part numbers stand on their side', s5: few ? '5 · the result as the title' : '5 · the total on a dimension line, the result as the title'
-    };
-    const J = {
-      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 51주차 배송 · 조립 주간 보고를 만들어 줘. 작업조가 한 번에 끝내지 못하는 까닭과 크리스마스 전에 고칠 것이 보여야 해.'], [0, ''],
-        [0, '첫 화면: 결과와 가장 큰 까닭을 말하는 머리 문장, 그 아래 설명서 한 쪽에 단계 넷(예약, 빠짐없이 실음, 제때 도착, 한 번에 조립)과 그 사이에 빠진 집. 단계 4는 크게: 줄자 눈금과 목표가 있는 두꺼운 막대 하나, 다시 방문을 까닭 넷으로 푸는 확대 원, fittings.csv로 그린 빠진 부속 목록.'], [0, ''],
-        [0, '고칠 것: 그림 5는 50kg 넘는 집을 1명과 2명으로 견주고, 표 6은 한도를 가장 많이 넘은 제품 둘을 선반 가격표로, 나머지는 줄로.'], [0, '크리스마스 전에: 그림 7은 작업조 자리를 선반으로 그리고 넘친 저녁 집이 들어갈 낮 칸을 보여 줘. 그림 8은 조치마다 좁아지는 매장 동선으로 남는 다시 방문을.'], [0, ''],
-        [0, '가구 종류 필터 하나를 머리에 두고 모든 카드에 적용해 줘.']]
-        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our delivery and assembly weekly for week 51, 2026. It should show what keeps a crew from finishing in one visit, and what to fix before Christmas.'], [0, ''],
-        [0, 'First screen: a headline that states the result and the main cause, then one manual page with four steps (booked, loaded in full, arrived on time, assembled in one visit) and the homes lost between them. Draw step 4 large: one thick bar with tape-measure ticks and its target, a zoom circle that opens the second visits into four causes, and a parts list of missing fittings from fittings.csv.'], [0, ''],
-        [0, 'What to fix: Figure 5 compares one person with two on homes over 50 kg. Table 6 puts the two products furthest over the limit on shelf price tags and lists the rest.'], [0, 'Before Christmas: Figure 7 draws crew slots as a shelf and shows where the extra evening visits fit. Figure 8 follows the second visits down a store path that narrows with each fix.'], [0, ''],
-        [0, 'Put one furniture filter in the header and apply it to every card.']],
-      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 색 · 뜻은 하나씩'], [0, kv('노랑', '#fdca0c 한 번에 끝난 집, 들어갈 빈자리')], [0, kv('파랑', '#007cc1 고칠 것')], [0, ''],
-        [0, '# 첫 화면 · 한 번에 끝냈나'], [0, kv('머리 문장', '결과, 그다음 가장 큰 까닭')], [0, kv('단계 1~3', '집 수, 화살표에 그 사이 빠진 집')], [0, kv('단계 4', '두꺼운 막대 하나, 줄자 눈금 1cm = 1%')], [0, kv('목표까지', '모자란 집 수, 치수선 #0058a3')], [0, kv('확대 원', '다시 방문한 까닭 넷')], [0, kv('부품 목록', '표식 하나 = 빠진 조각 하나, 상위 셋만 파랑')], [0, ''],
-        [0, '# 고칠 것 · 누가, 무엇 때문에 다시 가나'], [0, kv('그림 5', '상자 둘, 바닥에 고인 파랑 = 다시 간 비율')], [0, kv('표 6', '선반 가격표, 막대는 한도 6%에서 시작')], [0, ''],
-        [0, '# 크리스마스 전에 · 작업조가 있나, 무엇을 고치나'], [0, kv('그림 7', '선반: 긴 상자 = 예약 한 줄, 넘친 집은 파랑')], [0, kv('그림 8', '매장 동선: 폭 = 남은 다시 방문')]]
-        : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Colors · one meaning each'], [0, kv('Yellow', '#fdca0c done in one visit, or room to do it')], [0, kv('Blue', '#007cc1 to fix')], [0, ''],
-        [0, '# First screen · did we finish in one visit?'], [0, kv('Headline', 'the result, then the main cause')], [0, kv('Steps 1 to 3', 'homes, with the ones lost on the arrows')], [0, kv('Step 4', 'one thick bar, tape ticks, 1 cm = 1%')], [0, kv('Gap to target', 'homes short, on a #0058a3 dimension line')], [0, kv('Zoom circle', 'four causes of a second visit')], [0, kv('Parts list', 'one mark per missing piece, top three blue')], [0, ''],
-        [0, '# What to fix · who goes back, and for what?'], [0, kv('Figure 5', 'two boxes, the blue at the bottom = rate')], [0, kv('Table 6', 'shelf price tags, bars start at the limit')], [0, ''],
-        [0, '# Before Christmas · is there a crew, and what do we fix?'], [0, kv('Figure 7', 'a shelf: long box = a full row, blue = over')], [0, kv('Figure 8', 'a store path: width = second visits left')]],
-      js: [
-        [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
-        [0, `const family = ${q(one)};${' '.repeat(Math.max(1, 12 - one.length))}// ${c.filter}`], [0, 'const rows = await load("fittings.csv", { family });'], [0, ''],
-        [1, `// ${c.s1}`], [1, 'const fig = plot("#parts-list", {'], [1, '  x: "fitting", sort: "-missing_pcs" });'], [1, ''],
-        [2, `// ${c.s2}`], [2, 'fig.stack(rows, { y: "missing_pcs", mark: "fitting",'], [2, '  fill: tokens.data.context });         // #929292'], [2, '']
-      ].concat(few ? [[3, `// ${c.s3}`], [3, '']] : [[3, `// ${c.s3}`], [3, 'fig.highlight(rows.slice(0, 3), {'], [3, '  fill: tokens.data.fix });             // #007cc1'], [3, '']],
-        [[4, `// ${c.s4}`], [4, 'fig.label("missing_pcs", { at: "top", suffix: "x" });'], [4, 'fig.label("part_no", { at: "side", rotate: -90 });'], [4, ''], [5, `// ${c.s5}`]],
-        few ? [] : [[5, 'fig.dimension(rows.slice(0, 3), {'], [5, '  stroke: tokens.colors.blue });        // #0058a3']],
-        [[5, `fig.title(${q(ttl)});`]])
-    };
-    return J[kind];
-  }
-  const KW = { js: 'import|from|const|let|await|async|return|new|true|false' };
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const hexify = s => s.replace(/#[0-9a-fA-F]{6}\b/g, m => `<span class="tk-hex" style="--sw:${m}">${m}</span>`);
-  function commentAt(text, kind) {
-    let qq = null;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (qq) { if (ch === '\\') { i++; continue; } if (ch === qq) qq = null; continue; }
-      if (ch === '"' || ch === "'" || ch === '`') { qq = ch; continue; }
-      if (kind === 'js' && ch === '/' && text[i + 1] === '/') return i;
-    }
-    return -1;
-  }
-  function highlight(text, kind) {
-    if (kind === 'prompt') return esc(text);
-    if (kind === 'plan') { const m = /^([^#\s].*?|)\s{2,}(\S.*)$/.exec(text) || /^([^#\s].{0,15}) (\S.*)$/.exec(text); if (m && !/^#/.test(text)) return `<span class="kv">${esc(m[1])}</span>${hexify(esc(m[2]))}`; return /^#/.test(text) ? `<span class="tk-c">${hexify(esc(text))}</span>` : esc(text); }
-    const ci = commentAt(text, kind), code = ci < 0 ? text : text.slice(0, ci), comment = ci < 0 ? '' : text.slice(ci), kw = KW[kind];
-    const re = new RegExp('("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|`(?:[^`\\\\]|\\\\.)*`)|(#[0-9a-fA-F]{6}\\b)|(\\b\\d+(?:[._]\\d+)?\\b)' + `|\\b(${kw})\\b` + '|([A-Za-z_][\\w.]*)(?=\\s*\\()|(\\b[A-Za-z_]\\w*)(?=\\s*:)', 'g');
-    let out = '', last = 0, m;
-    while ((m = re.exec(code))) {
-      out += esc(code.slice(last, m.index));
-      const [all, str, hex, nn, k, fn, prop] = m;
-      if (str) out += `<span class="tk-s">${hexify(esc(str))}</span>`;
-      else if (hex) out += hexify(hex);
-      else if (nn) out += `<span class="tk-n">${nn}</span>`;
-      else if (k) out += `<span class="tk-k">${k}</span>`;
-      else if (fn) out += `<span class="tk-f">${esc(fn)}</span>`;
-      else if (prop) out += `<span class="tk-p">${esc(prop)}</span>`;
-      else out += esc(all);
-      last = m.index + all.length;
-    }
-    out += esc(code.slice(last));
-    if (comment) out += `<span class="tk-c">${hexify(esc(comment))}</span>`;
-    return out;
-  }
-  function renderBuildStatic() {
-    const t = L().build;
-    $('#steps').replaceChildren(...t.steps.map(([b, p], i) => h('li', null, h('span', { class: 'no', 'aria-hidden': 'true', text: i + 1 }), h('b', { text: b }), h('p', { text: p }), i < 2 ? arrowEl() : null)));
-    const HREF = { 'DASHBOARD.md': 'DASHBOARD.html', 'SKILL.md': 'skill/SKILL.html', 'tokens.css': 'tokens.css', 'prompt.md': 'prompt.html' };
-    $('#kit').replaceChildren(...Object.keys(HREF).map(name => h('li', null, h('span', { class: 'k' }, '1', h('span', { class: 'xs', text: 'x' })), h('a', { href: HREF[name], target: '_blank', rel: 'noopener' }, h('code', { text: name }), h('span', { class: 'd', text: t.files[name] })))));
-    $('#modeSeg').replaceChildren(...t.modes.map((x, i) => {
-      const k = i ? 'with' : 'without', b = h('button', { type: 'button', role: 'tab', 'aria-selected': state.mode === k ? 'true' : 'false', tabindex: state.mode === k ? 0 : -1, text: x });
-      b.addEventListener('click', () => setMode(k));
-      return b;
-    }));
-    $('#modeSeg').setAttribute('aria-label', KO() ? '비교' : 'Compare');
-  }
-  const BENCH = { built: true, playing: false, token: 0 };
-  function setMode(k) { if (state.mode === k) return; if (BENCH.playing) finishBench(); state.mode = k; renderBuildStatic(); renderBench(); }
-  function setCode(k) { if (state.code === k) return; if (BENCH.playing) finishBench(); state.code = k; renderCodeTabs(); renderCode(); }
-  function renderCodeTabs() {
-    $('#ctabs').replaceChildren(...CODE_TABS.map(([k, label]) => {
-      const b = h('button', { type: 'button', class: 'ctab', role: 'tab', 'aria-selected': state.code === k ? 'true' : 'false', tabindex: state.code === k ? 0 : -1, text: label || (KO() ? '프롬프트' : 'Prompt') });
-      b.addEventListener('click', () => setCode(k));
-      return b;
-    }));
-  }
-  function renderCode() {
-    const lines = codeLines(state.code), pre = $('#code');
-    pre.classList.toggle('wrap', state.code === 'prompt');
-    pre.replaceChildren(...lines.map(([step, text]) => {
-      const ln = h('span', { class: 'ln' + (BENCH.built ? ' shown' : ''), 'data-step': step, html: highlight(text, state.code) || ' ' });
-      if (step) { ln.addEventListener('mouseenter', () => focusStep(step)); ln.addEventListener('mouseleave', () => focusStep(0)); }
-      return ln;
-    }));
-    $('#cstatL').textContent = BENCH.built ? L().build.built : L().build.drawing;
-    $('#cstatR').textContent = L().build.lines(lines.length);
-  }
-  function focusStep(step) {
-    const win = $('#win'), on = step > 0 && BENCH.built && state.mode === 'with';
-    $$('.code .ln', win).forEach(ln => ln.classList.toggle('hl', step > 0 && Number(ln.dataset.step) === step));
-    win.classList.toggle('focus-step', on);
-    $$('.layer', win).forEach(el => el.classList.toggle('focus', Number(el.dataset.step) === step));
-  }
-  function renderBench() {
-    const t = L(), without = state.mode === 'without', F = facts();
-    $('#wbScope').textContent = `family = ${FAM_ARG(F.v)}`;
-    $('#wbTitle').textContent = glue(without ? t.build.generic : t.inv(F));
-    $('#wbSub').textContent = without ? t.build.genericSub : t.build.wbSub;
-    $('#wbNote').textContent = without ? t.build.generated : t.build.wbNote;
-    $('#checksOk').textContent = without ? t.build.checksBad : t.build.checksOk;
-    const ic = () => sv('svg', { viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', 'stroke-width': 2.4, 'aria-hidden': 'true' }, sv('path', { d: without ? 'M2.5 2.5l9 9M11.5 2.5l-9 9' : 'M1.5 7.6 5.4 11.4l7-8.4' }));
-    $('#checks').replaceChildren(...t.build.checks(F).map(([step, txt]) => h('li', { class: 'layer' + (BENCH.built ? ' on' : ''), 'data-step': step }, ic(),
-      h('span', null, txt.split(/(#[0-9a-f]{6})/).map(part => /^#[0-9a-f]{6}$/.test(part) ? h('code', { class: 'tk-hex', style: { '--sw': part }, text: part }) : part)))));
-    renderCodeTabs(); renderCode();
-    drawBench();
-    if (BENCH.built) $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
-    if (BENCH.playing) playBench();
-  }
-  function flashScope() {
-    const lines = $$('.code .ln').filter(ln => ln.dataset.step === '0' && /const family/.test(ln.textContent));
-    lines.forEach(ln => ln.classList.add('hl'));
-    setTimeout(() => lines.forEach(ln => ln.classList.remove('hl')), 1400);
-  }
-  const sleep = ms => new Promise(res => setTimeout(res, ms));
-  async function playBench() {
-    const win = $('#win'), pre = $('#code'), token = ++BENCH.token;
-    if (REDUCE) { finishBench(); return; }
-    if (state.mode !== 'with') { state.mode = 'with'; renderBuildStatic(); }
-    BENCH.built = false; BENCH.playing = false;
-    win.classList.add('building');
-    renderBench();
-    BENCH.playing = true;
-    pre.scrollTop = 0;
-    $$('.layer', win).forEach(el => el.classList.remove('on'));
-    const lines = $$('.code .ln', win);
-    let prevStep = 0;
-    for (const ln of lines) {
-      if (token !== BENCH.token) return;
-      const step = Number(ln.dataset.step);
-      if (step !== prevStep && prevStep > 0) { revealStep(prevStep); await sleep(380); if (token !== BENCH.token) return; }
-      prevStep = step;
-      lines.forEach(x => x.classList.remove('caret'));
-      ln.classList.add('shown', 'caret');
-      const bottom = ln.offsetTop + ln.offsetHeight + 12;
-      if (bottom > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom - pre.clientHeight;
-      await sleep(ln.textContent.trim() ? 55 : 20);
-    }
-    if (token !== BENCH.token) return;
-    revealStep(prevStep);
-    await sleep(500);
-    if (token !== BENCH.token) return;
-    lines.forEach(x => x.classList.remove('caret'));
-    BENCH.built = true; BENCH.playing = false;
-    win.classList.remove('building');
-    $$('.layer', win).forEach(el => el.classList.add('on'));
-    $('#cstatL').textContent = L().build.built;
-  }
-  function finishBench() {
-    BENCH.token++; BENCH.playing = false; BENCH.built = true;
-    $('#win').classList.remove('building');
-    renderCode();
-    $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
-  }
-  function revealStep(step) { $$(`.layer[data-step="${step}"]`, $('#win')).forEach(el => el.classList.add('on')); }
-  $('#btnRun').addEventListener('click', () => playBench());
-  async function copyText(txt) {
-    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = h('textarea', { class: 'sr-only', text: txt }); document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
-  }
-  let toastTimer = null;
-  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
-  const ICONS = {
-    copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',
-    play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>'
-  };
-  $$('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', ICONS[b.dataset.icon]));
-  $$('.btnCmd').forEach(b => b.addEventListener('click', async () => { await copyText(b.previousElementSibling.textContent); toast(L().build.cmdCopied); }));
-  $('#btnCopyCode').addEventListener('click', async () => { await copyText(plain(codeLines(state.code).map(l => l[1]).join('\n'))); toast(L().build.copied); });
-
   /* ================= 필터: 가구 종류(전체 · 옷장 · 침대 · 수납장 · 주방 · 소파). 파란 띠 위의 알약, 고른 것만 노랑 ================= */
   const segEl = $('#famSeg');
   for (const v of VIEWS) {
@@ -1423,8 +986,6 @@
     e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
   });
   arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
-  arrowNav($('#ctabs'), CODE_TABS.map(x => x[0]), () => state.code, k => { setCode(k); $$('.ctab')[CODE_TABS.findIndex(x => x[0] === k)].focus(); });
-  arrowNav($('#modeSeg'), ['without', 'with'], () => state.mode, k => { setMode(k); $$('#modeSeg button')[k === 'with' ? 1 : 0].focus(); });
   function syncTabs() {
     for (const b of $$('button', segEl)) {
       const v = b.dataset.k, on = v === state.view;
@@ -1444,16 +1005,12 @@
     segEl.setAttribute('aria-label', t.viewLabel);
     for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
     $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
-    $('#ctaLink').href = BLOG[state.lang] + 'contact-us/';
-    const cc = $('#btnCopyCode'); cc.setAttribute('aria-label', KO() ? '코드 복사' : 'Copy code'); cc.title = cc.getAttribute('aria-label');
-    $$('.btnCmd').forEach(cm => { cm.setAttribute('aria-label', KO() ? '설치 명령 복사' : 'Copy install command'); cm.title = cm.getAttribute('aria-label'); });
-    $('.foot .ser').href = 'https://styles.vizney.com/?lang=' + state.lang;
     const back = $('#backLink');
-    back.textContent = FROM_BLOG ? t.back.post : t.back.catalog;
-    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : 'https://styles.vizney.com/?lang=' + state.lang;
-    syncTabs(); renderBuildStatic();
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-' + SLUG : 'gallery') + '/';
+    syncTabs();
   }
-  function renderAll(animate) { renderHead(); renderF4(animate); renderF6(); renderF5(animate); renderF7(animate); renderF8(animate); renderBench(); }
+  function renderAll(animate) { renderHead(); renderF4(animate); renderF6(); renderF5(animate); renderF7(animate); renderF8(animate); }
   function keepInUrl() {
     try {
       const u = new URL(location.href);
@@ -1467,19 +1024,14 @@
     state.view = v; state.all = false;
     $$('.tip').forEach(tip => tip.classList.remove('on'));
     syncTabs(); renderAll(true); keepInUrl();
-    if (BENCH.built) flashScope();
   }
   for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
 
   applyLang();
   renderAll(true);
-  if (!REDUCE && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); playBench(); } }, { threshold: .35 });
-    io.observe($('#win'));
-  }
   // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
   const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
-  const redraws = [['#f4t', () => renderTrend(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())], ['#f7Plot', () => renderF7(early())], ['#f8Plot', () => renderF8(early())], ['#wbPlot', drawBench]];
+  const redraws = [['#f4t', () => renderTrend(early())], ['#f4Plot', () => renderF4(early())], ['#f5Plot', () => renderF5(early())], ['#f7Plot', () => renderF7(early())], ['#f8Plot', () => renderF8(early())]];
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(entries => {
       for (const en of entries) {
