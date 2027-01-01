@@ -6,7 +6,7 @@ number: 10
 tagline: Technical, Exploded View, Clean
 tagline_ko: 테크니컬, 분해도, 말끔함
 source: https://www.dyson.com/, https://www.dyson.co.kr/
-sample: https://styles.vizney.com/dyson/
+sample: https://git.vizney.com/gallery/dyson/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -60,17 +60,17 @@ A dashboard design spec read from the way Dyson shows what is inside a machine: 
 ```
 npx @vizney/styles@latest add dyson
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- dyson
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- dyson
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `dyson.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/dyson/?lang=en (Korean `?lang=ko`; one model `&model=c45` or `&model=c90`, C60 by default)
+- Live sample: https://git.vizney.com/gallery/dyson/?lang=en (Korean `?lang=ko`; one model `&model=c45` or `&model=c90`, C60 by default)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/dyson/DASHBOARD.md
 - Package: [dyson-dashboard-style.zip](dyson-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [dyson.tps](dyson.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [parts.csv](parts.csv) (the data behind the sample's Figure 1)
 - Blog post: [English](https://www.vizney.com/style-dyson/) · [한국어](https://kr.vizney.com/style-dyson/)
-- Catalog: VIZNEY STYLES · 10 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 10 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Dyson design, and not affiliated with or endorsed by Dyson. A reference style read from the publicly visible design of dyson.com and dyson.co.kr and from public touchpoints such as the machines' screens and Dyson's exploded technology views; it carries no Dyson logo, typeface, photo, product name or data. Trademarks belong to their owners. The sample's company, Vizney Appliances, its models, parts, tests and all its numbers are fictional.
 

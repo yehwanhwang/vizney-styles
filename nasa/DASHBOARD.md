@@ -6,7 +6,7 @@ number: 9
 tagline: Space, Countdown, Calm
 tagline_ko: 우주, 카운트다운, 침착함
 source: https://www.nasa.gov/, https://science.nasa.gov/
-sample: https://styles.vizney.com/nasa/
+sample: https://git.vizney.com/gallery/nasa/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -63,17 +63,17 @@ A dashboard design spec read from the way NASA shows a number on launch day: the
 ```
 npx @vizney/styles@latest add nasa
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- nasa
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- nasa
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `nasa.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/nasa/?lang=en (Korean `?lang=ko`; one flight `&flight=VS-13` or `&flight=VS-14`)
+- Live sample: https://git.vizney.com/gallery/nasa/?lang=en (Korean `?lang=ko`; one flight `&flight=VS-13` or `&flight=VS-14`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/nasa/DASHBOARD.md
 - Package: [nasa-dashboard-style.zip](nasa-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [nasa.tps](nasa.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [poll.csv](poll.csv) (the data behind the sample's Figure 1)
 - Blog post: [English](https://www.vizney.com/style-nasa/) · [한국어](https://kr.vizney.com/style-nasa/)
-- Catalog: VIZNEY STYLES · 09 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 09 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official NASA design, and not affiliated with, endorsed or sponsored by NASA. A reference style read from the publicly visible design of nasa.gov and science.nasa.gov and from public touchpoints such as launch countdowns and mission control displays; it carries no NASA insignia, logotype, seal, photo or data, and its fonts are open-licence fonts (SIL OFL). Trademarks belong to their owners. The sample's company, Vizney Space, its flights, launch sites, stations and all its numbers are fictional; launch sites and stations are named by number and region only.
 
@@ -320,7 +320,7 @@ Each figure is one SVG drawn over its panel so the drawing never pushes the pane
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add nasa`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- nasa`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build**, **Restyle** and **Review**. Other agents can be given this prompt:
+Install the style (`npx @vizney/styles@latest add nasa`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- nasa`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build**, **Restyle** and **Review**. Other agents can be given this prompt:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our launch readiness review as one self-contained HTML file with

@@ -6,7 +6,7 @@ number: 1
 tagline: Ivory, Editorial, Quiet
 tagline_ko: 아이보리, 에디토리얼, 고요함
 source: https://www.anthropic.com, https://claude.com
-sample: https://styles.vizney.com/anthropic/
+sample: https://git.vizney.com/gallery/anthropic/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -60,16 +60,16 @@ A dashboard design spec read from the public design of anthropic.com and claude.
 ```
 npx @vizney/styles@latest add anthropic
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- anthropic
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- anthropic
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `anthropic.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/anthropic/?lang=en (Korean `?lang=ko`; one region `&region=texas`)
+- Live sample: https://git.vizney.com/gallery/anthropic/?lang=en (Korean `?lang=ko`; one region `&region=texas`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/anthropic/DASHBOARD.md
 - Package: [anthropic-dashboard-style.zip](anthropic-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [anthropic.tps](anthropic.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [orders.csv](orders.csv) (the data behind the sample's Figure 2)
-- Catalog: VIZNEY STYLES · 01 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 01 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Anthropic design, and not affiliated with or endorsed by Anthropic. A reference style read from the publicly visible design of anthropic.com and claude.com; it carries no logo, typeface or data of theirs. The sample's company, Vizney Logistics, and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -332,7 +332,7 @@ Flat. Cards are set apart by color, not by lines or shadows, and never lift on h
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add anthropic`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- anthropic`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
+Install the style (`npx @vizney/styles@latest add anthropic`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- anthropic`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our monthly operations dashboard as one self-contained HTML file

@@ -6,7 +6,7 @@ number: 4
 tagline: Warehouse, Receipt, No-Frills
 tagline_ko: 창고형, 영수증, 꾸밈없음
 source: https://www.costco.com, https://investor.costco.com, https://www.costco.co.kr
-sample: https://styles.vizney.com/costco/
+sample: https://git.vizney.com/gallery/costco/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -60,16 +60,16 @@ A dashboard design spec read from the public design of costco.com, its monthly s
 ```
 npx @vizney/styles@latest add costco
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- costco
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- costco
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `costco.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/costco/?lang=en (Korean `?lang=ko`; one region `&region=west`)
+- Live sample: https://git.vizney.com/gallery/costco/?lang=en (Korean `?lang=ko`; one region `&region=west`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/costco/DASHBOARD.md
 - Package: [costco-dashboard-style.zip](costco-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [costco.tps](costco.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [comps.csv](comps.csv) (the data behind the sample's Figure 1)
-- Catalog: VIZNEY STYLES · 04 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 04 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Costco design, and not affiliated with or endorsed by Costco Wholesale. A reference style read from the publicly visible design of costco.com and its public touchpoints such as warehouse signs, receipts and printed coupons; it carries no logo, typeface, photo or data of theirs. The sample's company, Vizney Wholesale, and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -354,7 +354,7 @@ The barcode bar is a `repeating-linear-gradient(90deg, …)` of the stripe width
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add costco`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- costco`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
+Install the style (`npx @vizney/styles@latest add costco`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- costco`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our weekly warehouse report as one self-contained HTML file with

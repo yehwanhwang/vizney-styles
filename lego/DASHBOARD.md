@@ -6,7 +6,7 @@ number: 8
 tagline: Colorful, Stacked, Playful
 tagline_ko: 알록달록, 쌓기, 즐거움
 source: https://www.lego.com/en-us, https://www.lego.com/en-us/categories/sales-and-deals, https://www.lego.com/en-us/black-friday, https://www.lego.com/en-us/insiders-weekend-deals, https://www.lego.com/en-us/product/venetian-neighborhood-11388, https://www.lego.com/cdn/cs/aboutus/assets/blt1587fc5fdc823ffb/2025_Performance_Highlights.pdf, https://www.lego.com/en-us/legal/notices-and-policies/fair-play/
-sample: https://styles.vizney.com/lego/
+sample: https://git.vizney.com/gallery/lego/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -55,17 +55,17 @@ A dashboard design spec read from the way LEGO® shows a number to a shopper and
 ```
 npx @vizney/styles@latest add lego
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- lego
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- lego
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `lego.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/lego/?lang=en (Korean `?lang=ko`; one channel `&channel=online` or `&channel=stores`)
+- Live sample: https://git.vizney.com/gallery/lego/?lang=en (Korean `?lang=ko`; one channel `&channel=online` or `&channel=stores`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/lego/DASHBOARD.md
 - Package: [lego-dashboard-style.zip](lego-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [lego.tps](lego.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [event.csv](event.csv) (the data behind the sample's Figure 1)
 - Blog post: [English](https://www.vizney.com/style-lego/) · [한국어](https://kr.vizney.com/style-lego/)
-- Catalog: VIZNEY STYLES · 08 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 08 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official LEGO® design, and not affiliated with or endorsed by the LEGO Group. A reference style read from the publicly visible design of lego.com and public touchpoints such as the bricks, LEGO® stores, the Black Friday offers and annual reports; it carries no logo, typeface, photo or data of theirs. LEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this site. The sample's company, Vizney Toys, its sets, offers and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -300,7 +300,7 @@ Each figure is one SVG drawn over its box so the drawing never pushes the box ta
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add lego`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- lego`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build**, **Restyle** and **Review**. Other agents can be given this prompt:
+Install the style (`npx @vizney/styles@latest add lego`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- lego`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build**, **Restyle** and **Review**. Other agents can be given this prompt:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our Black Friday plan dashboard as one self-contained HTML file with

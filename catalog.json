@@ -6,7 +6,7 @@
       "name": "Anthropic style",
       "words": "Ivory, Editorial, Quiet",
       "words_ko": "아이보리, 에디토리얼, 고요함",
-      "sample": "https://styles.vizney.com/anthropic/"
+      "sample": "https://git.vizney.com/gallery/anthropic/"
     },
     {
       "number": 2,
@@ -14,7 +14,7 @@
       "name": "Notion style",
       "words": "Monochrome, Blocks, Tidy",
       "words_ko": "모노톤, 블록, 단정함",
-      "sample": "https://styles.vizney.com/notion/"
+      "sample": "https://git.vizney.com/gallery/notion/"
     },
     {
       "number": 3,
@@ -22,7 +22,7 @@
       "name": "Netflix style",
       "words": "Dark, Cinematic, Bold",
       "words_ko": "다크, 시네마틱, 강렬함",
-      "sample": "https://styles.vizney.com/netflix/"
+      "sample": "https://git.vizney.com/gallery/netflix/"
     },
     {
       "number": 4,
@@ -30,7 +30,7 @@
       "name": "Costco style",
       "words": "Warehouse, Receipt, No-Frills",
       "words_ko": "창고형, 영수증, 꾸밈없음",
-      "sample": "https://styles.vizney.com/costco/"
+      "sample": "https://git.vizney.com/gallery/costco/"
     },
     {
       "number": 5,
@@ -38,7 +38,7 @@
       "name": "Singapore Airlines style",
       "words": "Premium, Boarding Pass, Courteous",
       "words_ko": "프리미엄, 탑승권, 단아함",
-      "sample": "https://styles.vizney.com/singapore-airlines/"
+      "sample": "https://git.vizney.com/gallery/singapore-airlines/"
     },
     {
       "number": 6,
@@ -46,7 +46,7 @@
       "name": "Shell style",
       "words": "Energy, Forecourt, Confident",
       "words_ko": "에너지, 포코트, 당당함",
-      "sample": "https://styles.vizney.com/shell/"
+      "sample": "https://git.vizney.com/gallery/shell/"
     },
     {
       "number": 7,
@@ -54,7 +54,7 @@
       "name": "F1 style",
       "words": "Racing, Telemetry, Precise",
       "words_ko": "레이싱, 텔레메트리, 정밀함",
-      "sample": "https://styles.vizney.com/f1/"
+      "sample": "https://git.vizney.com/gallery/f1/"
     },
     {
       "number": 8,
@@ -62,7 +62,7 @@
       "name": "LEGO® style",
       "words": "Colorful, Stacked, Playful",
       "words_ko": "알록달록, 쌓기, 즐거움",
-      "sample": "https://styles.vizney.com/lego/"
+      "sample": "https://git.vizney.com/gallery/lego/"
     },
     {
       "number": 9,
@@ -70,7 +70,7 @@
       "name": "NASA style",
       "words": "Space, Countdown, Calm",
       "words_ko": "우주, 카운트다운, 침착함",
-      "sample": "https://styles.vizney.com/nasa/"
+      "sample": "https://git.vizney.com/gallery/nasa/"
     },
     {
       "number": 10,
@@ -78,7 +78,7 @@
       "name": "Dyson style",
       "words": "Technical, Exploded View, Clean",
       "words_ko": "테크니컬, 분해도, 말끔함",
-      "sample": "https://styles.vizney.com/dyson/"
+      "sample": "https://git.vizney.com/gallery/dyson/"
     },
     {
       "number": 11,
@@ -86,7 +86,7 @@
       "name": "Seoul style",
       "words": "Civic, Flow, Bright",
       "words_ko": "시정, 흐름, 산뜻함",
-      "sample": "https://styles.vizney.com/seoul/"
+      "sample": "https://git.vizney.com/gallery/seoul/"
     },
     {
       "number": 12,
@@ -94,7 +94,7 @@
       "name": "Starbucks style",
       "words": "Coffeehouse, Stars, Warm",
       "words_ko": "커피하우스, 별, 따뜻함",
-      "sample": "https://styles.vizney.com/starbucks/"
+      "sample": "https://git.vizney.com/gallery/starbucks/"
     }
   ]
 }
