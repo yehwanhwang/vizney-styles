@@ -1,6 +1,6 @@
 # Vizney Styles
 
-**This line ended in January 2027.** No new styles are added and the site styles.vizney.com is closed. The screens live on in the [Vizney gallery](https://www.vizney.com/gallery/) ([한국어](https://kr.vizney.com/gallery/)); this repository keeps the specs and the install command working.
+**This line ended in January 2027.** No new styles are added and the site is closed; old styles.vizney.com links forward to the gallery. The screens live on in the [Vizney gallery](https://www.vizney.com/gallery/) ([한국어](https://kr.vizney.com/gallery/)); this repository keeps the specs and the install command working.
 
 Each folder is a dashboard design spec that AI coding agents can follow: a look read from a public website and worked out for dashboards, with validated data colors and an agent skill.
 
