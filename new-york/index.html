@@ -9,24 +9,23 @@
 <script>if (new URLSearchParams(location.search).get('lang') === 'ko') document.documentElement.lang = 'ko';</script>
 <script src="/lib/embed.js" defer></script>
 <style>
-  /* New York 스타일(VIZNEY STYLES · 17). nyc.gov와 뉴욕시 디지털 디자인 시스템(2026-12-30 실측)의 검정 머리 띠, 알약 단추, 남색 → 파랑의 머리 바탕,
+  /* New York 스타일. nyc.gov와 뉴욕시 디지털 디자인 시스템(2026-12-30 실측)의 검정 머리 띠, 알약 단추, 남색 → 파랑의 머리 바탕,
      살구색 → 하늘색의 옅은 바탕을 읽었고, 장면은 밤의 스카이라인(불 켜진 창), 전구 달린 극장 간판, 위에서 본 거리, 길가의 요일 표지판에서 가져왔다.
      로고 · 워드마크 · 시 문장 · 자체 서체(Clash Grotesk) · 사진 · 지하철 표지 · 실제 호텔과 거리 이름은 쓰지 않는다.
-     첫 화면은 밤하늘(남색), 01절은 불 켜진 거리(선명한 파랑), 02절부터는 하늘색에서 살구색으로 가는 아침이다. 검정은 바탕이 아니라 물건(아스팔트 길, 간판의 틀)에만 쓴다.
+     첫 화면은 밤하늘(남색), 01절은 불 켜진 거리(선명한 파랑), 02절은 옅은 하늘색의 아침이다. 검정은 바탕이 아니라 물건(아스팔트 길, 간판의 틀)에만 쓴다.
      영어 제목은 Schibsted Grotesk(OFL), 본문은 Noto Sans, 한국어는 Noto Sans KR(시 디자인 시스템이 한국어에 지정한 서체). */
   :root{
     --tower:#04043f; --amber:#ffb938; --beacon:#ff4b55; --rest:#7f8490; --sky:#b5dbff;
-    --morn:#b5dbff; --dawn:#ffecd9; --ui:#103fef; --link:#051adb;
-    --body:#333333; --soft:#555555; --line:#dddddd; --line2:#cccccc; --stop:#c9101a;
+    --dawn:#ffecd9; --ui:#103fef;
+    --body:#333333; --soft:#555555; --line2:#cccccc; --stop:#c9101a;
     --font:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     --disp:"Schibsted Grotesk","Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --pad:32px; --gap:40px; --sec:72px; --ease:cubic-bezier(.2,.7,.2,1);
+    --pad:32px; --gap:40px; --ease:cubic-bezier(.2,.7,.2,1);
   }
   html[lang="ko"]{--font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--disp:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  /* 바탕은 밤거리와 같은 남색이다. 02절부터는 아침의 바탕색을 칠한다 */
+  /* 바탕은 밤거리와 같은 남색이다. 02절은 아침의 바탕색을 칠한다 */
   body{margin:0;background:var(--tower);color:#000;font-family:var(--font);font-size:16px;font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
   h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
   ul,ol{list-style:none}
@@ -34,7 +33,7 @@
   a{color:inherit}
   html[lang="ko"] body{word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
   /* Schibsted Grotesk는 고정폭 숫자(tnum)를 켜면 마침표와 쉼표까지 넓어진다. 제목과 큰 숫자는 비례폭으로 둔다 */
-  h1,h2,h3,.co-n,.sign .n,.s-gap b,.wb-t,.steps .bn,.curb .d,.fig svg .d,.plot .d{font-variant-numeric:normal}
+  h1,h2,h3,.co-n,.sign .n,.s-gap b,.curb .d,.fig svg .d,.plot .d{font-variant-numeric:normal}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   :focus-visible{outline:3px solid var(--ui);outline-offset:2px}
   .top :focus-visible,.night :focus-visible,.foot :focus-visible{outline-color:#fff}
@@ -108,9 +107,8 @@
   /* ---------- 거리: 불 켜진 밤거리. 선명한 파랑 위에 아스팔트 길과 극장 간판을 바로 놓는다 ---------- */
   .street{--ink:#fff;--low:var(--beacon);position:relative;z-index:1;margin-top:-40px;padding:96px 0 72px;border-radius:0 0 40px 40px;background:linear-gradient(to bottom,#1424c4 0,#1a30e2 45%,#2442ee 100%);color:var(--ink)}
   .street .fno,.street .sub{color:#cfe6ff} .street .fig h3,.street .key{color:#fff} .street .sh .no{background:#fff;color:#000} .street :focus-visible{outline-color:#fff}
-  /* ---------- 아침: 이어서 옅은 하늘색에서 살구색으로(nyc.gov의 옅은 머리 바탕). 색은 그림에만 둔다 ---------- */
-  .day{position:relative;z-index:0;margin-top:-40px;padding:104px 0 80px;background:linear-gradient(to bottom,#cfe7ff 0,#dbecff 420px,#e6f1ff 720px,#fff1e2 1080px,var(--dawn) 1360px,#fff6ee 1700px)}
-  .sec + .sec{margin-top:var(--sec)}
+  /* ---------- 아침: 옅은 하늘색이 이어지다가 바닥에 닿는 얇은 띠만 살구색이다(nyc.gov의 옅은 머리 바탕, 첫 화면의 지평선과 같은 색). 색은 그림에만 둔다 ---------- */
+  .day{position:relative;z-index:0;margin-top:-40px;padding:104px 0 80px;background:linear-gradient(to bottom,#cfe7ff 0,#dbecff 50%,#e6f1ff calc(100% - 110px),#fbefe6 calc(100% - 44px),var(--dawn) 100%)}
   .sh{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
   .sh .no{position:relative;top:-6px;padding:2px 8px;border-radius:4px;background:#000;color:#fff;font-size:15px;font-weight:700;line-height:1.45}
   .sh h2{font-family:var(--disp);font-size:40px;line-height:1.08;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
@@ -172,7 +170,6 @@
   .tip-s{margin:-1px 0 5px;font-size:12.5px;color:var(--soft);white-space:normal}
   .tip-r{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.6;white-space:nowrap}
   .tip-r i{width:10px;height:10px;flex:none;border-radius:2px;background:var(--c)}
-  .tip-r i.ring{background:none;border:2px solid var(--c)}
   .tip-r i.dot{border-radius:50%}
   .tip-r i.bulb{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.45)}
   .tip-r i.off{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #555}
@@ -182,114 +179,13 @@
   .tip-r b{font-size:14.5px;font-weight:700;color:#000}
   .tip-r span{color:var(--soft)}
   .tip-r .bad{color:var(--stop);font-weight:700}
-  /* ---------- 만드는 법 ---------- */
-  .build-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;align-items:end}
-  .build-intro p{max-width:46em;font-size:16px;line-height:1.6;color:var(--body)}
-  .build-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:2px solid var(--line);border-radius:40px;background:#fff;font-size:15px;font-weight:700;color:#000;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s ease,border-color .2s ease}
-  .btn:hover{border-color:#000}
-  .btn-p{background:var(--ui);border-color:var(--ui);color:#fff}
-  .btn-p:hover{background:#000;border-color:#000}
-  .btn-sm{height:32px;padding:0 14px;font-size:13.5px}
-  .btn svg{width:14px;height:14px}
-  .btn-icon{width:32px;padding:0}
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:24px}
-  .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:14px;padding-top:14px;border-top:2px solid #000}
-  .steps .bn{grid-row:span 2;align-self:start;font-family:var(--disp);font-size:28px;font-weight:700;line-height:1}
-  .steps b{font-size:17px;font-weight:700;line-height:1.35}
-  .steps p{margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--body)}
-  .win{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.05fr);margin-top:28px;border-radius:8px;background:#fff;box-shadow:0 0 8px 1px rgba(0,0,0,.15);overflow:hidden}
-  .side{padding:20px 16px;border-right:1px solid var(--line);font-size:14px}
-  .side-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 6px 8px}
-  .side-h b{font-size:15px;font-weight:700}
-  .side-h span{font-size:12.5px;color:var(--soft)}
-  .tree a,.tree .fi{display:block;padding:4px 6px;border-radius:4px;text-decoration:none;color:inherit}
-  .tree a:hover{background:#eee}
-  .tree b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0;color:#000;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tree a b{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  .tree span{display:block;font-size:12px;line-height:1.35;color:var(--soft)}
-  .tree .in{padding-left:12px} .tree .in2{padding-left:24px} .tree .in3{padding-left:36px}
-  .get{margin-top:12px;padding:12px 6px 0;border-top:1px solid var(--line)}
-  .get-h{margin-bottom:6px;font-size:14px;font-weight:700}
-  .cmds{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
-  .cmd{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:8px;background:#eee}
-  .cmd code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;line-height:1.5;letter-spacing:0;color:#000;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-  .cmd code::-webkit-scrollbar{display:none}
-  .cmd code.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
-  .cmd button{flex:none;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:4px;background:none;color:var(--soft);cursor:pointer}
-  .cmd button:hover{background:#fff;color:#000}
-  .cmd button svg{width:13px;height:13px}
-  .get-note{margin:6px 0 10px;font-size:12px;line-height:1.45;color:var(--soft)}
-  .figpane{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 22px 22px;border-right:1px solid var(--line)}
-  .figbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  .modes{display:inline-flex;gap:6px}
-  .modes button{height:32px;padding:0 12px;border:2px solid var(--line);border-radius:40px;background:#fff;font-size:13.5px;font-weight:700;color:#000;cursor:pointer;white-space:nowrap}
-  .modes button[aria-selected="true"]{background:#000;border-color:#000;color:#fff}
-  .scope{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:4px;background:#eee;font-family:var(--mono);font-size:11.5px;letter-spacing:0;color:var(--body);white-space:nowrap}
-  .wb-t{font-family:var(--disp);font-size:16.5px;font-weight:700;line-height:1.3}
-  .wb-s{margin:2px 0 10px;font-size:13px;color:var(--soft)}
-  /* 다시 그리는 그림 1: 밤하늘 판 위의 작은 스카이라인. 명세 없이 그린 그림은 흰 바탕이다 */
-  .wb-scr{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;padding:14px 12px 0;border-radius:4px;overflow:hidden;background:linear-gradient(to bottom,#050560 0,#0b14ad 42%,#2c4bf2 68%,#a8ccff 82%,#ffe3c6 90%)}
-  .without .wb-scr{padding:8px 4px 4px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-  #wbPlot{margin:0}
-  .wb-n{margin-top:8px;font-size:12px;color:var(--soft)}
-  .checks{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-  .checks-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;font-weight:700}
-  .checks-h .ok{color:var(--ui)}
-  .checks-h .ok.bad{color:var(--stop)}
-  .checks ul{display:grid;gap:3px}
-  .checks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;color:var(--body)}
-  .checks li svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--ui)}
-  .checks li.no svg{color:var(--stop)}
-  .checks code{font-family:var(--mono);font-size:12px;letter-spacing:0;color:#000;white-space:nowrap}
-  .codepane{display:flex;flex-direction:column;min-width:0;background:#fff;contain:size;container-type:inline-size}
-  .cbar{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 18px;border-bottom:1px solid var(--line)}
-  .ctabs{flex:1;min-width:0;align-self:stretch;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
-  .ctabs::-webkit-scrollbar{display:none}
-  @container (max-width:430px){
-    .cbar{flex-wrap:wrap;height:auto;padding:0 12px}
-    .cbtns{order:1;margin-left:auto;padding-top:8px}
-    .ctabs{order:2;flex:1 1 100%;height:44px;gap:16px}
-  }
-  .cbtns{flex:none;display:flex;gap:6px}
-  .ctab{position:relative;flex:none;display:flex;align-items:center;border:0;background:none;padding:0;font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer;white-space:nowrap}
-  .ctab[aria-selected="true"]{color:#000;font-weight:700}
-  .ctab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ui)}
-  .ctab:focus-visible{outline-offset:-3px}
-  .code{position:relative;flex:1;margin:0;padding:10px 0;overflow:auto;font-family:var(--mono);font-size:12.5px;font-weight:400;line-height:1.62;letter-spacing:0;color:#000;counter-reset:ln;tab-size:2;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
-  .code .ln{display:block;position:relative;min-height:1.62em;padding:0 16px 0 46px;white-space:pre;transition:background-color .2s ease}
-  .code.wrapl .ln{white-space:pre-wrap}
-  .code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:30px;text-align:right;color:#777}
-  .code .ln.hl{background:#fff1cc}
-  .building .code .ln:not(.shown){visibility:hidden}
-  .code .caret::after{content:"";display:inline-block;width:7px;height:1.2em;margin-left:1px;vertical-align:-.22em;background:#000;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  /* 코드 색: 모두 흰 바탕에서 4.5:1 이상 */
-  .tk-c{color:#5c5c5c} .tk-s{color:#0a4fc4} .tk-n{color:#8a4b00} .tk-k{color:#7a1fd0} .tk-f{color:#b0101a} .tk-p{color:#1d39c4;font-weight:500}
-  .code .kv{display:inline-block;min-width:15ch;color:var(--soft)}
-  .tk-hex::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:4px;border-radius:2px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);vertical-align:-.04em}
-  .cstat{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
-  .cstat .dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--ui);vertical-align:1px}
-  .layer{transition:opacity .3s ease}
-  .building .layer:not(.on){opacity:0}
-  .focus-step .layer:not(.focus){opacity:.25}
-  .focus-step .layer[data-step="1"]:not(.focus),.focus-step .layer[data-step="2"]:not(.focus){opacity:.6}
-  .build-cap{margin-top:12px;max-width:64em;font-size:13px;line-height:1.5;color:var(--body)}
   /* ---------- 바닥: 검정 ---------- */
   .foot{background:#000;color:var(--line2);font-size:13px;line-height:1.65}
   .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:26px;padding-bottom:36px}
   .foot .back{flex:none;font-weight:700;color:#fff;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
   .foot p{max-width:108ch}
   .foot p + p{margin-top:6px}
-  .foot .cat{font-weight:700;color:#fff}
-  .foot .cat a{color:inherit;text-underline-offset:3px;text-decoration-color:#777}
-  .foot .cat a:hover{text-decoration-color:#fff}
-  .foot .cat .ser{font-size:12px;font-weight:700;letter-spacing:.08em;margin-right:10px}
-  .foot .cat .w{font-weight:500;color:var(--line2);margin-left:6px}
-  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:9px 20px;border-radius:40px;background:#000;color:#fff;font-size:15px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:0 0 0 2px #fff}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
   /* ---------- 움직임 ---------- */
-  .fade{animation:fade .4s ease both}
   @keyframes fade{from{opacity:0}}
   .lit{animation:fade .35s ease both;animation-delay:var(--d,0ms)}
   .grow{transform-box:fill-box;transform-origin:bottom;animation:growy .45s var(--ease) both;animation-delay:var(--d,0ms)}
@@ -301,8 +197,9 @@
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   /* ---------- 임베드(?embed=1 · lib/embed.js) ---------- */
   html.vz-embed .foot{display:none}
-  html.vz-embed .day{padding-bottom:32px}
-  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.cbtns,.build-cta,.foot .back{display:none}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.fig{break-inside:avoid}}
+  html.vz-embed .day{padding-bottom:56px}
+  html.vz-embed body{background:var(--dawn)}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.foot .back{display:none}.fig{break-inside:avoid}}
   /* ---------- 반응형 ---------- */
   @media (max-width:1359px){
     :root{--pad:24px;--gap:32px}
@@ -310,7 +207,6 @@
     .fig h3{font-size:22px} html[lang="ko"] .fig h3{font-size:20.5px}
     .signs{gap:16px}
     .sign .n{font-size:48px} html[lang="ko"] .sign .n{font-size:41px}
-    .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
     .curb:not(.slim) .cb-d b{font-size:22px} .curb.few:not(.slim) .cb-d b{font-size:25px}
     .sh h2{font-size:38px} html[lang="ko"] .sh h2{font-size:33px}
   }
@@ -324,19 +220,12 @@
     .f1h{grid-template-columns:minmax(0,1fr)} .f1h .key{grid-area:auto;justify-content:flex-start;margin-top:6px}
     #f1Plot{margin-top:10px}
     html[lang="en"] .fig h3,html[lang="ko"] .fig h3{font-size:19px} .r66{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr)}
-    .build-intro{grid-template-columns:minmax(0,1fr)} .build-cta{justify-content:flex-start}
-    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .side{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
-    .side-h{grid-column:1 / -1}
-    .get{margin-top:0;border-top:0;padding-top:0}
-    .codepane{contain:none;min-height:440px}
   }
   @media (max-width:1023px){
     .g-below .s-gap b{font-size:19px}
     .r57,.r66{grid-template-columns:minmax(0,1fr);row-gap:48px}
     #f2Plot{min-height:440px}
     .cb-d{padding:16px 0} .few .cb{min-height:104px}
-    .steps{grid-template-columns:minmax(0,1fr);gap:16px}
   }
   @media (max-width:899px){
     .top .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-top:10px;padding-bottom:12px}
@@ -344,12 +233,9 @@
     .bkey{margin-left:0}
     .signs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .hrow{flex-direction:column;align-items:flex-start;gap:10px}
-    .win{grid-template-columns:minmax(0,1fr)}
-    .side{grid-template-columns:minmax(0,1fr)}
-    .figpane{border-right:0;border-bottom:1px solid var(--line)}
   }
   @media (max-width:639px){
-    :root{--pad:16px;--sec:56px;--gap:24px}
+    :root{--pad:16px;--gap:24px}
     .co-n{font-size:18px} .co-r,.co-p{font-size:13.5px}
     .co-r{grid-area:2 / 1 / auto / span 2} .co-p{grid-area:3 / 1 / auto / span 2} .seg{grid-area:4 / 1 / auto / span 2}
     .seg{gap:5px}
@@ -365,8 +251,6 @@
     .sh h2{font-size:31px} html[lang="ko"] .sh h2{font-size:29px}
     .r57,.r66{row-gap:40px}
     #f2Plot{min-height:420px} #f3Plot{min-height:430px}
-    .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
-    .modes button{padding:0 8px;font-size:12.5px}
     .foot .wrap{flex-direction:column;align-items:flex-start}
   }
 </style>
@@ -436,64 +320,15 @@
         </figure>
       </div>
     </section>
-
-    <section class="sec" id="s3" aria-labelledby="s3T">
-      <div class="sh"><span class="no">03</span><h2 id="s3T" data-i18n="build.t"></h2></div>
-      <div class="build-intro">
-        <p data-i18n="build.p"></p>
-        <div class="build-cta"><a class="btn" href="DASHBOARD.html" target="_blank" rel="noopener" data-i18n="build.spec"></a><a class="btn btn-p" id="ctaLink" href="https://www.vizney.com/contact-us/" target="_blank" rel="noopener" data-i18n="build.cta"></a></div>
-      </div>
-      <ol class="steps" id="steps"></ol>
-      <div class="win" id="win">
-        <aside class="side" aria-label="Package">
-          <div class="side-h"><b data-i18n="build.pkg"></b><span data-i18n="build.pkgSub"></span></div>
-          <ul class="tree" id="tree"></ul>
-          <div class="get">
-            <p class="get-h" data-i18n="build.get"></p>
-            <div class="cmds">
-              <div class="cmd"><code>npx @vizney/styles@latest add new-york</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
-              <div class="cmd"><code>curl -fsSL https://styles.vizney.com/install.sh | sh -s -- new-york</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
-            </div>
-            <p class="get-note" data-i18n="build.getNote"></p>
-            <a class="btn btn-sm" href="new-york-dashboard-style.zip" download data-i18n="build.zip"></a>
-          </div>
-        </aside>
-        <div class="figpane">
-          <div class="figbar"><div class="modes" id="modeSeg" role="tablist"></div><span class="scope" id="wbScope"></span></div>
-          <p class="wb-t layer" data-step="5" id="wbTitle"></p>
-          <p class="wb-s layer" data-step="5" id="wbSub"></p>
-          <div class="wb-scr"><div class="plot" id="wbPlot"></div></div>
-          <p class="wb-n layer" data-step="5" id="wbNote"></p>
-          <div class="checks">
-            <p class="checks-h"><span data-i18n="build.checksT"></span><span class="ok layer" data-step="5" id="checksOk"></span></p>
-            <ul id="checks"></ul>
-          </div>
-        </div>
-        <div class="codepane">
-          <div class="cbar">
-            <div class="ctabs" id="ctabs" role="tablist" aria-label="Code"></div>
-            <div class="cbtns">
-              <button type="button" class="btn btn-sm btn-icon" id="btnCopyCode" data-icon="copy"></button>
-              <button type="button" class="btn btn-sm btn-p" id="btnRun" data-icon="play"><span data-i18n="build.run"></span></button>
-            </div>
-          </div>
-          <pre class="code" id="code" tabindex="0" aria-label="Code"></pre>
-          <div class="cstat"><span id="cstatL"></span><span id="cstatR"></span></div>
-        </div>
-      </div>
-      <p class="build-cap" data-i18n="build.cap"></p>
-    </section>
     <p class="sr-only" id="live" aria-live="polite"></p>
-    <div class="toast" id="toast" role="status"></div>
   </div></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div>
-  <p class="cat"><a class="ser" href="https://styles.vizney.com/">VIZNEY STYLES · 17</a> <a href="https://styles.vizney.com/new-york/DASHBOARD.html" data-i18n="catName"></a> <span class="w" data-i18n="words"></span></p>
   <p data-i18n="note"></p>
   <p data-i18n="notice"></p>
   </div>
-  <a class="back" id="backLink" href="https://styles.vizney.com/">← Back to the catalog</a>
+  <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
 </div></footer>
 <script>
 (() => {
@@ -506,13 +341,12 @@
   /* 색: nyc.gov와 뉴욕시 디지털 디자인 시스템(2026-12-30 실측)에서 읽었다. Blue 10 #050560 · Blue 40 #103FEF · Blue 80 #B5DBFF ·
      Yellow 40 #FFB320 · Red 40 #EC131E · 회색 #333 #555 #CCC #DDD, 머리 바탕의 살구색 #FFECD9와 하늘색 #E2F3FF. 검정 #000은 머리 띠와 처마에 쓴다.
      주인공은 불빛 하나, 호박색 #ffb938(시의 Yellow 40에서 한 단계 밝힌 데이터용 값)이다. 늘 어두운 물건(타워의 벽 #04043f, 아스팔트와 간판의 틀 #000) 위에만 놓고, 밝은 바탕에 바로 놓을 때는 검은 테를 두른 전구로만 쓴다(하늘색 바탕에서 1.2:1).
-       validate_palette.js --mode dark --pairs all, 면 #04043f: 호박색 · 흰색 · 빨간 등 #ff4b55 셋은 색각 이상 ΔE와 일반 시각, 대비 검사를 통과한다(값은 tokens.json의 data.validation).
+       validate_palette.js --mode dark --pairs all, 면 #04043f: 호박색 · 흰색 · 빨간 등 #ff4b55 셋은 색각 이상 ΔE와 일반 시각, 대비 검사를 통과한다(색각 이상 16.4, 일반 시각 23.1, 대비 11.2 · 19.2 · 5.8:1).
        호박색만 밝기 띠(0.48~0.70)를 넘는다(0.83). 띠 안의 값은 겨자색이 되어 불빛으로 읽히지 않으므로 일부러 둔 예외다. 못 판 객실은 색이 아니라 테두리만 있는 창으로 그린다.
      밝은 바탕의 데이터는 검정 · 흰색 · 빨강으로 그린다.
      색마다 뜻은 하나다: 호박색 = 팔림 · 계획 이상, 빨강 = 계획보다 10%p 이상 적음(밤 면 #ff4b55, 밝은 면은 시의 Red 40에서 한 단계 어둡게 한 #c9101a. 흰 글자 5.9:1). */
   const C = {
-    tower: '#04043f', amber: '#ffb938', beacon: '#ff4b55', sky: '#b5dbff', body: '#333333', soft: '#555555', stop: '#c9101a', rest: '#7f8490', ui: '#103fef',
-    generic: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f', '#edc948']
+    tower: '#04043f', amber: '#ffb938', beacon: '#ff4b55', sky: '#b5dbff', body: '#333333', soft: '#555555', stop: '#c9101a', rest: '#7f8490', ui: '#103fef'
   };
 
   /* ================= 가상 데이터: 비즈니 호텔(Vizney Hotels) 주간 실적 보고, 2026-12-28(월)~2027-01-03(일), 2027-01-04 기준 =================
@@ -527,7 +361,7 @@
   const ALARM = .10;   // 알림 기준은 화면 어디서나 하나다: 계획보다 10%p 이상 낮음(호텔 · 구역 · 밤 · 예약)
   const qs = new URLSearchParams(location.search);
   const qReg = (qs.get('district') || '').toLowerCase();
-  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qReg) || 'ALL', mode: 'with', code: 'js' };
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qReg) || 'ALL' };
   const L = () => T[state.lang];
   const KO = () => state.lang === 'ko';
   const pick = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
@@ -563,7 +397,6 @@
   const ctx = document.createElement('canvas').getContext('2d');
   const fam = v => getComputedStyle(document.documentElement).getPropertyValue(v || '--font');
   function tw(text, size, weight, disp) { ctx.font = `${weight || 500} ${size}px ${fam(disp ? '--disp' : '--font')}`; return ctx.measureText(text).width; }
-  const rnd = (seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; });
 
   /* 숫자 표기(뉴욕시 글쓰기 규칙: 구간은 to, 시각은 4 p.m., 문장 속 10 미만은 글자로)
      돈: $449 · $27.3M · $0.89M, 한국어 449달러 · 2,730만 달러 · 89만 달러. 비율 90.4%, 차이는 points(한국어 %p). 부호는 진짜 마이너스(−) */
@@ -687,7 +520,7 @@
     F.nyeRate = F.n[NYE].adr; F.small = Math.max(...F.n.map(n => n.rev)) < 1e6;
     F.dist = Object.fromEntries(DIDS.map(d => [d, agg(HOT.filter(x => x.d === d))]));
     F.worstD = v === 'ALL' ? DIDS.slice().sort((a, b) => F.dist[b].short - F.dist[a].short)[0] : v;
-    // 타워: 창 하나가 10실. 켜진 창 = 하루 평균 판매, 테두리 창 = 계획했지만 못 판 객실, 창이 없는 벽 = 계획 밖. 값은 hotels.csv와 같은 정수(하루 평균)에서 만든다
+    // 타워: 창 하나가 10실. 켜진 창 = 하루 평균 판매, 테두리 창 = 계획했지만 못 판 객실, 창이 없는 벽 = 계획 밖. 값은 모두 정수(하루 평균)에서 만든다
     F.towers = HOT.map(x => {
       const soldN = Math.round(sum(x.sold) / 7), planN = Math.round(sum(x.plan) / 7), occ = sum(x.sold) / (x.rooms * 7), pocc = sum(x.plan) / (x.rooms * 7);
       return { id: x.id, en: x.en, ko: x.ko, d: x.d, rows: x.shape.flatMap(([w, f]) => Array(f).fill(w)), rooms: x.rooms, n: x.rooms / 10, lit: Math.round(soldN / 10), plan: Math.round(planN / 10), soldN, planN, occ, pocc,
@@ -741,7 +574,7 @@
      단위가 붙는 값은 숫자로(10 points, $689). 한국어는 달러 · 만 달러 · %p · 실 · 명 · 박. */
   const dn = d => KO() ? DIST[d].ko : DIST[d].en;
   const hn = x => KO() ? x.ko : x.en;
-  const WEEK0 = dt(DATA.nights[0]), PACE0 = dt(DATA.paceStart);
+  const PACE0 = dt(DATA.paceStart);
   const WD3 = { en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ko: ['월', '화', '수', '목', '금', '토', '일'] };
   // 구간의 날짜: January 11 to 13 · 1월 11~13일
   const spanLab = (s, short) => {
@@ -822,24 +655,9 @@
         total: 'Total',
         tip: { fill: 'room nights short of the plan so far', rate: 'plan rate a night', deal: 'a night at 20% off', stake: 'if they all sell' }
       },
-      build: {
-        t: 'How it’s built',
-        p: 'An AI coding agent built this screen from one file, DASHBOARD.md. Add the same file to your project and ask for a dashboard in your own words.',
-        spec: 'Read DASHBOARD.md', cta: 'Get one for your company',
-        steps: [['Add the package', 'One command puts DASHBOARD.md and the agent skill in your project.'], ['Ask in your own words', 'Say which report you need. The agent follows the spec for layout, charts, numbers and color.'], ['Check it against the spec', 'The spec ends with a checklist, so a person or the agent can review any screen.']],
-        pkg: 'Package', pkgSub: 'what gets added', files: { 'DASHBOARD.md': 'the spec', 'SKILL.md': 'agent skill', 'tokens.css': 'CSS tokens', 'prompt.md': 'prompts' },
-        get: 'Add it to a project', getNote: 'Run it in the project folder.', zip: 'Download the zip',
-        modes: ['Without the spec', 'With DASHBOARD.md'], checksT: 'DASHBOARD.md checks', checksOk: '5 of 5 pass', checksBad: '0 of 5 pass',
-        checks: () => state.mode === 'with' ? [[1, 'One tower per hotel, one window per 10 rooms'], [2, 'Sold rooms are lit windows in amber #ffb938'], [3, 'In the plan but not sold is an empty window, white outline only'], [4, 'A red light #ff4b55 only on hotels 10 points or more under plan'], [5, 'The title states the result']]
-          : [[1, 'A bar per hotel, field names as axis labels'], [2, 'One default color per bar'], [3, 'No plan to compare with'], [4, 'Nothing is singled out'], [5, 'The title names the chart, not the result']],
-        generic: 'Sum of sold_a_night by hotel', genericSub: 'hotels.csv', generated: 'Drawn without the spec: default colors, field names, no plan.',
-        wbNote: 'Drawn from hotels.csv with the tokens in DASHBOARD.md.', run: 'Run again', built: 'Built', drawing: 'Drawing…', lines: n => `${n} lines`, copied: 'Copied', cmdCopied: 'Command copied',
-        cap: 'The same prompt and DASHBOARD.md work with any AI coding agent.'
-      },
-      catName: 'New York style', words: 'Skyline, Lights, Electric',
       note: 'A sample screen. Vizney Hotels, its hotels and districts, and every number are fictional.',
       notice: 'Not an official design of the City of New York, and not affiliated with or endorsed by it. A reference style read from what can be seen on its public websites (nyc.gov, designsystem.nyc.gov) and on the city’s streets and theater signs; it includes no logos, photos or data, and its fonts are open-license fonts (SIL OFL). Trademarks belong to their owners.',
-      back: { post: '← Back to the post', catalog: '← Back to the catalog' }
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
     },
     ko: {
       docTitle: '뉴욕 스타일 · 비즈니 호텔스 주간 실적 보고',
@@ -911,24 +729,9 @@
         total: '합계',
         tip: { fill: '모자란 객실(객실 × 밤)', rate: '1박 계획 요금', deal: '20% 할인한 1박 요금', stake: '다 팔았을 때' }
       },
-      build: {
-        t: '만드는 법',
-        p: '이 화면은 AI 코딩 에이전트가 DASHBOARD.md 한 파일을 읽고 만들었습니다. 같은 파일을 프로젝트에 넣고 필요한 대시보드를 말로 요청하면 됩니다.',
-        spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
-        steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 에이전트 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '어떤 보고서가 필요한지 말하면 에이전트가 배치, 차트, 숫자, 색을 명세대로 맞춥니다.'], ['명세로 점검하기', '명세 끝의 점검 목록으로 사람이나 에이전트가 어느 화면이든 검토합니다.']],
-        pkg: '패키지', pkgSub: '프로젝트에 들어가는 것', files: { 'DASHBOARD.md': '명세', 'SKILL.md': '에이전트 스킬', 'tokens.css': 'CSS 토큰', 'prompt.md': '프롬프트' },
-        get: '프로젝트에 넣기', getNote: '프로젝트 폴더에서 실행합니다.', zip: 'zip 내려받기',
-        modes: ['명세 없이', 'DASHBOARD.md대로'], checksT: 'DASHBOARD.md 점검', checksOk: '5개 모두 통과', checksBad: '5개 모두 어긋남',
-        checks: () => state.mode === 'with' ? [[1, '호텔마다 타워 하나, 창 하나는 객실 10실'], [2, '판 객실은 불 켜진 창, 호박색 #ffb938'], [3, '계획했지만 못 판 객실은 흰 테두리만 있는 빈 창'], [4, '빨간 등 #ff4b55는 계획보다 10%p 이상 낮은 호텔에만'], [5, '제목이 결과를 말함']]
-          : [[1, '호텔마다 막대 하나, 축에 필드 이름'], [2, '막대마다 기본 색 하나씩'], [3, '견줄 계획이 없음'], [4, '강조한 것이 없음'], [5, '제목이 결과가 아니라 차트 이름']],
-        generic: 'Sum of sold_a_night by hotel', genericSub: 'hotels.csv', generated: '명세 없이 그린 그림: 기본 색, 필드 이름, 계획 없음.',
-        wbNote: 'hotels.csv를 DASHBOARD.md의 토큰으로 그렸습니다.', run: '다시 그리기', built: '완성', drawing: '그리는 중…', lines: n => `${n}줄`, copied: '복사했습니다', cmdCopied: '명령을 복사했습니다',
-        cap: '같은 프롬프트와 DASHBOARD.md를 어느 AI 코딩 에이전트에나 쓸 수 있습니다.'
-      },
-      catName: '뉴욕 스타일', words: '스카이라인, 불빛, 활기',
       note: '샘플 화면입니다. 비즈니 호텔스와 호텔 · 구역, 모든 숫자는 가상입니다.',
       notice: '뉴욕시(City of New York)의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(nyc.gov, designsystem.nyc.gov)와 거리 · 간판 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·사진·데이터는 포함하지 않고 글꼴은 오픈 라이선스(SIL OFL) 글꼴을 씁니다. 상표는 각 소유자의 것입니다.',
-      back: { post: '← 포스트로', catalog: '← 카탈로그로' }
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
     }
   };
   /* ================= 머리 문장과 간판 넷 =================
@@ -1001,14 +804,9 @@
   const towerH = (g, rows) => rows.length * g.PY - g.VG + g.PAD * 2;
   const rowW = (g, list, gap) => sum(list.map(x => towerW(g, x))) + (gap == null ? g.gap : gap) * (list.length - 1);
   const PXMAX = 13;
-  function skyLayout(F, W, mini) {
+  function skyLayout(F, W) {
     const by = d => F.towers.filter(x => x.d === d);
     const total = g => sum(DIDS.map(d => rowW(g, by(d)))) + g.dgap * (DIDS.length - 1);
-    if (mini) {   // 만드는 법의 작은 그림: 같은 그림을 폭에 맞춰 줄인다
-      let PX = Math.min(11, 11 * W / total(skyGeom(11))), g = skyGeom(PX);
-      for (let k = 0; k < 8 && total(g) > W; k++) { PX *= W / total(g) * .995; g = skyGeom(PX); }
-      return { g, stack: false, groups: [DIDS] };
-    }
     for (let PX = PXMAX; PX >= 5; PX--) {
       const g = skyGeom(PX), left = W - total(g), nGap = F.towers.length - DIDS.length;
       if (left < 0) continue;
@@ -1021,23 +819,21 @@
   }
   const rectD = (x, y, w, hh) => `M${+x.toFixed(2)} ${+y.toFixed(2)}h${+w.toFixed(2)}v${+hh.toFixed(2)}h${-(+w.toFixed(2))}z`;
   function skylineSvg(F, W, opt = {}) {
-    const mini = !!opt.mini, animate = anim(opt.animate), f = L().f1, lay = skyLayout(F, W, mini), g = lay.g;
-    const so = mini ? Math.max(.7, g.PX * .16) : g.PX >= 9 ? 2 : 1.5;
-    const layer = step => mini ? { class: 'layer', 'data-step': step } : null;
+    const animate = anim(opt.animate), f = L().f1, lay = skyLayout(F, W), g = lay.g;
+    const so = g.PX >= 9 ? 2 : 1.5;
     const svg = sv('svg', { role: 'img', 'aria-label': plain(f.title(F)) });
-    const gFrame = sv('g', layer(1)), gBody = sv('g', layer(1)), gLit = sv('g', layer(2)), gOut = sv('g', layer(3)), gMark = sv('g', layer(4));
+    const gFrame = sv('g'), gBody = sv('g'), gLit = sv('g'), gOut = sv('g'), gMark = sv('g');
     const info = Object.fromEntries(DIDS.map(d => { const a = F.dist[d]; return [d, { name: dn(d), pct: pct(a.occ), note: f.note(Math.round((a.occ - a.pocc) * 100)), bad: a.pocc - a.occ >= ALARM, on: F.ds.includes(d) }]; }));
     const gapOf = d => { const l = F.towers.filter(x => x.d === d); return lay.stack ? g.gap + Math.max(0, Math.min(26, Math.floor((W - rowW(g, l)) / (l.length - 1)))) : g.gap; };
     const spanOf = d => rowW(g, F.towers.filter(x => x.d === d), gapOf(d));
     const stripW = d => { const i = info[d]; return tw(i.name, 16, 700, true) + 12 + tw(i.pct, 22, 700, true) + 6 + tw(f.sold, 13, 500) + 14 + (i.bad ? 14 : 0) + tw(i.note, 13, 500); };
     const shown = lay.groups.flat();
     const avail = d => lay.stack ? W : spanOf(d) + (d === shown[shown.length - 1] ? 0 : g.dgap - 16);
-    const two = !mini && shown.some(d => stripW(d) > avail(d));
+    const two = shown.some(d => stripW(d) > avail(d));
     // 구역 이름 · 비율 · '판매'가 구역 폭을 넘으면 세 구역 모두 '판매'를 뺀다(부제와 범례가 이미 말한다)
-    const noSold = !mini && shown.some(d => tw(info[d].name, 16, 700, true) + 12 + tw(info[d].pct, 22, 700, true) + 6 + tw(f.sold, 13, 500) > avail(d));
-    const BAND = mini ? 28 : two ? 84 : 62;
-    const miniFull = mini && shown.every(d => tw(info[d].name + ' ' + info[d].pct, 12.5, 700) <= spanOf(d) + (d === shown[shown.length - 1] ? 0 : g.dgap - 6));
-    const placed = [], annM = mini && F.flagged.length ? F.flagged[0] : null;
+    const noSold = shown.some(d => tw(info[d].name, 16, 700, true) + 12 + tw(info[d].pct, 22, 700, true) + 6 + tw(f.sold, 13, 500) > avail(d));
+    const BAND = two ? 84 : 62;
+    const placed = [];
     let y0 = 0, ti = 0;
     lay.groups.forEach((grp, gi) => {
       // 먼저 가로 자리를 잡고, 빨간 등을 단 호텔의 이름표가 이웃과 겹치지 않게 줄을 나눈다
@@ -1049,7 +845,7 @@
         list.push({ t, rows, x, w, off, cx: x + off(tc) + blockW(g, tc) / 2, mid: x + w / 2, hh: towerH(g, rows), live: t.inView, lab: null }); x += w + gapOf(d);
       } x += g.dgap - gapOf(d); }
       // 계획보다 10%p 이상 낮은 호텔의 이름표: 모자란 객실 수를 크게, 이름은 그 위에. 겹치면 좌우로 조금씩 밀고, 그래도 겹치면 숫자를 줄이거나 이름을 두 줄로 나누고, 끝내 안 되면 이름은 툴팁에 맡긴다
-      const fl = mini ? [] : list.filter(p => p.live && p.t.flag);
+      const fl = list.filter(p => p.live && p.t.flag);
       if (fl.length) {
         const boxes = list.map(p => {
           const out = [];
@@ -1073,7 +869,7 @@
         }
       }
       const headOf = p => p.lab ? p.lab.head : 4;
-      const base = Math.round(y0 + (mini ? 40 + Math.max(...list.map(p => p.hh)) : 6 + Math.max(...list.map(p => p.hh + headOf(p))))), yA = y0, yB = base + BAND;
+      const base = Math.round(y0 + 6 + Math.max(...list.map(p => p.hh + headOf(p)))), yA = y0, yB = base + BAND;
       // 거리 띠: 화면 폭 끝까지
       gFrame.append(sv('rect', { x: -4000, y: base, width: W + 8000, height: BAND + (gi === lay.groups.length - 1 ? 2 : 0), fill: C.tower }));
       for (const p of list) {
@@ -1100,8 +896,8 @@
           if (litD) gLit.append(sv('path', { d: litD, fill: C.amber, class: animate ? 'lit' : null, style: animate ? { '--d': Math.round(120 + ti * 12 + r * 28) + 'ms' } : null }));
         });
         if (outD) gOut.append(sv('path', { d: outD, fill: 'none', stroke: '#fff', 'stroke-width': so, class: animate ? 'lit' : null, style: animate ? { '--d': '700ms' } : null }));
-        if (live && tw0.flag) gMark.append(sv('path', { d: `M${cx} ${top + 1}V${top - (mini ? 4 : 9)}`, stroke: C.tower, 'stroke-width': mini ? 1 : 2.5 }),
-          sv('circle', { cx, cy: top - (mini ? 5 : 14), r: mini ? 2.4 : 6, fill: C.beacon, stroke: C.tower, 'stroke-width': mini ? .6 : 1.5, class: animate ? 'lit' : null, style: animate ? { '--d': '900ms' } : null }));
+        if (live && tw0.flag) gMark.append(sv('path', { d: `M${cx} ${top + 1}V${top - 9}`, stroke: C.tower, 'stroke-width': 2.5 }),
+          sv('circle', { cx, cy: top - 14, r: 6, fill: C.beacon, stroke: C.tower, 'stroke-width': 1.5, class: animate ? 'lit' : null, style: animate ? { '--d': '900ms' } : null }));
         if (p.lab) {
           const q = p.lab;
           gMark.append(sv('text', { x: q.cx - q.wn / 2, y: top - 27, class: 'd', 'font-size': q.N, 'font-weight': 800, fill: '#fff', style: { 'letter-spacing': '-.015em' } }, q.num, q.unit ? sv('tspan', { 'font-size': q.fs, 'font-weight': 600, style: { 'font-family': 'var(--font)', 'letter-spacing': '0' }, text: glue(q.unit) }) : null),
@@ -1114,26 +910,19 @@
       for (const d of grp) {
         const mine = list.filter(p => p.t.d === d), a = mine[0].x, b = mine[mine.length - 1].x + mine[mine.length - 1].w, i = info[d];
         const gs = sv('g', i.on ? null : { opacity: .45 });
-        gs.append(sv('rect', { x: a, y: base + (mini ? 6 : 12), width: b - a, height: mini ? 1 : 2, fill: '#fff', opacity: .4 }));
-        if (mini) gs.append(sv('text', { x: a, y: base + 22, 'font-size': 12.5, 'font-weight': 600, fill: '#fff' }, i.name, miniFull ? sv('tspan', { 'font-weight': 700, dx: 5, text: i.pct }) : null));
-        else {
-          const ty = two ? base + 40 : base + 42;
-          let tx = a;
-          gs.append(sv('text', { x: tx, y: ty, class: 'd', 'font-size': 16, 'font-weight': 700, fill: '#fff', text: i.name })); tx += tw(i.name, 16, 700, true) + 12;
-          gs.append(sv('text', { x: tx, y: ty, class: 'd', 'font-size': 22, 'font-weight': 700, fill: '#fff', text: i.pct })); tx += tw(i.pct, 22, 700, true) + 6;
-          if (!noSold) { gs.append(sv('text', { x: tx, y: ty, 'font-size': 13, fill: C.sky, text: f.sold })); tx += tw(f.sold, 13, 500) + 14; }
-          let nx = two ? a : tx; const ny = two ? base + 63 : ty;
-          if (i.bad) { gs.append(sv('circle', { cx: nx + 4, cy: ny - 4.5, r: 4, fill: C.beacon })); nx += 14; }
-          gs.append(sv('text', { x: nx, y: ny, 'font-size': 13, fill: i.bad ? '#fff' : C.sky, text: glue(i.note) }));
-        }
+        gs.append(sv('rect', { x: a, y: base + 12, width: b - a, height: 2, fill: '#fff', opacity: .4 }));
+        const ty = two ? base + 40 : base + 42;
+        let tx = a;
+        gs.append(sv('text', { x: tx, y: ty, class: 'd', 'font-size': 16, 'font-weight': 700, fill: '#fff', text: i.name })); tx += tw(i.name, 16, 700, true) + 12;
+        gs.append(sv('text', { x: tx, y: ty, class: 'd', 'font-size': 22, 'font-weight': 700, fill: '#fff', text: i.pct })); tx += tw(i.pct, 22, 700, true) + 6;
+        if (!noSold) { gs.append(sv('text', { x: tx, y: ty, 'font-size': 13, fill: C.sky, text: f.sold })); tx += tw(f.sold, 13, 500) + 14; }
+        let nx = two ? a : tx; const ny = two ? base + 63 : ty;
+        if (i.bad) { gs.append(sv('circle', { cx: nx + 4, cy: ny - 4.5, r: 4, fill: C.beacon })); nx += 14; }
+        gs.append(sv('text', { x: nx, y: ny, 'font-size': 13, fill: i.bad ? '#fff' : C.sky, text: glue(i.note) }));
         gFrame.append(gs);
       }
       y0 = yB + (gi < lay.groups.length - 1 ? 6 : 0);
     });
-    if (annM) {
-      const p = placed.find(q => q.t.id === annM.id), lab = glue(`${hn(p.t)} · ${f.short(p.t.short).join('')}`), wt = tw(lab, 12.5, 700), xl = Math.max(0, Math.min(W - wt, p.cx - wt / 2));
-      gMark.append(sv('path', { d: `M${p.cx} ${p.top - 10}V${p.top - 20}`, stroke: '#fff', 'stroke-width': 1, opacity: .8 }), sv('text', { x: xl, y: p.top - 25, 'font-size': 12.5, 'font-weight': 700, fill: '#fff', text: lab }));
-    }
     svg.append(gFrame, gBody, gLit, gOut, gMark);
     setAttrs(svg, { width: W, height: y0, viewBox: `0 0 ${W} ${y0}` });
     return { svg, placed, H: y0, band: BAND };
@@ -1439,253 +1228,6 @@
     });
   }
 
-  /* ================= 만드는 법: 그림 1을 층별로 다시 그린다 ================= */
-  function drawBench() {
-    const F = facts(), plot = $('#wbPlot'), without = state.mode === 'without';
-    const W = Math.max(240, Math.round(plot.clientWidth));
-    plot._w = Math.round(plot.clientWidth); plot._h = null;
-    let svg;
-    if (!without) svg = skylineSvg(F, W, { mini: true }).svg;
-    else {
-      // 명세 없이: 호텔마다 기본 색 막대 하나. Arial, 격자, 필드 이름과 값 그대로. 계획도 강조도 없다
-      const rows = F.towers.filter(x => x.inView), font = { style: { 'font-family': 'Arial, sans-serif' } }, Hh = 240, padL = 38, padR = 6, padT = 18, padB = 78, PW = W - padL - padR, PH = Hh - padT - padB;
-      const mx = Math.max(...rows.map(x => x.soldN)), stepv = [50, 100, 200, 250, 500].find(s => mx / s <= 5), top = Math.ceil(mx / stepv) * stepv, y = v => padT + (1 - v / top) * PH, gw = PW / rows.length, bw = Math.min(34, gw * .7);
-      svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': L().build.generic });
-      const g1 = sv('g', { class: 'layer', 'data-step': 1 }), g2 = sv('g', { class: 'layer', 'data-step': 2 }), g4 = sv('g', { class: 'layer', 'data-step': 4 });
-      for (let v = 0; v <= top + 1e-9; v += stepv) g1.append(sv('line', { x1: padL, x2: W - padR, y1: y(v), y2: y(v), stroke: v ? '#cfcfcf' : '#888' }), sv('text', { x: padL - 5, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#666', ...font, text: String(v) }));
-      rows.forEach((x, i) => {
-        const bx = padL + i * gw + (gw - bw) / 2, lx = bx + bw / 2 + 3, ly = padT + PH + 11;
-        g2.append(sv('rect', { x: bx, y: y(x.soldN), width: bw, height: padT + PH - y(x.soldN), fill: C.generic[i % C.generic.length] }));
-        g4.append(sv('text', { x: bx + bw / 2, y: y(x.soldN) - 3, 'text-anchor': 'middle', 'font-size': rows.length > 10 ? 8 : 9.5, fill: '#333', ...font, text: String(x.soldN) }));
-        g1.append(sv('text', { x: lx, y: ly, 'text-anchor': 'end', 'font-size': 10, fill: '#666', transform: `rotate(-50 ${lx.toFixed(1)} ${ly})`, ...font, text: x.en }));
-      });
-      g1.append(sv('text', { x: padL + PW / 2, y: Hh - 3, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#666', ...font, text: 'hotel' }));
-      svg.append(g1, g2, g4);
-    }
-    plot.replaceChildren(svg);
-    const win = $('#win');
-    if (win.classList.contains('building')) $$('.layer', svg).forEach(el => { if ($$(`.layer[data-step="${el.dataset.step}"].on`, win).some(o => !svg.contains(o))) el.classList.add('on'); });
-    else $$('.layer', svg).forEach(el => el.classList.add('on'));
-  }
-
-  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'figure-1.js']];
-  const DIS_ARG = v => v === 'ALL' ? 'all' : PARAM[v];
-  function codeLines(kind) {
-    const ko = KO(), F = facts(), ttl = plain(L().f1.title(F)), q = s => JSON.stringify(s), kv = (k, v) => k.padEnd(16) + v;
-    const dis = DIS_ARG(F.v);
-    const c = ko ? {
-      head: '그림 1 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 구역 필터',
-      s1: '1 · 호텔마다 타워 하나, 창 하나는 객실 10실', s2: '2 · 판 객실은 아래층부터 불 켜진 창', s3: '3 · 계획했지만 못 판 객실은 빈 창, 흰 테두리만',
-      s4: '4 · 계획보다 10%p 이상 낮은 호텔에만 빨간 등', s5: '5 · 결과를 제목으로'
-    } : {
-      head: 'Figure 1 · drawn by an agent from DASHBOARD.md', filter: 'the district filter above',
-      s1: '1 · one tower per hotel, one window per 10 rooms', s2: '2 · sold rooms are lit windows, from the ground floor up', s3: '3 · in the plan but not sold: an empty window, white outline',
-      s4: '4 · a red light only on hotels 10 points or more under plan', s5: '5 · the result as the title'
-    };
-    const J = {
-      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 12월 28일 주의 주간 실적 보고 대시보드를 만들어 줘. 계획보다 못 판 객실이 어디에 있는지, 앞으로 어느 밤을 할인해야 하는지가 보여야 해.'], [0, ''],
-        [0, '첫 화면: 결과를 말하는 머리 문장과 간판 넷(객실 매출 · 객실 판매율 · 평균 객실 요금 · 앞으로 7일 예약), 간판마다 계획을 채운 밤에 불이 켜지는 전구 일곱 개. 그림 1은 호텔마다 타워 하나, 창 하나가 객실 10실인 스카이라인.'], [0, ''],
-        [0, '01 지난주의 낮과 밤: 그림 2는 위에서 본 거리. 한 시간이 차선 하나이고, 프런트 한도를 넘어 줄에 남은 손님은 테두리만 있는 차로. 그림 3은 밤마다 극장 간판 하나(높이는 매출, 글자판에 요일, 계획을 채운 밤에만 전구를 켜고 덜 번 만큼은 테두리로).'], [0, '02 앞으로 6주: 그림 4는 밤별 예약이 같은 시점의 계획보다 몇 %p 많고 적은지 적은 달력. 표 1은 예약이 적은 구간마다 요일 표지판 하나(구역별로 모자란 객실, 20% 할인가, 다 팔았을 때의 매출).'], [0, ''],
-        [0, '맨 위에 구역 필터 하나를 두고 모든 카드에 적용해 줘. 그림 1의 데이터는 hotels.csv야.']]
-        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our weekly performance report for the week of December 28, 2026. It should show where rooms went unsold against plan and which nights ahead to discount.'], [0, ''],
-        [0, 'First screen: a headline that states the result and four signs (room revenue, share of rooms sold, average rate, rooms booked for the next 7 nights), each with seven bulbs that light for the nights at plan. Figure 1: a skyline with one tower per hotel and one window per 10 rooms.'], [0, ''],
-        [0, '01 Last week, day and night: Figure 2 is a street from above, one lane per hour, with guests past the front desk limit as outlined cars. Figure 3 is one theater sign per night (height is revenue, the weekday down the board, bulbs lit at plan, an outline for what is missing).'], [0, '02 The next six weeks: Figure 4 is a calendar of how many points each night is booked over or under the plan for this date. Table 1 is one curb sign per weak stretch of nights, with the room nights short in each district, the plan rate less 20% and the revenue if they all sell.'], [0, ''],
-        [0, 'Put one district filter at the top and apply it to every card. Figure 1 reads hotels.csv.']],
-      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “질문으로 차트 고르기”로 세운 계획'], [0, ''], [0, '# 머리 · 검은 띠 #000000, 회사와 보고서는 흰 글자'], [0, kv('구역 필터', '알약 넷, 고른 칸은 흰 채움')], [0, kv('EN/KO', '오른쪽 끝')], [0, ''],
-        [0, '# 첫 화면 · 연휴 주간을 계획만큼 팔았나'], [0, kv('머리 문장', '새해 전야와 계획에 못 미친 구역')], [0, kv('간판 넷', '밤마다 전구, 계획 이상이면 #ffb938')], [0, kv('그림 1', '호텔마다 타워, 창 하나가 10실')], [0, kv('', '10%p 이상 미달이면 빨간 등 #ff4b55')], [0, ''],
-        [0, '# 01 · 프런트가 어느 시간에 넘치나, 어느 밤이 벌었나'], [0, kv('그림 2', '시간마다 차선, 테두리는 줄에 남은 손님')], [0, kv('그림 3', '밤마다 극장 간판, 높이는 매출')], [0, kv('', '새해 전야만 #ffb938, 덜 번 만큼 테두리')], [0, ''],
-        [0, '# 02 · 어느 밤을 얼마나 할인하나'], [0, kv('그림 4', '6주 달력, 10%p 이상 낮으면 #c9101a')], [0, kv('표 1', '구간마다 요일 표지판, 구역별 한 줄')], [0, kv('', '모자란 객실 막대, 가장 큰 구간만 검정')]]
-        : [[0, '# plan.md · drawn up with “choose by the question” in DASHBOARD.md'], [0, ''], [0, '# Header · black bar #000000, company and report in white'], [0, kv('District filter', 'four pills, the chosen one filled white')], [0, kv('EN/KO', 'far right')], [0, ''],
-        [0, '# First screen · did the holiday week sell to plan'], [0, kv('Headline', 'New Year’s Eve and the district that fell short')], [0, kv('Four signs', 'a bulb per night, #ffb938 when at plan')], [0, kv('Figure 1', 'a tower per hotel, a window per 10 rooms')], [0, kv('', 'red light #ff4b55 at 10 points under plan')], [0, ''],
-        [0, '# 01 · When do the front desks overflow, which night paid'], [0, kv('Figure 2', 'a lane per hour, outlined cars still in line')], [0, kv('Figure 3', 'a theater sign per night, as tall as revenue')], [0, kv('', 'New Year’s Eve in #ffb938, outline up to plan')], [0, ''],
-        [0, '# 02 · Which nights to discount, and by how many rooms'], [0, kv('Figure 4', 'six weeks in points, #c9101a at 10 under plan')], [0, kv('Table 1', 'a curb sign per weak stretch, by district')], [0, kv('', 'room nights short, largest stretch in black')]],
-      js: [
-        [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
-        [0, `const district = ${q(dis)};${' '.repeat(Math.max(1, 10 - dis.length))}// ${c.filter}`], [0, 'const rows = await load("hotels.csv", { district });'], [0, ''],
-        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-1", {'], [1, '  surface: tokens.colors.night,         // #050560'], [1, '  group: "district" });'],
-        [1, 'fig.towers(rows, { windows: d => d.rooms / 10,'], [1, '  fill: tokens.colors.tower });         // #04043f'], [1, ''],
-        [2, `// ${c.s2}`], [2, 'fig.light(d => Math.round(d.sold_a_night / 10), {'], [2, '  fill: tokens.data.primary });         // #ffb938'], [2, ''],
-        [3, `// ${c.s3}`], [3, 'fig.outline(d => Math.round(d.plan_a_night / 10), {'], [3, '  stroke: tokens.data.missed, width: 1.5 }); // #ffffff'], [3, ''],
-        [4, `// ${c.s4}`], [4, 'const gap = d => (d.plan_a_night - d.sold_a_night) / d.rooms;'], [4, 'fig.beacon(d => gap(d) >= 0.10, {'], [4, '  fill: tokens.status.miss,             // #ff4b55'], [4, '  label: d => [d.hotel, d.plan_a_night - d.sold_a_night] });'], [4, ''],
-        [5, `// ${c.s5}`], [5, `fig.title(${q(ttl)});`]
-      ]
-    };
-    return J[kind];
-  }
-  const KW = { js: 'import|from|const|let|await|async|return|new|true|false' };
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const hexify = s => s.replace(/#[0-9a-fA-F]{6}\b/g, m => `<span class="tk-hex" style="--sw:${m}">${m}</span>`);
-  function commentAt(text, kind) {
-    let qq = null;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (qq) { if (ch === '\\') { i++; continue; } if (ch === qq) qq = null; continue; }
-      if (ch === '"' || ch === "'" || ch === '`') { qq = ch; continue; }
-      if (kind === 'js' && ch === '/' && text[i + 1] === '/') return i;
-      if (kind === 'plan' && ch === '#' && (text[i + 1] === ' ' || i === text.length - 1)) return i;
-    }
-    return -1;
-  }
-  function highlight(text, kind) {
-    if (kind === 'prompt') return esc(text).replace(/"([^"]*)"/g, '<span class="tk-s">"$1"</span>');
-    if (kind === 'plan') { const m = /^([^#\s].*?|)\s{2,}(\S.*)$/.exec(text); if (m && !/^#/.test(text)) return `<span class="kv">${esc(m[1])}</span>${hexify(esc(m[2]))}`; return /^#/.test(text) ? `<span class="tk-c">${hexify(esc(text))}</span>` : esc(text); }
-    return highlightCode(text, kind);
-  }
-  function highlightCode(text, kind) {
-    const ci = commentAt(text, kind), code = ci < 0 ? text : text.slice(0, ci), comment = ci < 0 ? '' : text.slice(ci), kw = KW[kind];
-    const re = new RegExp('("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|`(?:[^`\\\\]|\\\\.)*`)|(#[0-9a-fA-F]{6}\\b)|(\\b\\d+(?:[._]\\d+)?\\b)' + (kw ? `|\\b(${kw})\\b` : '|(?!x)x()') + '|([A-Za-z_][\\w.]*)(?=\\s*\\()|(\\b[A-Za-z_]\\w*)(?=\\s*:)', 'g');
-    let out = '', last = 0, m;
-    while ((m = re.exec(code))) {
-      out += esc(code.slice(last, m.index));
-      const [all, str, hex, nn, k, fn, prop] = m;
-      if (str) out += `<span class="tk-s">${hexify(esc(str))}</span>`;
-      else if (hex) out += hexify(hex);
-      else if (nn) out += `<span class="tk-n">${nn}</span>`;
-      else if (k) out += `<span class="tk-k">${k}</span>`;
-      else if (fn) out += `<span class="tk-f">${esc(fn)}</span>`;
-      else if (prop) out += `<span class="tk-p">${esc(prop)}</span>`;
-      else out += esc(all);
-      last = m.index + all.length;
-    }
-    out += esc(code.slice(last));
-    if (comment) out += `<span class="tk-c">${hexify(esc(comment))}</span>`;
-    return out;
-  }
-  function renderBuildStatic() {
-    const t = L();
-    $('#steps').replaceChildren(...t.build.steps.map(([b, p], i) => h('li', null, h('span', { class: 'bn', 'aria-hidden': 'true', text: i + 1 }), h('b', { text: b }), h('p', { text: p }))));
-    const item = (name, href, opt = {}) => {
-      const inner = [h('div', null, h('b', { text: name }), t.build.files[name] ? h('span', { text: t.build.files[name] }) : null)];
-      const el = href ? h('a', { href, target: '_blank', rel: 'noopener' }, inner) : h('div', { class: 'fi' }, inner);
-      return h('li', { class: opt.cls || null }, el);
-    };
-    $('#tree').replaceChildren(
-      item('your-project/', null),
-      item('DASHBOARD.md', 'DASHBOARD.html', { cls: 'in' }),
-      item('.claude/skills/', null, { cls: 'in' }), item('dashboard-style/', null, { cls: 'in2' }),
-      item('SKILL.md', 'skill/SKILL.html', { cls: 'in3' }), item('tokens.css', 'tokens.css', { cls: 'in3' }),
-      item('prompt.md', 'prompt.html', { cls: 'in3' }));
-    $('#modeSeg').replaceChildren(...t.build.modes.map((x, i) => {
-      const k = i ? 'with' : 'without';
-      const b = h('button', { type: 'button', role: 'tab', 'aria-selected': state.mode === k ? 'true' : 'false', tabindex: state.mode === k ? 0 : -1, text: x });
-      b.addEventListener('click', () => setMode(k));
-      return b;
-    }));
-    $('#modeSeg').setAttribute('aria-label', KO() ? '비교' : 'Compare');
-  }
-  const BENCH = { built: true, playing: false, token: 0 };
-  function setMode(k) { if (state.mode === k) return; if (BENCH.playing) finishBench(); state.mode = k; renderBuildStatic(); renderBench(); }
-  function setCode(k) { if (state.code === k) return; if (BENCH.playing) finishBench(); state.code = k; renderCodeTabs(); renderCode(); }
-  function renderCodeTabs() {
-    $('#ctabs').replaceChildren(...CODE_TABS.map(([k, label]) => {
-      const b = h('button', { type: 'button', class: 'ctab', role: 'tab', 'aria-selected': state.code === k ? 'true' : 'false', tabindex: state.code === k ? 0 : -1, text: label || (KO() ? '프롬프트' : 'Prompt') });
-      b.addEventListener('click', () => setCode(k));
-      return b;
-    }));
-  }
-  function renderCode() {
-    const lines = codeLines(state.code), pre = $('#code');
-    pre.classList.toggle('wrapl', state.code === 'prompt');
-    pre.replaceChildren(...lines.map(([step, text]) => {
-      const ln = h('span', { class: 'ln' + (BENCH.built ? ' shown' : ''), 'data-step': step, html: highlight(text, state.code) || ' ' });
-      if (step) { ln.addEventListener('mouseenter', () => focusStep(step)); ln.addEventListener('mouseleave', () => focusStep(0)); }
-      return ln;
-    }));
-    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), BENCH.built ? L().build.built : L().build.drawing);
-    $('#cstatR').textContent = L().build.lines(lines.length);
-  }
-  function focusStep(step) {
-    const win = $('#win'), on = step > 0 && BENCH.built && state.mode === 'with';
-    $$('.code .ln', win).forEach(ln => ln.classList.toggle('hl', step > 0 && Number(ln.dataset.step) === step));
-    win.classList.toggle('focus-step', on);
-    $$('.layer', win).forEach(el => el.classList.toggle('focus', Number(el.dataset.step) === step));
-  }
-  function renderBench() {
-    const t = L(), without = state.mode === 'without', F = facts();
-    $('#wbScope').textContent = `district = ${DIS_ARG(F.v)}`;
-    setTxt($('#wbTitle'), without ? t.build.generic : t.f1.title(F));
-    setTxt($('#wbSub'), without ? t.build.genericSub : t.f1.sub);
-    $('#wbNote').textContent = without ? t.build.generated : t.build.wbNote;
-    const ok = $('#checksOk'); ok.textContent = without ? t.build.checksBad : t.build.checksOk; ok.classList.toggle('bad', without);
-    const ic = () => sv('svg', { viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
-      sv('circle', { cx: 7, cy: 7, r: 6.2, 'stroke-width': 1.2 }), sv('path', { d: without ? 'M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4' : 'M4.3 7.2 6.2 9l3.5-3.8' }));
-    $('#checks').replaceChildren(...t.build.checks().map(([step, txt]) => h('li', { class: 'layer' + (without ? ' no' : '') + (BENCH.built ? ' on' : ''), 'data-step': step }, ic(),
-      h('span', null, glue(txt).split(/(#[0-9a-f]{6})/).map(part => /^#[0-9a-f]{6}$/.test(part) ? h('code', { class: 'tk-hex', style: { '--sw': part }, text: part }) : part)))));
-    $('#win').classList.toggle('without', without);
-    renderCodeTabs(); renderCode();
-    drawBench();
-    if (BENCH.built) $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
-    if (BENCH.playing) playBench();
-  }
-  function flashScope() {
-    const lines = $$('.code .ln').filter(ln => ln.dataset.step === '0' && /const district/.test(ln.textContent));
-    lines.forEach(ln => ln.classList.add('hl'));
-    setTimeout(() => lines.forEach(ln => ln.classList.remove('hl')), 1400);
-  }
-  const sleep = ms => new Promise(res => setTimeout(res, ms));
-  async function playBench() {
-    const win = $('#win'), pre = $('#code'), token = ++BENCH.token;
-    if (REDUCE) { finishBench(); return; }
-    if (state.mode !== 'with') { state.mode = 'with'; renderBuildStatic(); }
-    BENCH.built = false; BENCH.playing = false;
-    win.classList.add('building');
-    renderBench();
-    BENCH.playing = true;
-    pre.scrollTop = 0;
-    $$('.layer', win).forEach(el => el.classList.remove('on'));
-    const lines = $$('.code .ln', win);
-    let prevStep = 0;
-    for (const ln of lines) {
-      if (token !== BENCH.token) return;
-      const step = Number(ln.dataset.step);
-      if (step !== prevStep && prevStep > 0) { revealStep(prevStep); await sleep(380); if (token !== BENCH.token) return; }
-      prevStep = step;
-      lines.forEach(x => x.classList.remove('caret'));
-      ln.classList.add('shown', 'caret');
-      const bottom = ln.offsetTop + ln.offsetHeight + 12;
-      if (bottom > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom - pre.clientHeight;
-      await sleep(ln.textContent.trim() ? 55 : 20);
-    }
-    if (token !== BENCH.token) return;
-    revealStep(prevStep);
-    await sleep(500);
-    if (token !== BENCH.token) return;
-    lines.forEach(x => x.classList.remove('caret'));
-    BENCH.built = true; BENCH.playing = false;
-    win.classList.remove('building');
-    $$('.layer', win).forEach(el => el.classList.add('on'));
-    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), L().build.built);
-  }
-  function finishBench() {
-    BENCH.token++; BENCH.playing = false; BENCH.built = true;
-    $('#win').classList.remove('building');
-    renderCode();
-    $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
-  }
-  function revealStep(step) { $$(`.layer[data-step="${step}"]`, $('#win')).forEach(el => el.classList.add('on')); }
-  $('#btnRun').addEventListener('click', () => playBench());
-  async function copyText(txt) {
-    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = h('textarea', { class: 'sr-only', text: txt }); document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
-  }
-  let toastTimer = null;
-  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
-  const ICONS = {
-    copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',
-    play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>'
-  };
-  $$('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', ICONS[b.dataset.icon]));
-  $$('.btnCmd').forEach(b => b.addEventListener('click', async () => { await copyText(b.previousElementSibling.textContent); toast(L().build.cmdCopied); }));
-  const cmdFade = () => $$('.cmd code').forEach(c => {
-    const ov = c.scrollWidth > c.clientWidth + 1;
-    c.classList.toggle('more-r', ov && c.scrollLeft + c.clientWidth < c.scrollWidth - 2);
-    if (ov) c.setAttribute('tabindex', '0'); else c.removeAttribute('tabindex');
-  });
-  $$('.cmd code').forEach(c => c.addEventListener('scroll', cmdFade, { passive: true }));
-  addEventListener('resize', cmdFade);
-  if (document.fonts) document.fonts.ready.then(cmdFade);
-  cmdFade();
-  $('#btnCopyCode').addEventListener('click', async () => { await copyText(codeLines(state.code).map(l => l[1]).join('\n').replace(/\u2060/g, '')); toast(L().build.copied); });
-
   /* ================= 필터: 구역(전체 · 업타운 · 미드타운 · 다운타운). 알약, 고른 칸은 흰 채움 ================= */
   const segEl = $('#regSeg');
   for (const v of VIEWS) {
@@ -1699,8 +1241,6 @@
     e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
   });
   arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
-  arrowNav($('#ctabs'), CODE_TABS.map(x => x[0]), () => state.code, k => { setCode(k); $$('.ctab')[CODE_TABS.findIndex(x => x[0] === k)].focus(); });
-  arrowNav($('#modeSeg'), ['without', 'with'], () => state.mode, k => { setMode(k); $$('#modeSeg button')[k === 'with' ? 1 : 0].focus(); });
   function syncTabs() {
     for (const b of $$('button', segEl)) {
       const v = b.dataset.k, on = v === state.view;
@@ -1720,17 +1260,13 @@
     segEl.setAttribute('aria-label', t.viewLabel);
     for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
     $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
-    $('#ctaLink').href = BLOG[state.lang] + 'contact-us/';
-    const cc = $('#btnCopyCode'); cc.setAttribute('aria-label', KO() ? '코드 복사' : 'Copy code'); cc.title = cc.getAttribute('aria-label');
-    $$('.btnCmd').forEach(cm => { cm.setAttribute('aria-label', KO() ? '설치 명령 복사' : 'Copy install command'); cm.title = cm.getAttribute('aria-label'); });
-    $('.foot .ser').href = 'https://styles.vizney.com/?lang=' + state.lang;
     const back = $('#backLink');
-    back.textContent = FROM_BLOG ? t.back.post : t.back.catalog;
-    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : 'https://styles.vizney.com/?lang=' + state.lang;
-    syncTabs(); renderBuildStatic();
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-' + SLUG + '/' : 'gallery/');
+    syncTabs();
   }
   function renderAll(animate) {
-    renderHead(animate); renderF1(animate); renderT1(); renderF2(animate); renderF3(animate); renderF4(animate); renderBench();
+    renderHead(animate); renderF1(animate); renderT1(); renderF2(animate); renderF3(animate); renderF4(animate);
   }
   function keepInUrl() {
     try {
@@ -1744,19 +1280,14 @@
     if (v === state.view) return;
     state.view = v;
     syncTabs(); renderAll(true); keepInUrl();
-    if (BENCH.built) flashScope();
   }
   for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
 
   applyLang();
   renderAll(true);
-  if (!REDUCE && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); playBench(); } }, { threshold: .35 });
-    io.observe($('#win'));
-  }
   // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
   const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
-  const redraws = [['#signs', fitSigns], ['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#t1Box', renderT1], ['#wbPlot', drawBench]];
+  const redraws = [['#signs', fitSigns], ['#f1Plot', () => renderF1(early())], ['#f2Plot', () => renderF2(early())], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#t1Box', renderT1]];
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(entries => {
       for (const en of entries) {
