@@ -492,7 +492,7 @@
     const host = v => { try { return new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v).hostname.toLowerCase(); } catch (e) { return ''; } };
     return hosts.includes(host(qs.get('ref') || '')) || (!!document.referrer && hosts.includes(host(document.referrer)));
   })();
-  const SLUG = location.pathname.split('/').filter(Boolean)[0] || 'mcdonalds';
+  const SLUG = 'mcdonalds';
 
   /* ================= 도우미 ================= */
   const sum = a => a.reduce((s, x) => s + x, 0);
