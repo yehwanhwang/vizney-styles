@@ -9,26 +9,25 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="/lib/embed.js" defer></script>
 <style>
-  /* Nintendo 스타일(VIZNEY STYLES · 13). nintendo.com/us(2026-12-20 실측)의 빨강 #e60012, 남색 #3946a0, 회색 사다리, 6~8px 모서리, 알약 단추,
+  /* Nintendo 스타일. nintendo.com/us(2026-12-20 실측)의 남색 #3946a0(포커스), 회색 사다리, 6~8px 모서리, 알약 단추,
      Geologica 서체를 읽었고, 제품 화면과 포장에서 숫자를 보여 주는 방식(왼쪽에서 오른쪽으로 가는 코스와 끝의 깃대, 칸으로 쌓은 땅,
      번호가 붙은 미션과 해결 조건, 눕혀 쌓은 케이스의 등, 큰 픽셀 숫자)을 대시보드 부품으로 옮겼다.
      화면의 차례는 Vizney 기준이다: 판정 두 문장 → 결론 단추 → 가장 큰 그림과 그 옆의 다음 할 일 → 판정을 받치는 그림.
      로고 · 캐릭터 · 게임 화면 · 제품 이름과 그림 · 전용 서체 · 사진 · 실제 판매 숫자는 쓰지 않는다.
      글자는 Geologica(OFL), 한국어는 Pretendard(OFL). Press Start 2P(OFL)는 누적 차이 · 깃발 · 계단 · 순위 · 미션의 숫자에만 쓴다. */
   :root{
-    --sky:#58b9f6; --ground:#e2984a; --white:#ffffff; --panel:#f8f8f8;
-    --ink:#1e1e1e; --body:#3c3c3c; --soft:#5f6670; --g1:#c8c8c8; --g2:#dadada; --g3:#efefef;
-    --red:#e52521; --red-l:#fccfcc; --red-ui:#e60012; --red-t:#b01218; --navy:#3946a0;
+    --sky:#58b9f6; --ground:#e2984a; --white:#ffffff;
+    --ink:#1e1e1e; --body:#3c3c3c; --soft:#5f6670; --g1:#c8c8c8; --g3:#efefef;
+    --red:#e52521; --red-t:#b01218; --navy:#3946a0;
     --yellow:#fbd000; --green:#43b047; --green-d:#1d5a24; --track:#e6e6e6;
     --font:"Geologica",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     --px:"Press Start 2P",ui-monospace,monospace;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --ol:3px solid var(--ink); --pad:32px; --gap:22px; --spring:cubic-bezier(.34,1.56,.64,1);
   }
   html[lang="ko"]{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-  body{margin:0;background:var(--white);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.4;font-weight:300;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--sky)}
+  body{margin:0;background:var(--ground);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.4;font-weight:300;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
   html[lang="ko"] body{font-weight:400;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
   h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
   ul,ol{list-style:none}
@@ -215,112 +214,13 @@
   #f3 .plot{margin-top:12px}
   #f4Plot{min-height:280px}
 
-  /* ---------- 03 만드는 법 ---------- */
-  .build-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;align-items:end}
-  .build-intro p{max-width:46em;font-size:16px;line-height:1.5;color:var(--body)}
-  .build-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border:2.5px solid var(--ink);border-radius:8px;background:var(--white);box-shadow:0 3px 0 var(--ink);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .12s ease,box-shadow .12s ease}
-  .btn:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--ink)}
-  .btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
-  .btn-p{background:var(--red-ui);color:#fff}
-  .btn-sm{height:32px;padding:0 12px;font-size:13.5px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
-  .btn svg{width:14px;height:14px}
-  .btn-icon{width:32px;padding:0}
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:22px}
-  .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:14px;padding-top:14px;border-top:2px dashed var(--g1)}
-  .steps .bn{grid-row:span 2;align-self:start;font-family:var(--px);font-size:20px;line-height:1.2;color:var(--ink)}
-  .steps b{font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
-  .steps p{margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--soft)}
-  .win{position:relative;display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.05fr);margin-top:28px;border:var(--ol);border-radius:18px;background:var(--white);overflow:hidden}
-  .side{padding:20px 16px;border-right:var(--ol);font-size:14px}
-  .side-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 6px 8px}
-  .side-h b{font-size:15px;font-weight:600;color:var(--ink)}
-  .side-h span{font-size:12.5px;color:var(--soft)}
-  .tree a,.tree .fi{display:block;padding:4px 6px;border-radius:6px;text-decoration:none;color:inherit}
-  .tree a:hover{background:var(--g3)}
-  .tree b{display:block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tree a b{text-decoration:underline;text-decoration-color:var(--g1);text-decoration-thickness:1px;text-underline-offset:3px}
-  .tree span{display:block;font-size:12px;line-height:1.35;color:var(--soft)}
-  .tree .in{padding-left:12px} .tree .in2{padding-left:24px} .tree .in3{padding-left:36px}
-  .get{margin-top:12px;padding:12px 6px 0;border-top:2px dashed var(--g1)}
-  .get-h{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
-  .cmds{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
-  .cmd{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border-radius:8px;background:var(--g3)}
-  .cmd code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;line-height:1.5;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}
-  .cmd button{flex:none;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--soft);cursor:pointer}
-  .cmd button:hover{background:#fff;color:var(--ink)}
-  .cmd button svg{width:13px;height:13px}
-  .get-note{margin:6px 0 10px;font-size:12px;line-height:1.45;color:var(--soft)}
-  .figpane{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 22px 22px;border-right:var(--ol)}
-  .figbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-  .modes{display:inline-flex;gap:6px}
-  .modes button{height:32px;padding:0 14px;border:2px solid var(--ink);border-radius:48px;background:none;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
-  .modes button[aria-selected="true"]{background:var(--ink);color:#fff}
-  .scope{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:48px;background:var(--g3);font-family:var(--mono);font-size:11.5px;letter-spacing:0;color:var(--body);white-space:nowrap}
-  .wb-t{font-size:16px;font-weight:600;line-height:1.3;color:var(--ink)}
-  .wb-t .c{background:linear-gradient(transparent 62%,var(--yellow) 0)}
-  .wb-s{margin:2px 0 10px;font-size:13px;color:var(--soft)}
-  .wb-scr{flex:1;display:flex;flex-direction:column}
-  #wbPlot{flex:1;min-height:250px;border-radius:10px;overflow:hidden}
-  .win:not(.without) #wbPlot{background:linear-gradient(var(--sky) calc(100% - 26px),var(--ground) 0)}
-  .wb-n{margin-top:8px;font-size:12px;color:var(--soft)}
-  .checks{margin-top:14px;padding-top:12px;border-top:2px dashed var(--g1)}
-  .checks-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;font-size:14px;font-weight:600;color:var(--ink)}
-  .checks-h .ok{color:var(--green-d)}
-  .checks-h .ok.bad{color:var(--red-t)}
-  .checks ul{display:grid;gap:3px}
-  .checks li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.45;color:var(--body)}
-  .checks li svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--green-d)}
-  .checks li.no svg{color:var(--red-t)}
-  .checks code{font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--ink);white-space:nowrap}
-  .codepane{display:flex;flex-direction:column;min-width:0;background:var(--panel);contain:size;container-type:inline-size}
-  .cbar{display:flex;align-items:center;gap:10px;height:52px;padding:0 14px 0 18px;border-bottom:2px dashed var(--g1)}
-  .ctabs{flex:1;min-width:0;align-self:stretch;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
-  .ctabs::-webkit-scrollbar{display:none}
-  @container (max-width:430px){
-    .cbar{flex-wrap:wrap;height:auto;padding:0 12px}
-    .cbtns{order:1;margin-left:auto;padding-top:8px}
-    .ctabs{order:2;flex:1 1 100%;height:44px;gap:16px}
-  }
-  .cbtns{flex:none;display:flex;gap:8px}
-  .ctab{position:relative;flex:none;display:flex;align-items:center;border:0;background:none;padding:0;font-size:14.5px;font-weight:600;color:var(--soft);cursor:pointer;white-space:nowrap}
-  .ctab[aria-selected="true"]{color:var(--ink)}
-  .ctab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red-ui)}
-  .ctab:focus-visible{outline-offset:-3px}
-  .code{position:relative;flex:1;margin:0;padding:10px 0 28px;overflow:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent);font-family:var(--mono);font-size:12.5px;line-height:1.62;letter-spacing:0;font-weight:400;color:var(--ink);counter-reset:ln;tab-size:2;scrollbar-width:thin;scrollbar-color:var(--g1) transparent}
-  .code .ln{display:block;position:relative;min-height:1.62em;padding:0 16px 0 46px;white-space:pre;transition:background-color .2s ease}
-  .code.wrap .ln{white-space:pre-wrap}
-  .code .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:30px;text-align:right;color:var(--soft)}
-  .code .ln.hl{background:#fde6e7}
-  .building .code .ln:not(.shown){visibility:hidden}
-  .code .caret::after{content:"";display:inline-block;width:7px;height:1.2em;margin-left:1px;vertical-align:-.22em;background:var(--ink);animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .tk-c{color:var(--soft)} .tk-s{color:#2d7a13} .tk-n{color:#9a6500} .tk-k{color:#9531b9} .tk-f{color:#c4161c} .tk-p{color:#3946a0;font-weight:500}
-  .code .kv{display:inline-block;min-width:15ch;color:var(--soft)}
-  .tk-hex::before{content:"";display:inline-block;width:.78em;height:.78em;margin-right:4px;border-radius:2px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);vertical-align:-.04em}
-  .cstat{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;border-top:2px dashed var(--g1);font-size:12px;color:var(--soft)}
-  .cstat .dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 1.5px var(--ink);vertical-align:0}
-  .layer{transition:opacity .3s ease}
-  .building .layer:not(.on){opacity:0}
-  .focus-step .layer:not(.focus){opacity:.2}
-  .focus-step .layer[data-step="1"]:not(.focus){opacity:.5}
-  .build-cap{margin-top:14px;max-width:64em;font-size:13px;line-height:1.5;color:var(--soft)}
-
   /* ---------- 바닥 ---------- */
-  .foot{margin-top:64px;border-top:var(--ol);color:var(--body);font-size:13px;line-height:1.6}
+  .foot{background:var(--white);color:var(--body);font-size:13px;line-height:1.6}
   .foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-top:22px;padding-bottom:36px}
   .foot .back{flex:none;font-weight:600;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--g1);text-decoration-thickness:1px;text-underline-offset:4px}
   .foot .back:hover{text-decoration-color:var(--ink)}
   .foot p{max-width:108ch}
   .foot p + p{margin-top:6px}
-  .foot .cat{font-weight:600;color:var(--ink)}
-  .foot .cat a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--g1)}
-  .foot .cat a:hover{text-decoration-color:var(--ink)}
-  .foot .cat .ser{font-size:12px;font-weight:600;letter-spacing:.08em;margin-right:10px}
-  .foot .cat .w{font-weight:300;color:var(--body);margin-left:6px}
-  html[lang="ko"] .foot .cat .w{font-weight:400}
-  .toast{position:fixed;left:50%;bottom:24px;z-index:9;transform:translate(-50%,8px);padding:9px 20px;border:2.5px solid var(--ink);border-radius:48px;background:var(--yellow);color:var(--ink);box-shadow:0 3px 0 var(--ink);font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s var(--spring)}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
 
   /* ---------- 움직임: 땅이 솟고, 막대가 뻗고, 도시가 튄다 ---------- */
   @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
@@ -334,12 +234,11 @@
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
   html.vz-embed .foot{display:none}
-  html.vz-embed main{padding-bottom:24px}
-  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.cbtns,.build-cta,.foot .back{display:none}.building .code .ln{visibility:visible!important}.building .layer{opacity:1!important}.fig{break-inside:avoid}}
+  html.vz-embed #s2{border-bottom:0}
+  @media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.lang,.foot .back{display:none}.fig{break-inside:avoid}}
 
   @media (max-width:1359px){
     :root{--pad:24px}
-    .win{grid-template-columns:230px minmax(0,1fr) minmax(0,1fr)}
     .s-grid{grid-template-columns:minmax(0,1fr) 326px}
     .seg{gap:8px} .seg button{padding:0 12px;gap:8px;font-size:14.5px} .seg button i{margin-right:-4px} .seg-w{gap:10px 14px}
     .cs-h,.cs-row{grid-template-columns:minmax(0,1fr) 74px repeat(calc(var(--cols) + 1),60px) 106px;column-gap:9px}
@@ -361,18 +260,10 @@
     .cs-need,.cs-h .cs-hneed,.cs-h .lg{display:none} .cs-h .sm{display:inline} .cs-h .cs-hp{grid-column:3 / -1} .cs-row.tot{padding-right:4px}
     .g-map{grid-template-columns:minmax(0,1fr)}
     #f4Plot{height:372px}
-    .win{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .side{grid-column:1 / -1;border-right:0;border-bottom:var(--ol);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
-    .side-h{grid-column:1 / -1}
-    .get{margin-top:0;border-top:0;padding-top:0}
-    .codepane{contain:none;min-height:440px}
   }
   @media (max-width:1023px){
     .seg-w{flex-direction:column;align-items:flex-start}
     .seg{flex:0 1 auto} .seg-n{flex:none}
-    .build-intro{grid-template-columns:minmax(0,1fr)}
-    .build-cta{justify-content:flex-start}
-    .steps{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:899px){
     #f1Plot{height:430px}
@@ -381,9 +272,6 @@
     .ms-clear{margin:20px 20px 0;padding:17px 0 0;border-top:2px dashed var(--g1)} .ms-demo{margin:auto 20px 0;padding:10px 0 12px}
     .cs-h,.cs-row,.cs.two .cs-h,.cs.two .cs-row{grid-template-columns:minmax(0,1fr) 74px 66px}
     .cs-n.rg,.cs-h .cs-hn,.cs-h .cs-hg{display:none} .cs-h .cs-hp{grid-area:1 / 3 / 3 / 4;padding-bottom:6px} .cs-hp span{margin:0;padding:0;border:0}
-    .win{grid-template-columns:minmax(0,1fr)}
-    .side{grid-template-columns:minmax(0,1fr)}
-    .figpane{border-right:0;border-bottom:var(--ol)}
   }
   @media (max-width:639px){
     :root{--pad:16px;--gap:16px}
@@ -411,9 +299,6 @@
     .cs-g,.cs-row.pin .cs-g{font-size:13.5px} 
     .cs-n span{min-width:50px;font-size:14.5px;padding:6px 2px 7px}
     .cs-note{font-size:12px} .cs-note .np{display:none}
-    .modes{display:grid;grid-template-columns:1fr 1fr;width:100%}
-    .modes button{padding:0 8px;font-size:12.5px}
-    .figpane{padding:16px}
     .foot .wrap{flex-direction:column;align-items:flex-start}
   }
 </style>
@@ -472,57 +357,16 @@
       </figure>
     </div>
   </div></section>
-
-  <section class="sec" id="s3" aria-labelledby="s3T"><div class="wrap">
-    <div class="sh"><span class="no" aria-hidden="true">03</span><h2 id="s3T" data-i18n="build.t"></h2></div>
-    <div class="build-intro">
-      <p data-i18n="build.p"></p>
-      <div class="build-cta"><a class="btn" href="DASHBOARD.html" target="_blank" rel="noopener" data-i18n="build.spec"></a><a class="btn btn-p" id="ctaLink" href="https://www.vizney.com/contact-us/" target="_blank" rel="noopener" data-i18n="build.cta"></a></div>
-    </div>
-    <ol class="steps" id="steps"></ol>
-    <div class="win" id="win">
-      <aside class="side">
-        <div><div class="side-h"><b data-i18n="build.pkg"></b><span data-i18n="build.pkgSub"></span></div><ul class="tree" id="tree"></ul></div>
-        <div class="get">
-          <p class="get-h" data-i18n="build.get"></p>
-          <div class="cmds">
-            <div class="cmd"><code>npx @vizney/styles@latest add nintendo</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
-            <div class="cmd"><code>curl -fsSL https://styles.vizney.com/install.sh | sh -s -- nintendo</code><button type="button" class="btnCmd" data-icon="copy"></button></div>
-          </div>
-          <p class="get-note" data-i18n="build.getNote"></p>
-          <a class="btn btn-sm" href="nintendo-dashboard-style.zip" data-i18n="build.zip"></a>
-        </div>
-      </aside>
-      <div class="figpane">
-        <div class="figbar"><div class="modes" id="modeSeg" role="tablist"></div><span class="scope" id="wbScope"></span></div>
-        <div class="wb-scr">
-          <p class="wb-t layer" data-step="5" id="wbTitle"></p>
-          <p class="wb-s layer" data-step="1" id="wbSub"></p>
-          <div class="plot" id="wbPlot"></div>
-          <p class="wb-n layer" data-step="1" id="wbNote"></p>
-        </div>
-        <div class="checks"><div class="checks-h"><span data-i18n="build.checksT"></span><span class="ok" id="checksOk"></span></div><ul id="checks"></ul></div>
-      </div>
-      <div class="codepane">
-        <div class="cbar"><div class="ctabs" id="ctabs" role="tablist"></div><div class="cbtns"><button type="button" class="btn btn-sm btn-icon" id="btnCopyCode" data-icon="copy"></button><button type="button" class="btn btn-sm" id="btnRun" data-icon="play"><span data-i18n="build.run"></span></button></div></div>
-        <pre class="code" id="code" tabindex="0"></pre>
-        <div class="cstat"><span id="cstatL"></span><span id="cstatR"></span></div>
-      </div>
-    </div>
-    <p class="build-cap" data-i18n="build.cap"></p>
-  </div></section>
 </main>
 
 <div class="sr-only" id="live" aria-live="polite"></div>
-<div class="toast" id="toast" role="status"></div>
 <footer class="foot">
   <div class="wrap">
     <div>
-      <p class="cat"><a class="ser" href="https://styles.vizney.com/">VIZNEY STYLES · 13</a><a href="DASHBOARD.html" data-i18n="catName">Nintendo style</a><span class="w" data-i18n="words">Playful, Course, Bright</span></p>
       <p data-i18n="note"></p>
       <p data-i18n="notice"></p>
     </div>
-    <a class="back" id="backLink" href="https://styles.vizney.com/">← Back to the catalog</a>
+    <a class="back" id="backLink" href="https://www.vizney.com/gallery/">← Back to the gallery</a>
   </div>
 </footer>
 <script>
@@ -533,14 +377,13 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
   const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 색: nintendo.com/us의 토큰(2026-12-20 실측)에서 읽었다. 빨강 #e60012(주 단추), 남색 #3946a0(포커스), 회색 #c8c8c8 · #dadada · #efefef · #f8f8f8.
+  /* 색: nintendo.com/us의 토큰(2026-12-20 실측)에서 읽었다. 남색 #3946a0(포커스), 회색 #c8c8c8 · #efefef.
      장면의 색(하늘 · 갈색 땅 · 노랑 무대)은 재료이고(갈색 땅은 어디서나 판 것이다), 뜻을 가진 색은 둘뿐이다: 빨강 #e52521 = 계획보다 모자람, 초록 #43b047 = 계획보다 앞섬.
      양을 말하는 표식(그림 1의 언덕과 구덩이, 케이스의 끝, 지도의 칸)은 늘 칠하고, 숫자 칸 · 도시의 바탕 · 그림 4의 줄은 계획에서 10% 넘게 벗어난 것만 칠한다.
      모든 표식은 잉크 #1e1e1e 외곽선을 두르고 값이 함께 놓여, 색만으로 뜻을 전하지 않는다. 글자용 단계: 빨강 #b01218, 초록 #1d5a24. */
   const C = {
-    ink: '#1e1e1e', body: '#3c3c3c', soft: '#5f6670', g1: '#c8c8c8', g3: '#efefef', white: '#ffffff', sky: '#58b9f6', ground: '#e2984a', soil: '#cb8138', soilD: '#b26a29',
-    groundL: '#f5d9b4', green: '#43b047', greenL: '#b4e2b6', greenD: '#1d5a24', red: '#e52521', redL: '#fccfcc', redF: '#a31416', greenF: '#256b2a', redUi: '#e60012', redT: '#b01218', yellow: '#fbd000', track: '#e6e6e6',
-    generic: ['#4e79a7', '#f28e2b']
+    ink: '#1e1e1e', sky: '#58b9f6', ground: '#e2984a', soil: '#cb8138', soilD: '#b26a29',
+    groundL: '#f5d9b4', green: '#43b047', greenL: '#b4e2b6', red: '#e52521', redL: '#fccfcc', redF: '#a31416', greenF: '#256b2a', yellow: '#fbd000'
   };
 
   /* ================= 가상 데이터: 비즈니 게임즈(Vizney Games) 홀리데이 시즌 보고, 2026-11-27 ~ 12-24, 12-17 기준 =================
@@ -554,7 +397,7 @@
   const PARAM = { ALL: null, LV: 'lantern-valley', HN: 'houston-nashville', SL: 'snowball-league' };
   const qs = new URLSearchParams(location.search);
   const qView = (qs.get('view') || '').toLowerCase();
-  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qView) || 'ALL', mode: 'with', code: 'js' };
+  const state = { lang: qs.get('lang') === 'ko' ? 'ko' : 'en', view: VIEWS.find(v => PARAM[v] === qView) || 'ALL' };
   const L = () => T[state.lang];
   const KO = () => state.lang === 'ko';
   const nm = o => o[state.lang];
@@ -828,24 +671,9 @@
         },
         plan: 'plan 100%', tPct: 'of daily plan', sr: '% of daily plan by day', srDay: 'Day'
       },
-      build: {
-        t: 'How it’s built',
-        p: 'An AI coding agent built this screen from one file, DASHBOARD.md. Add the same file to your project and ask for a dashboard in your own words.',
-        spec: 'Read DASHBOARD.md', cta: 'Get one for your company',
-        steps: [['Add the package', 'One command puts DASHBOARD.md and the agent skill in your project.'], ['Ask in your own words', 'Say which report you need. The agent follows the spec for layout, charts, numbers and colour.'], ['Check it against the spec', 'The spec ends with a checklist, so a person or the agent can review any screen.']],
-        pkg: 'Package', pkgSub: 'what gets added', files: { 'DASHBOARD.md': 'the spec', 'SKILL.md': 'agent skill', 'tokens.css': 'CSS tokens', 'prompt.md': 'prompts' },
-        get: 'Add it to a project', getNote: 'Run it in the project folder.', zip: 'Download the zip',
-        modes: ['Without the spec', 'With DASHBOARD.md'], checksT: 'DASHBOARD.md checks', checksOk: '5 of 5 pass', checksBad: '0 of 5 pass',
-        checks: () => state.mode === 'with' ? [[1, 'Sky #58b9f6 above a ground band, dates on the band'], [2, `The surface of the ground #e2984a is the plan, cut in blocks of ${facts().v === 'LV' ? 20 : 10}K by the running gap`], [3, 'Ahead is a #43b047 hill, behind is a #e52521 pit, in a 3px ink outline'], [4, 'Days left: pale ground at this pace, white steps for what each mission adds'], [5, 'One scale: the bar on the pole is the goal, the flag is where the season lands']]
-          : [[1, 'Field names as axis labels, a grid on white'], [2, 'One default colour per series'], [3, 'Plan is a second bar beside each day'], [4, 'Days left are blank'], [5, 'The title names the chart, not the result']],
-        generic: 'Sum of units and plan_units by date', genericSub: 'course.csv', generated: 'Drawn without the spec: default colours, field names, no goal.',
-        wbNote: 'Drawn from course.csv with the tokens in DASHBOARD.md.', run: 'Run again', built: 'Built', drawing: 'Drawing…', lines: n => `${n} lines`, copied: 'Copied', cmdCopied: 'Command copied',
-        cap: 'The same prompt and DASHBOARD.md work with any AI coding agent.'
-      },
-      catName: 'Nintendo style', words: 'Playful, Course, Bright',
       note: 'A sample screen. Vizney Games, its titles and every number are fictional.',
       notice: 'Not an official Nintendo design, and not affiliated with or endorsed by Nintendo. A reference style read from the design visible on its public website (nintendo.com) and other public touchpoints such as products and printed materials. It includes no logos, characters, proprietary typefaces, photos or data. Trademarks belong to their owners.',
-      back: { post: '← Back to the post', catalog: '← Back to the catalog' }
+      back: { post: '← Back to the post', gallery: '← Back to the gallery' }
     },
     ko: {
       docTitle: 'Nintendo 스타일 · 비즈니 게임즈 홀리데이 시즌 보고',
@@ -918,24 +746,9 @@
         },
         plan: '계획 100%', tPct: '하루 계획 대비', sr: '날짜별 하루 계획 대비', srDay: '날짜'
       },
-      build: {
-        t: '만드는 법',
-        p: '이 화면은 AI 코딩 에이전트가 DASHBOARD.md 한 파일을 읽고 만들었습니다. 같은 파일을 프로젝트에 넣고 필요한 대시보드를 말로 요청하면 됩니다.',
-        spec: 'DASHBOARD.md 보기', cta: '우리 회사 것 의뢰하기',
-        steps: [['패키지 넣기', '명령 한 줄로 DASHBOARD.md와 에이전트 스킬이 프로젝트에 들어갑니다.'], ['말로 요청하기', '어떤 보고서가 필요한지 말하면 에이전트가 배치, 차트, 숫자, 색을 명세대로 맞춥니다.'], ['명세로 점검하기', '명세 끝의 점검 목록으로 사람이나 에이전트가 어느 화면이든 검토합니다.']],
-        pkg: '패키지', pkgSub: '프로젝트에 들어가는 것', files: { 'DASHBOARD.md': '명세', 'SKILL.md': '에이전트 스킬', 'tokens.css': 'CSS 토큰', 'prompt.md': '프롬프트' },
-        get: '프로젝트에 넣기', getNote: '프로젝트 폴더에서 실행합니다.', zip: 'zip 내려받기',
-        modes: ['명세 없이', 'DASHBOARD.md대로'], checksT: 'DASHBOARD.md 점검', checksOk: '5개 모두 통과', checksBad: '5개 모두 어긋남',
-        checks: () => state.mode === 'with' ? [[1, '하늘 #58b9f6 아래 땅 띠, 날짜는 띠 위에'], [2, `땅 #e2984a의 윗면이 계획이고 누적 차이만큼 파임. 한 칸은 ${facts().v === 'LV' ? 2 : 1}만 장`], [3, '앞서면 #43b047 언덕, 모자라면 #e52521 구덩이, 3px 잉크 외곽선'], [4, '남은 날: 지금 속도의 옅은 땅 위에 미션을 해결하면 늘어나는 양만큼 흰 계단'], [5, '한 눈금: 깃대의 가로대가 목표, 깃발이 시즌이 닿을 곳']]
-          : [[1, '축에 필드 이름, 흰 바탕에 격자'], [2, '계열마다 기본 색 하나씩'], [3, '계획은 날마다 옆에 선 둘째 막대'], [4, '남은 날은 비어 있음'], [5, '제목이 결과가 아니라 차트 이름']],
-        generic: 'Sum of units and plan_units by date', genericSub: 'course.csv', generated: '명세 없이 그린 그림: 기본 색, 필드 이름, 목표 없음.',
-        wbNote: 'course.csv를 DASHBOARD.md의 토큰으로 그렸습니다.', run: '다시 그리기', built: '완성', drawing: '그리는 중…', lines: n => `${n}줄`, copied: '복사했습니다', cmdCopied: '명령을 복사했습니다',
-        cap: '같은 프롬프트와 DASHBOARD.md를 어느 AI 코딩 에이전트에나 쓸 수 있습니다.'
-      },
-      catName: 'Nintendo 스타일', words: '놀이, 코스, 원색',
       note: '샘플 화면입니다. 비즈니 게임즈와 타이틀, 모든 숫자는 가상입니다.',
       notice: 'Nintendo의 공식 디자인이 아니며 제휴·승인 관계가 없습니다. 공개된 웹사이트(nintendo.com)와 제품·인쇄물 등 공개된 접점에서 보이는 디자인을 읽어 낸 참고용 스타일이며 로고·캐릭터·전용 서체·사진·데이터는 포함하지 않습니다. 상표는 각 소유자의 것입니다.',
-      back: { post: '← 포스트로', catalog: '← 카탈로그로' }
+      back: { post: '← 포스트로', gallery: '← 갤러리로' }
     }
   };
   /* ================= 머리: 판정 두 문장, 판매와 계획을 적은 기준 한 줄 ================= */
@@ -980,25 +793,25 @@
      남은 날 = 옅은 땅이 최근 7일의 계획 대비로 이어지고, 그 위에 미션을 해결하면 늘어나는 양을 번호 달린 흰 계단으로 쌓는다. 계단이 깃대의 가로대에 닿으면 목표에 닿는 것이다.
      깃대 = 시즌 끝. 가로대가 목표(계획 선과 같은 높이), 깃발이 지금 속도로 닿는 곳. 그림 전체가 한 눈금이다 */
   function courseSvg(F, W, H, o = {}) {
-    const t = L().f1, c = !!o.compact, small = c || W < 620, an = o.animate, ko = KO(), up = F.gap > 0;
-    const band = c ? 26 : 42, base = H - band, l = c ? 10 : small ? 36 : 50, r3 = v => Math.round(v / 1000);
+    const t = L().f1, small = W < 620, an = o.animate, ko = KO(), up = F.gap > 0;
+    const band = 42, base = H - band, l = small ? 36 : 50, r3 = v => Math.round(v / 1000);
     const lt = gapK(r3(F.pace[LEFT - 1])), lfs = small ? 10 : 18, nt = small ? 5 : 10, fw = Math.max(small ? 44 : 92, pxWidth(lt, lfs) + (small ? 12 : 22) + nt);   // 깃발의 숫자와 폭
     const gl = t.goal(F), ll = t.land(F), two = a => Math.max(...a.map((s, i) => tw(s, 13.5, i ? 300 : 600)));   // 깃대 옆의 두 줄: 목표와 지금 속도의 끝
-    const rr = c ? Math.max(66, fw + 20) : small ? Math.max(62, fw + 12) : Math.ceil(Math.max(W < 800 ? 0 : 196, fw + 36, two(gl) + 47, two(ll) + 39));
+    const rr = small ? Math.max(62, fw + 12) : Math.ceil(Math.max(W < 800 ? 0 : 196, fw + 36, two(gl) + 47, two(ll) + 39));
     const cw = (W - l - rr) / N, X = i => l + i * cw, f1 = n => n.toFixed(1);
     const tops = [F.pace]; F.steps.forEach(s => tops.push(tops[tops.length - 1].map((v, j) => v + s.add[j])));   // 지금 속도 위에 미션을 하나씩 얹은 높이
     const last = tops[tops.length - 1], ends = F.cum.concat(...tops), hi = Math.max(0, ...ends), lo = Math.min(0, ...ends);
-    const top = c ? 40 : small ? 52 : 66, foot = c ? 14 : up ? (small ? 44 : 76) : small ? 20 : 34;
-    const px1 = (base - foot - top) / (hi - lo), Y = v => top + (hi - v) * px1, y0 = Y(0), sw = c ? 2.5 : 3;
+    const top = small ? 52 : 66, foot = up ? (small ? 44 : 76) : small ? 20 : 34;
+    const px1 = (base - foot - top) / (hi - lo), Y = v => top + (hi - v) * px1, y0 = Y(0), sw = 3;
     const svg = sv('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t.aria });
-    const G = k => sv('g', { class: 'layer', 'data-step': k }), g1 = G(1), g2 = G(2), g3 = G(3), g4 = G(4), g4b = G(3), g5 = G(5);
+    const [g1, g2, g3, g4, g4b, g5] = range(6).map(() => sv('g'));
     // 1 틀: 땅 띠의 요일과 날짜, 왼쪽 눈금
     const wds = ko ? WD.ko : ['S', 'M', 'T', 'W', 'T', 'F', 'S'], wdRow = cw >= 16;
     if (wdRow) for (let k = 0; k < N; k++) { const w = dateOf(k).w; g1.append(tx(X(k) + cw / 2, base + 17, wds[w], { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': w === 0 || w === 6 ? 800 : 400 })); }
     (small ? [0, 14, 27] : [0, 7, 14, 21, 27]).forEach(k => g1.append(tx(k === 0 ? X(0) : k === 27 ? X(N) : X(k) + cw / 2, wdRow ? base + 34 : base + band / 2 + 5, ko ? md(k) : dateS(k), { 'text-anchor': k === 0 ? 'start' : k === 27 ? 'end' : 'middle', 'font-size': small ? 11.5 : 12.5, 'font-weight': 600 })));
-    const step = [1e4, 2e4, 2.5e4, 5e4, 1e5, 2e5].find(q => (hi - lo) / q <= 3.2), ticks = c ? [] : range(9).map(i => (i - 4) * step).filter(v => v && v <= hi && v >= lo && Y(v) < base - 8);
+    const step = [1e4, 2e4, 2.5e4, 5e4, 1e5, 2e5].find(q => (hi - lo) / q <= 3.2), ticks = range(9).map(i => (i - 4) * step).filter(v => v && v <= hi && v >= lo && Y(v) < base - 8);
     const axis = v => ko ? gapK(r3(v)) : sgn(v, Math.abs(v) / 1e3 + 'K');
-    if (!c) { g1.append(tx(l - 8, y0 + 4.5, t.plan, { 'text-anchor': 'end', 'font-size': small ? 11.5 : 13, 'font-weight': 600 })); ticks.forEach(v => g1.append(tx(l - 8, Y(v) + 4, axis(v), { 'text-anchor': 'end', 'font-size': small ? 10.5 : 12.5 }))); }
+    g1.append(tx(l - 8, y0 + 4.5, t.plan, { 'text-anchor': 'end', 'font-size': small ? 11.5 : 13, 'font-weight': 600 })); ticks.forEach(v => g1.append(tx(l - 8, Y(v) + 4, axis(v), { 'text-anchor': 'end', 'font-size': small ? 10.5 : 12.5 })));
     // 2 땅: 계획 선까지 찬 땅이 누적 차이만큼 파인다
     const lev = F.cum.map(v => Math.min(0, v)), rise = an ? 'a-rise' : null;
     const stair = (vals, k0) => vals.map((v, i) => `L${f1(X(k0 + i))} ${f1(Y(v))} L${f1(X(k0 + i + 1))} ${f1(Y(v))}`).join(' ');
@@ -1008,13 +821,13 @@
     for (let k = 0; k < DONE;) { const s = F.cum[k] >= 0; let e = k; while (e < DONE && (F.cum[e] >= 0) === s) e++; gapG.append(sv('path', { d: `M${f1(X(k))} ${f1(y0)} ${stair(F.cum.slice(k, e), k)} L${f1(X(e))} ${f1(y0)} Z`, fill: s ? C.green : C.red, stroke: C.ink, 'stroke-width': sw, 'stroke-linejoin': 'round' })); k = e; }
     g3.append(gapG);
     // 땅의 칸: 높이가 24px(폰 20px)을 넘는 가장 작은 단위. 색이 찬 곳에만 긋고, 눈금 글자가 있는 높이는 조금 진하게
-    const block = [5e3, 1e4, 2e4, 2.5e4, 5e4, 1e5].find(q => q * px1 >= (c ? 14 : small ? 20 : 24)), roof = k => k < DONE ? Math.max(0, F.cum[k]) : Math.max(F.pace[k - DONE], last[k - DONE]);
+    const block = [5e3, 1e4, 2e4, 2.5e4, 5e4, 1e5].find(q => q * px1 >= (small ? 20 : 24)), roof = k => k < DONE ? Math.max(0, F.cum[k]) : Math.max(F.pace[k - DONE], last[k - DONE]);
     const cells = (a, b) => { let d = '', e = ''; for (let m = Math.ceil(lo * 2 / block); m <= hi / block; m++) { const v = m * block; if (!m || Y(v) > base - 2) continue; for (let k = a; k < b; k++) if (v < roof(k)) { const s = `M${f1(X(k))} ${f1(Y(v))} H${f1(X(k + 1))}`; if (ticks.includes(v)) e += s; else d += s; } }
       if (cw >= 14) for (let k = a + 1; k < b; k++) d += `M${f1(X(k))} ${base} V${f1(Y(Math.min(roof(k - 1), roof(k))))}`;
       return [sv('path', { d, class: 'cells', fill: 'none', stroke: C.ink, 'stroke-width': 1, opacity: .15 }), sv('path', { d: e, fill: 'none', stroke: C.ink, 'stroke-width': 1.5, opacity: .34 })]; };
     g3.append(...cells(0, DONE));
     // 4 남은 날: 지금 속도로 이어지는 옅은 땅과, 그 위에 미션을 해결하면 늘어나는 양을 쌓은 흰 계단
-    const pole = X(N) + (c ? 12 : small ? 10 : 26), sw2 = small ? 1.5 : 2.5, gF = sv('g', { class: an ? 'a-fade' : null });
+    const pole = X(N) + (small ? 10 : 26), sw2 = small ? 1.5 : 2.5, gF = sv('g', { class: an ? 'a-fade' : null });
     const pts = vals => vals.flatMap((v, j) => [[X(DONE + j), Y(v)], [X(DONE + j + 1), Y(v)]]).map(p => p.map(f1).join(' '));
     const between = (a, b) => `M${pts(a).join(' L')} L${pts(b).reverse().join(' L')} Z`, shape = (d, fill, a) => sv('path', Object.assign({ d, fill, stroke: C.ink, 'stroke-width': sw2, 'stroke-linejoin': 'round' }, a));
     gF.append(shape(`M${f1(X(DONE))} ${base} L${pts(F.pace.map(v => Math.min(0, v))).join(' L')} L${f1(X(N))} ${base} Z`, C.groundL, { class: 'pace' }));
@@ -1027,7 +840,7 @@
     const dot = (x1, x2, y) => sv('line', { x1, x2, y1: y, y2: y, stroke: C.ink, 'stroke-width': small ? 1.5 : 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round' });
     g4.append(dot(X(0), pole, y0), dot(X(N) + 3, pole - 4, Y(F.pace[LEFT - 1])));
     // 계단의 이름표: 미션 번호와 늘어나는 양. 모든 층에 들어가는 가장 큰 크기로 맞추고, 어느 크기도 안 되면 번호만
-    if (!c) {
+    {
       const bz = small ? 15 : 24, tag = F.steps.map((s, i) => { const a = tops[i + 1], b = tops[i]; return { n: s.n, num: sgn(1, gapK(Math.abs(r3(s.add[LEFT - 1]))).slice(1)), hi: a.map((v, j) => Math.max(v, b[j])), lo: a.map((v, j) => Math.min(v, b[j])) }; });
       const room = (g, w, m) => { const n = Math.min(LEFT, Math.ceil((w + m) / cw)), k = range(n).map(q => LEFT - 1 - q), y1 = Y(Math.min(...k.map(j => g.hi[j]))), y2 = Y(Math.max(...k.map(j => g.lo[j]))); return { x: X(N) - n * cw / 2, y: (y1 + y2) / 2, ok: w + m <= LEFT * cw && y2 - y1 >= bz + 4 }; };
       const full = (g, z) => { const w = bz + 6 + pxWidth(g.num, z); return Object.assign({ w, z }, [24, 12, 4].map(m => room(g, w, m)).find(q => q.ok) || { ok: false }); };
@@ -1040,33 +853,33 @@
       });
     }
     // 두 미션을 모두 해결했을 때 시즌 끝의 차이: 깃발(지금 속도)과 짝을 이룬다
-    if (!c && F.steps.length > 1) {
-      const v = last[LEFT - 1], z = small ? 13 : 22, yt = Y(Math.max(...last.slice(-Math.ceil((pxWidth(gapK(r3(v)), z) + 4) / cw))));
+    if (F.steps.length > 1) {
+      const v = last[LEFT - 1], z = small ? [13, 12, 11].find(q => pxWidth(gapK(r3(v)), q) < LEFT * cw - 2) || 11 : 22, yt = Y(Math.max(...last.slice(-Math.ceil((pxWidth(gapK(r3(v)), z) + 4) / cw))));
       g4b.append(pxNum(X(N), yt - (small ? 6 : 10), z, gapK(r3(v)), Object.assign({ 'text-anchor': 'end' }, halo)));
       if (!small && tw(t.both, 13.5, 600) < LEFT * cw - 8) g4b.append(tx(X(N), yt - 40, t.both, { 'text-anchor': 'end', 'font-size': 13.5, 'font-weight': 600 }));
     }
     // 세로 표시: 달라진 날(흰 알약)과 오늘(잉크 알약). 숫자는 그 선에서의 누적 차이
-    const pTxt = k => k === DONE ? t.now : ko ? md(k) : dateS(k), pFs = c ? 10.5 : small ? 11 : 13, pW = k => tw(pTxt(k), pFs, 700) + (c ? 12 : small ? 13 : 20), nh = c ? 17 : small ? 19 : 25, ny = c ? 4 : 5;
-    const pill = (k, dark) => g4b.append(sv('line', { x1: X(k), x2: X(k), y1: ny + nh, y2: dark ? base : Y(Math.min(0, F.cum[k])), stroke: C.ink, 'stroke-width': c ? 1.5 : 2, 'stroke-dasharray': '3 5' }),
+    const pTxt = k => k === DONE ? t.now : ko ? md(k) : dateS(k), pFs = small ? 11 : 13, pW = k => tw(pTxt(k), pFs, 700) + (small ? 13 : 20), nh = small ? 19 : 25, ny = 5;
+    const pill = (k, dark) => g4b.append(sv('line', { x1: X(k), x2: X(k), y1: ny + nh, y2: dark ? base : Y(Math.min(0, F.cum[k])), stroke: C.ink, 'stroke-width': 2, 'stroke-dasharray': '3 5' }),
       sv('rect', { x: X(k) - pW(k) / 2, y: ny, width: pW(k), height: nh, rx: nh / 2, fill: dark ? C.ink : '#fff', stroke: C.ink, 'stroke-width': small ? 1.5 : 2.5 }), tx(X(k), ny + nh / 2 + pFs * .35, pTxt(k), { 'text-anchor': 'middle', 'font-size': pFs, 'font-weight': 700, fill: dark ? '#fff' : C.ink }));
     if (F.since > 0) pill(F.since, false);
     pill(DONE, true);
     const pad = small ? 5 : 11, span = (s, z) => Math.ceil((pxWidth(s, z) + pad) / cw);   // 숫자가 덮는 날 수
     // 달라진 날 바로 앞까지의 차이: 점 하나와 그 왼쪽의 숫자
-    if (F.since > 0) { const v = F.cum[F.since - 1], z = c ? 11 : small ? 13 : 22, s = gapK(r3(v)), n = Math.min(F.since, span(s, z)); g4b.append(sv('circle', { cx: X(F.since), cy: Y(v), r: small ? 3.5 : 5.5, fill: C.ink }), pxNum(X(F.since) - (small ? 6 : 10), Y(Math.max(...F.cum.slice(F.since - n, F.since))) - (small ? 5 : 9), z, s, Object.assign({ 'text-anchor': 'end' }, halo))); }
+    if (F.since > 0) { const v = F.cum[F.since - 1], z = small ? 13 : 22, s = gapK(r3(v)), n = Math.min(F.since, span(s, z)); g4b.append(sv('circle', { cx: X(F.since), cy: Y(v), r: small ? 3.5 : 5.5, fill: C.ink }), pxNum(X(F.since) - (small ? 6 : 10), Y(Math.max(...F.cum.slice(F.since - n, F.since))) - (small ? 5 : 9), z, s, Object.assign({ 'text-anchor': 'end' }, halo))); }
     // 그림에서 가장 큰 숫자: 오늘의 차이. 숫자 폭 안에서 가장 얕은 날에도 들어가는 가장 큰 크기로 덩어리 안에 적고, 어느 크기도 안 되면 그 아래에
-    { const s = gapK(r3(F.gap)), dep = z => { const x = F.cum.slice(-span(s, z)); return up ? Math.min(...x) : Math.max(...x); }, sizes = c ? [16, 14, 13] : small ? [20, 18, 16, 15] : [44, 40, 36, 32, 28, 24];
+    { const s = gapK(r3(F.gap)), dep = z => { const x = F.cum.slice(-span(s, z)); return up ? Math.min(...x) : Math.max(...x); }, sizes = small ? [20, 18, 16, 15] : [44, 40, 36, 32, 28, 24];
       const fits = sizes.find(z => Math.abs(Y(dep(z)) - y0) > z + (small ? 6 : 12)), z = fits || sizes[sizes.length - 1];
       const yn = fits ? (y0 + Y(dep(z))) / 2 + z / 2 : up ? Y(Math.max(...F.cum.slice(-span(s, z)))) - 10 : Y(Math.min(...F.cum.slice(-span(s, z)))) + z + 12;
       g4b.append(pxNum(X(DONE) - pad, yn, z, s, { 'text-anchor': 'end', fill: !up && fits ? '#fff' : C.ink })); }
     // 5 깃대: 가로대 = 목표(계획 선 높이), 깃발 = 지금 속도로 닿는 곳
-    const yl = Y(F.pace[LEFT - 1]), mt = Math.max(c ? 4 : 6, Math.min(y0, yl, Y(last[LEFT - 1])) - (small ? 34 : 74)), fh = small ? 21 : 38;
+    const yl = Y(F.pace[LEFT - 1]), mt = Math.max(6, Math.min(y0, yl, Y(last[LEFT - 1])) - (small ? 34 : 74)), fh = small ? 21 : 38;
     g5.append(sv('line', { x1: pole, x2: pole, y1: mt, y2: base, stroke: C.ink, 'stroke-width': small ? 5 : 9, 'stroke-linecap': 'round' }), sv('line', { x1: pole, x2: pole, y1: mt + 1, y2: base - 1, stroke: '#fff', 'stroke-width': small ? 2 : 4 }),
       sv('line', { x1: pole - (small ? 6 : 13), x2: pole + (small ? 6 : 13), y1: y0, y2: y0, stroke: C.ink, 'stroke-width': small ? 3.5 : 5, 'stroke-linecap': 'round' }));
     const flag = sv('g', { class: an ? 'a-fade' : null }), ft = yl - fh / 2, dark = !up;
     flag.append(sv('path', { d: `M${pole} ${f1(ft)} H${pole + fw} L${pole + fw - nt} ${f1(yl)} L${pole + fw} ${f1(ft + fh)} H${pole} Z`, fill: up ? C.green : C.red, stroke: C.ink, 'stroke-width': small ? 2 : 3, 'stroke-linejoin': 'round' }),
       pxNum(pole + (fw - nt) / 2 + 1, yl + lfs / 2, lfs, lt, { 'text-anchor': 'middle', fill: dark ? '#fff' : C.ink }));
-    if (!c) {
+    {
       const bx = pole + (small ? 9 : 20), fs = small ? 11 : 13.5;
       if (!small) {
         gl.forEach((s, i) => g5.append(tx(bx, y0 + (up ? -20 : 5) + i * 17 + (up ? 6 : 0), s, { 'font-size': fs, 'font-weight': i ? 300 : 600 })));
@@ -1339,261 +1152,6 @@
     $('#f4Sr').replaceChildren(srTable(t.sr, [t.srDay].concat(S.map(x => nm(x.o))), range(DONE).map(k => [dayName(k)].concat(S.map(x => pc(x.day[k]) + '%')))));
   }
 
-  /* ================= 03 만드는 법: 그림 1을 층별로 다시 그린다 ================= */
-  function drawBench() {
-    const F = facts(), plot = $('#wbPlot'), without = state.mode === 'without';
-    const W = Math.max(240, Math.round(plot.clientWidth)), Hh = Math.max(220, Math.round(plot.clientHeight));
-    plot._w = Math.round(plot.clientWidth); plot._h = Math.round(plot.clientHeight);
-    let svg;
-    if (!without) {
-      svg = courseSvg(F, W, Hh, { compact: true }).svg;
-      svg.setAttribute('aria-label', plain(L().verdict[F.v](F).join(' ')));
-    } else {
-      // 명세 없이: 기본 색 막대 둘(units · plan_units), Arial, 격자, 필드 이름 그대로. 목표도 남은 날도 없다
-      const font = { 'font-family': 'Arial, sans-serif' }, padL = 46, padR = 8, padT = 30, padB = 36, PW = W - padL - padR, PH = Hh - padT - padB;
-      const mx = Math.max(...F.dayA, ...F.dayP) / 1000, stepv = [1, 2, 5, 10, 20, 25, 50, 100].find(s => mx / s <= 5), top = Math.ceil(mx / stepv) * stepv, y = v => padT + (1 - v / top) * PH, gw = PW / N, bw = Math.max(2, gw * .38);
-      svg = sv('svg', { width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, role: 'img', 'aria-label': L().build.generic });
-      const g1 = sv('g', { class: 'layer', 'data-step': 1 }), g2 = sv('g', { class: 'layer', 'data-step': 2 }), g3 = sv('g', { class: 'layer', 'data-step': 3 });
-      for (let v = 0; v <= top + 1e-9; v += stepv) g1.append(sv('line', { x1: padL, x2: W - padR, y1: y(v), y2: y(v), stroke: v ? '#cfcfcf' : '#888' }), sv('text', { x: padL - 5, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: '#666', ...font, text: v ? v + ',000' : '0' }));
-      range(N).forEach(k => {
-        const x = padL + k * gw + (gw - bw * 2) / 2;
-        if (k < DONE) g2.append(sv('rect', { x, y: y(F.dayA[k] / 1000), width: bw, height: padT + PH - y(F.dayA[k] / 1000), fill: C.generic[0] }));
-        g3.append(sv('rect', { x: x + bw, y: y(F.dayP[k] / 1000), width: bw, height: padT + PH - y(F.dayP[k] / 1000), fill: C.generic[1] }));
-        if (k % 7 === 0) { const dd = dateOf(k); g1.append(sv('text', { x: x + bw, y: Hh - 20, 'text-anchor': 'middle', 'font-size': 10, fill: '#666', ...font, text: `2026-${dd.m}-${String(dd.d).padStart(2, '0')}` })); }
-      });
-      g1.append(sv('text', { x: padL + PW / 2, y: Hh - 4, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#666', ...font, text: 'date' }));
-      g2.append(sv('rect', { x: padL + 4, y: 6, width: 9, height: 9, fill: C.generic[0] }), sv('text', { x: padL + 17, y: 14.5, 'font-size': 10.5, fill: '#333', ...font, text: 'units' }));
-      g3.append(sv('rect', { x: padL + 58, y: 6, width: 9, height: 9, fill: C.generic[1] }), sv('text', { x: padL + 71, y: 14.5, 'font-size': 10.5, fill: '#333', ...font, text: 'plan_units' }));
-      svg.append(g1, g2, g3);
-    }
-    plot.replaceChildren(svg);
-    const win = $('#win');
-    if (win.classList.contains('building')) $$('.layer', svg).forEach(el => { if ($$(`.layer[data-step="${el.dataset.step}"].on`, win).some(o => !svg.contains(o))) el.classList.add('on'); });
-    else $$('.layer', svg).forEach(el => el.classList.add('on'));
-  }
-
-  const CODE_TABS = [['prompt', null], ['plan', 'plan.md'], ['js', 'figure-1.js']];
-  const VIEW_ARG = v => v === 'ALL' ? 'all' : PARAM[v];
-  function codeLines(kind) {
-    const ko = KO(), F = facts(), ttl = plain(L().verdict[F.v](F)[0]), q = s => JSON.stringify(s), kv = (k, v) => k.padEnd(16) + v;
-    const view = VIEW_ARG(F.v);
-    const c = ko ? {
-      head: '그림 1 · DASHBOARD.md를 읽은 에이전트가 그림', filter: '위의 결론 단추',
-      s1: '1 · 틀: 하늘, 땅 띠, 띠 위의 날짜', s2: '2 · 땅: 윗면이 계획, 한 칸은 하루 1만 장', s3: '3 · 앞서면 언덕, 모자라면 구덩이',
-      s4: '4 · 남은 날: 지금 속도의 땅과 미션을 해결하면 늘어나는 계단', s5: '5 · 같은 눈금의 깃대와 착지 깃발, 결과를 말하는 제목'
-    } : {
-      head: 'Figure 1 · drawn by an agent from DASHBOARD.md', filter: 'the conclusion buttons above',
-      s1: '1 · frame: sky, a ground band, dates on the band', s2: '2 · the ground: its surface is the plan, in day × 10K blocks', s3: '3 · a hill when ahead, a pit when behind',
-      s4: '4 · days left: this pace, and the steps each mission adds', s5: '5 · pole and landing flag on the same scale, the result as title'
-    };
-    const J = {
-      prompt: ko ? [[0, 'DASHBOARD.md를 읽고 그대로 따라 줘.'], [0, '2026년 홀리데이 시즌 보고 대시보드를 만들어 줘. 12월 17일 기준이고, 남은 7일 동안 무엇을 해야 하는지가 보여야 해.'], [0, ''],
-        [0, '먼저 데이터에서 결론을 찾아 줘: 계획과 견준 판정 한 줄, 그리고 계획에서 크게 벗어난 조각을 세 개까지(언제부터인지 날짜와 함께).'], [0, ''],
-        [0, '첫 화면: 판정 두 문장, 결론 단추, 그림 1 계획과의 누적 차이를 코스로(땅의 윗면이 계획이고 모자란 만큼 파임, 땅은 한 칸이 하루 1만 장인 눈금, 남은 날은 미션을 해결하면 늘어나는 양만큼 목표 깃대까지 올라가는 계단, 깃발이 지금 속도로 닿을 곳), 그 옆에 다음 미션(할 일, 해결 조건, 늘어나는 양, 담당 · 메모 · 알림).'], [0, ''],
-        [0, '01 타이틀: 그림 2 게임 케이스를 눕혀 쌓은 막대(길이가 판매, 빨간 끝이 계획에 모자란 만큼, 옆에 권역별 계획 대비).'], [0, '02 어디서, 언제부터: 그림 3 한 칸이 판매 5,000장인 타일 지도, 그림 4 결론마다 날짜별 계획 대비.'], [0, ''],
-        [0, '결론 단추를 누르면 판정, 그림, 미션이 모두 그 결론으로 바뀌게 해 줘. 그림 1의 데이터는 course.csv야.']]
-        : [[0, 'Read DASHBOARD.md and follow it exactly.'], [0, 'Build our holiday season report for 2026, as of December 17. It should show what to do in the 7 days left.'], [0, ''],
-        [0, 'First find the conclusions in the data: a one-line verdict against plan, and up to three slices that moved away from plan, each with the date it began.'], [0, ''],
-        [0, 'First screen: the verdict in two sentences, the conclusion buttons, Figure 1 the running gap to plan as a course (the surface of the ground is the plan and it is cut away where we are behind, one block is a day and 10K units, in the days left each mission is a step back up to the goal pole, the flag is where the season lands at this pace), and the next mission beside it (to-do, when it is complete, what it adds, owner, note and alert).'], [0, ''],
-        [0, '01 Titles: Figure 2 the titles as a stack of game-case spines (length is units, the red end is what is short of plan, % of plan by region beside it).'], [0, '02 Where and when: Figure 3 a tile map where one tile is 5K units, Figure 4 each conclusion day by day.'], [0, ''],
-        [0, 'Pressing a conclusion button changes the verdict, the figures and the mission together. Figure 1 reads course.csv.']],
-      plan: ko ? [[0, '# plan.md · DASHBOARD.md의 “결론부터 찾기”로 세운 계획'], [0, ''], [0, '# 결론 · 계획과 비교, 12월 17일 기준'], [0, kv('판정', '전체 판매와 오늘까지 계획의 차이')], [0, kv('결론 셋', '랜턴 밸리(11.27부터) · 휴스턴과 내슈빌(12.8부터) · 스노볼 리그')], [0, ''],
-        [0, '# 첫 화면 · 하늘 #58b9f6 위의 코스 한 판'], [0, kv('판정', '두 문장, 조건만 노랑 #fbd000 판')], [0, kv('결론 단추', '알약 넷, 고른 칸은 잉크 채움, 차이는 색 칩')],
-        [0, kv('그림 1', '코스: 땅 #e2984a의 윗면 = 계획, 누적 차이만큼 파임')], [0, kv('', '흰 계단 = 미션을 해결하면 늘어나는 양, 깃발 = 지금 속도로 닿을 곳')], [0, kv('미션', '할 일 하나, 해결 조건, 늘어나는 양, 담당 · 메모 · 알림')], [0, ''],
-        [0, '# 01 · 어느 타이틀이 계획에서 벗어났나'], [0, kv('그림 2', '눕힌 게임 케이스: 등의 길이 = 판매, 먼저 볼 것이 맨 위')], [0, kv('', '모자람 #e52521, 넘음 #43b047, 칸은 10% 넘을 때만')], [0, ''],
-        [0, '# 02 · 어디서, 언제부터'], [0, kv('그림 3', '타일 지도: 한 칸 = 판매 5,000장, 빨간 칸 = 모자람')], [0, kv('그림 4', '결론마다 한 줄: 날짜별 계획 대비, 달라진 날에서 나눔')]]
-        : [[0, '# plan.md · drawn up with “find the conclusion first” in DASHBOARD.md'], [0, ''], [0, '# Conclusions · against plan, as of Dec 17'], [0, kv('Verdict', 'units to date against plan to date')], [0, kv('Three slices', 'Lantern Valley (since Nov 27), Houston & Nashville (since Dec 8), Snowball League')], [0, ''],
-        [0, '# First screen · one course on sky #58b9f6'], [0, kv('Verdict', 'two sentences, conditions on a yellow #fbd000 plate')], [0, kv('Buttons', 'four pills, the chosen one filled ink, the gap on a chip')],
-        [0, kv('Figure 1', 'course: surface of ground #e2984a = plan, cut by the gap')], [0, kv('', 'white steps = what missions add, flag = this pace')], [0, kv('Mission', 'one to-do, when it is complete, what it adds, owner, note, alert')], [0, ''],
-        [0, '# 01 · Which title moved away from plan'], [0, kv('Figure 2', 'game-case spines: length = units, the to-do case on top')], [0, kv('', 'short #e52521, over #43b047, cells only beyond 10%')], [0, ''],
-        [0, '# 02 · Where, and since when'], [0, kv('Figure 3', 'tile map: 1 tile = 5K units, red tile = missing')], [0, kv('Figure 4', 'one row a conclusion: % of daily plan, split where it broke')]],
-      js: [
-        [0, `// ${c.head}`], [0, 'import { tokens, plot, load } from "./dashboard.js";'],
-        [0, `const view = ${q(view)};${' '.repeat(Math.max(1, 19 - view.length))}// ${c.filter}`], [0, 'const days = await load("course.csv", { view });'], [0, ''],
-        [1, `// ${c.s1}`], [1, 'const fig = plot("#figure-1", {'], [1, '  surface: tokens.colors.sky,            // #58b9f6'], [1, '  ground: tokens.colors.ground,          // #e2984a'], [1, '  x: "date", unit: "units" });'], [1, ''],
-        [2, `// ${F.v === 'LV' ? c.s2.replace('10K', '20K').replace('1만', '2만') : c.s2}`], [2, 'fig.ground(days, { y: "gap_to_date", plan: 0,'], [2, `  block: ${F.v === 'LV' ? 20000 : 10000}, stroke: tokens.colors.ink });`], [2, ''],
-        [3, `// ${c.s3}`], [3, 'fig.gap(days, { y: "gap_to_date",'], [3, '  over: tokens.data.over,                // #43b047'], [3, '  short: tokens.data.short });           // #e52521'], [3, ''],
-        [4, `// ${c.s4}`], [4, 'const pace = fig.pace(days, { last: 7 });'], [4, `fig.steps(pace, { missions: [${F.steps.map(s => s.n).join(', ')}] });`], ...(F.since > 0 ? [[4, 'fig.marker("2026-12-08");']] : []), [4, 'fig.marker("now", { after: "2026-12-17" });'], [4, ''],
-        [5, `// ${c.s5}`], [5, `fig.pole({ goal: 0, lands: ${Math.round(F.pace[LEFT - 1] / 1000) * 1000} });`], [5, `fig.title(${q(ttl)});`]
-      ]
-    };
-    return J[kind];
-  }
-  const KW = { js: 'import|from|const|let|await|async|return|new|true|false' };
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const hexify = s => s.replace(/#[0-9a-fA-F]{6}\b/g, m => `<span class="tk-hex" style="--sw:${m}">${m}</span>`);
-  function commentAt(text, kind) {
-    let qq = null;
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i];
-      if (qq) { if (ch === '\\') { i++; continue; } if (ch === qq) qq = null; continue; }
-      if (ch === '"' || ch === "'" || ch === '`') { qq = ch; continue; }
-      if (kind === 'js' && ch === '/' && text[i + 1] === '/') return i;
-      if (kind === 'plan' && ch === '#' && (text[i + 1] === ' ' || i === text.length - 1)) return i;
-    }
-    return -1;
-  }
-  function highlight(text, kind) {
-    if (kind === 'prompt') return esc(text).replace(/"([^"]*)"/g, '<span class="tk-s">"$1"</span>');
-    if (kind === 'plan') { const m = /^([^#\s].*?|)\s{2,}(\S.*)$/.exec(text); if (m && !/^#/.test(text)) return `<span class="kv">${esc(m[1])}</span>${hexify(esc(m[2]))}`; return /^#/.test(text) ? `<span class="tk-c">${hexify(esc(text))}</span>` : esc(text); }
-    return highlightCode(text, kind);
-  }
-  function highlightCode(text, kind) {
-    const ci = commentAt(text, kind), code = ci < 0 ? text : text.slice(0, ci), comment = ci < 0 ? '' : text.slice(ci), kw = KW[kind];
-    const re = new RegExp('("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|`(?:[^`\\\\]|\\\\.)*`)|(#[0-9a-fA-F]{6}\\b)|(\\b\\d+(?:[._]\\d+)?\\b)' + (kw ? `|\\b(${kw})\\b` : '|(?!x)x()') + '|([A-Za-z_][\\w.]*)(?=\\s*\\()|(\\b[A-Za-z_]\\w*)(?=\\s*:)', 'g');
-    let out = '', last = 0, m;
-    while ((m = re.exec(code))) {
-      out += esc(code.slice(last, m.index));
-      const [all, str, hex, nn, k, fn, prop] = m;
-      if (str) out += `<span class="tk-s">${hexify(esc(str))}</span>`;
-      else if (hex) out += hexify(hex);
-      else if (nn) out += `<span class="tk-n">${nn}</span>`;
-      else if (k) out += `<span class="tk-k">${k}</span>`;
-      else if (fn) out += `<span class="tk-f">${esc(fn)}</span>`;
-      else if (prop) out += `<span class="tk-p">${esc(prop)}</span>`;
-      else out += esc(all);
-      last = m.index + all.length;
-    }
-    out += esc(code.slice(last));
-    if (comment) out += `<span class="tk-c">${hexify(esc(comment))}</span>`;
-    return out;
-  }
-  function renderBuildStatic() {
-    const t = L();
-    $('#steps').replaceChildren(...t.build.steps.map(([b, p], i) => h('li', null, h('span', { class: 'bn', 'aria-hidden': 'true', text: i + 1 }), h('b', { text: b }), h('p', { text: p }))));
-    const item = (name, href, opt = {}) => {
-      const inner = [h('div', null, h('b', { text: name }), t.build.files[name] ? h('span', { text: t.build.files[name] }) : null)];
-      const el = href ? h('a', { href, target: '_blank', rel: 'noopener' }, inner) : h('div', { class: 'fi' }, inner);
-      return h('li', { class: opt.cls || null }, el);
-    };
-    $('#tree').replaceChildren(
-      item('your-project/', null),
-      item('DASHBOARD.md', 'DASHBOARD.html', { cls: 'in' }),
-      item('.claude/skills/', null, { cls: 'in' }), item('dashboard-style/', null, { cls: 'in2' }),
-      item('SKILL.md', 'skill/SKILL.html', { cls: 'in3' }), item('tokens.css', 'tokens.css', { cls: 'in3' }),
-      item('prompt.md', 'prompt.html', { cls: 'in3' }));
-    $('#modeSeg').replaceChildren(...t.build.modes.map((x, i) => {
-      const k = i ? 'with' : 'without';
-      const b = h('button', { type: 'button', role: 'tab', 'aria-selected': state.mode === k ? 'true' : 'false', tabindex: state.mode === k ? 0 : -1, text: x });
-      b.addEventListener('click', () => setMode(k));
-      return b;
-    }));
-    $('#modeSeg').setAttribute('aria-label', KO() ? '비교' : 'Compare');
-    $('#ctabs').setAttribute('aria-label', KO() ? '코드' : 'Code'); $('#code').setAttribute('aria-label', KO() ? '코드' : 'Code');
-  }
-  const BENCH = { built: true, playing: false, token: 0 };
-  function setMode(k) { if (state.mode === k) return; if (BENCH.playing) finishBench(); state.mode = k; renderBuildStatic(); renderBench(); }
-  function setCode(k) { if (state.code === k) return; if (BENCH.playing) finishBench(); state.code = k; renderCodeTabs(); renderCode(); }
-  function renderCodeTabs() {
-    $('#ctabs').replaceChildren(...CODE_TABS.map(([k, label]) => {
-      const b = h('button', { type: 'button', class: 'ctab', role: 'tab', 'aria-selected': state.code === k ? 'true' : 'false', tabindex: state.code === k ? 0 : -1, text: label || (KO() ? '프롬프트' : 'Prompt') });
-      b.addEventListener('click', () => setCode(k));
-      return b;
-    }));
-  }
-  function renderCode() {
-    const lines = codeLines(state.code), pre = $('#code');
-    pre.classList.toggle('wrap', state.code === 'prompt');
-    pre.replaceChildren(...lines.map(([step, text]) => {
-      const ln = h('span', { class: 'ln' + (BENCH.built ? ' shown' : ''), 'data-step': step, html: highlight(text, state.code) || ' ' });
-      if (step) { ln.addEventListener('mouseenter', () => focusStep(step)); ln.addEventListener('mouseleave', () => focusStep(0)); }
-      return ln;
-    }));
-    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), BENCH.built ? L().build.built : L().build.drawing);
-    $('#cstatR').textContent = L().build.lines(lines.length);
-  }
-  function focusStep(step) {
-    const win = $('#win'), on = step > 0 && BENCH.built && state.mode === 'with';
-    $$('.code .ln', win).forEach(ln => ln.classList.toggle('hl', step > 0 && Number(ln.dataset.step) === step));
-    win.classList.toggle('focus-step', on);
-    $$('.layer', win).forEach(el => el.classList.toggle('focus', Number(el.dataset.step) === step));
-  }
-  function renderBench() {
-    const t = L(), without = state.mode === 'without', F = facts();
-    $('#wbScope').textContent = `view = ${VIEW_ARG(F.v)}`;
-    if (without) $('#wbTitle').textContent = t.build.generic; else setRich($('#wbTitle'), t.verdict[F.v](F)[0]);
-    $('#wbSub').textContent = without ? t.build.genericSub : t.f1.n.replace(/^.*· /, '') + ' · course.csv';
-    $('#wbNote').textContent = without ? t.build.generated : t.build.wbNote;
-    const ok = $('#checksOk'); ok.textContent = without ? t.build.checksBad : t.build.checksOk; ok.classList.toggle('bad', without);
-    const ic = () => sv('svg', { viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' },
-      sv('circle', { cx: 7, cy: 7, r: 6.2, 'stroke-width': 1.2 }), sv('path', { d: without ? 'M4.8 4.8l4.4 4.4M9.2 4.8l-4.4 4.4' : 'M4.3 7.2 6.2 9l3.5-3.8' }));
-    $('#checks').replaceChildren(...t.build.checks().map(([step, txt]) => h('li', { class: 'layer' + (without ? ' no' : '') + (BENCH.built ? ' on' : ''), 'data-step': step }, ic(),
-      h('span', null, txt.split(/(#[0-9a-f]{6})/).map(part => /^#[0-9a-f]{6}$/.test(part) ? h('code', { class: 'tk-hex', style: { '--sw': part }, text: part }) : part)))));
-    $('#win').classList.toggle('without', without);
-    renderCodeTabs(); renderCode();
-    drawBench();
-    if (BENCH.built) $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
-    if (BENCH.playing) playBench();
-  }
-  function flashScope() {
-    const lines = $$('.code .ln').filter(ln => ln.dataset.step === '0' && /const view/.test(ln.textContent));
-    lines.forEach(ln => ln.classList.add('hl'));
-    setTimeout(() => lines.forEach(ln => ln.classList.remove('hl')), 1400);
-  }
-  const sleep = ms => new Promise(res => setTimeout(res, ms));
-  async function playBench() {
-    const win = $('#win'), pre = $('#code'), token = ++BENCH.token;
-    if (REDUCE) { finishBench(); return; }
-    if (state.mode !== 'with') { state.mode = 'with'; renderBuildStatic(); }
-    BENCH.built = false; BENCH.playing = false;
-    win.classList.add('building');
-    renderBench();
-    BENCH.playing = true;
-    pre.scrollTop = 0;
-    $$('.layer', win).forEach(el => el.classList.remove('on'));
-    const lines = $$('.code .ln', win);
-    let prevStep = 0;
-    for (const ln of lines) {
-      if (token !== BENCH.token) return;
-      const step = Number(ln.dataset.step);
-      if (step !== prevStep && prevStep > 0) { revealStep(prevStep); await sleep(380); if (token !== BENCH.token) return; }
-      prevStep = step;
-      lines.forEach(x => x.classList.remove('caret'));
-      ln.classList.add('shown', 'caret');
-      const bottom = ln.offsetTop + ln.offsetHeight + 12;
-      if (bottom > pre.scrollTop + pre.clientHeight) pre.scrollTop = bottom - pre.clientHeight;
-      await sleep(ln.textContent.trim() ? 55 : 20);
-    }
-    if (token !== BENCH.token) return;
-    revealStep(prevStep);
-    await sleep(500);
-    if (token !== BENCH.token) return;
-    lines.forEach(x => x.classList.remove('caret'));
-    BENCH.built = true; BENCH.playing = false;
-    win.classList.remove('building');
-    $$('.layer', win).forEach(el => el.classList.add('on'));
-    $('#cstatL').replaceChildren(h('span', { class: 'dot' }), L().build.built);
-  }
-  function finishBench() {
-    BENCH.token++; BENCH.playing = false; BENCH.built = true;
-    $('#win').classList.remove('building');
-    renderCode();
-    $$('.layer', $('#win')).forEach(el => el.classList.add('on'));
-  }
-  function revealStep(step) { $$(`.layer[data-step="${step}"]`, $('#win')).forEach(el => el.classList.add('on')); }
-  $('#btnRun').addEventListener('click', () => playBench());
-  async function copyText(txt) {
-    try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = h('textarea', { class: 'sr-only', text: txt }); document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
-  }
-  let toastTimer = null;
-  function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
-  const ICONS = {
-    copy: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>',
-    play: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>'
-  };
-  $$('[data-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', ICONS[b.dataset.icon]));
-  $$('.btnCmd').forEach(b => b.addEventListener('click', async () => { await copyText(b.previousElementSibling.textContent); toast(L().build.cmdCopied); }));
-  const cmdFade = () => $$('.cmd code').forEach(c => {
-    const ov = c.scrollWidth > c.clientWidth + 1;
-    c.classList.toggle('more-r', ov && c.scrollLeft + c.clientWidth < c.scrollWidth - 2);
-    if (ov) c.setAttribute('tabindex', '0'); else c.removeAttribute('tabindex');
-  });
-  $$('.cmd code').forEach(c => c.addEventListener('scroll', cmdFade, { passive: true }));
-  addEventListener('resize', cmdFade);
-  if (document.fonts) document.fonts.ready.then(cmdFade);
-  cmdFade();
-  $('#btnCopyCode').addEventListener('click', async () => { await copyText(codeLines(state.code).map(l => l[1]).join('\n').replace(/\u2060/g, '')); toast(L().build.copied); });
-
   /* ================= 결론 단추: 조건(권역 이름) 대신 찾은 결론을 올린다. 이름과 계획과의 차이만 적고, 누르면 판정 · 그림 · 미션이 모두 그 결론으로 바뀐다 ================= */
   const segEl = $('#viewSeg');
   for (const v of VIEWS) {
@@ -1607,8 +1165,6 @@
     e.preventDefault(); go(keysList[(next + keysList.length) % keysList.length]);
   });
   arrowNav(segEl, VIEWS, () => state.view, k => { select(k); $('#tab-' + k).focus(); });
-  arrowNav($('#ctabs'), CODE_TABS.map(x => x[0]), () => state.code, k => { setCode(k); $$('.ctab')[CODE_TABS.findIndex(x => x[0] === k)].focus(); });
-  arrowNav($('#modeSeg'), ['without', 'with'], () => state.mode, k => { setMode(k); $$('#modeSeg button')[k === 'with' ? 1 : 0].focus(); });
   function syncTabs() {
     for (const b of $$('button', segEl)) {
       const v = b.dataset.k, on = v === state.view;
@@ -1630,17 +1186,13 @@
     segEl.setAttribute('aria-label', t.viewLabel);
     for (const b of $$('#langSeg button')) b.setAttribute('aria-pressed', b.dataset.lang === state.lang ? 'true' : 'false');
     $('#langSeg').setAttribute('aria-label', KO() ? '언어' : 'Language');
-    $('#ctaLink').href = BLOG[state.lang] + 'contact-us/';
-    const cc = $('#btnCopyCode'); cc.setAttribute('aria-label', KO() ? '코드 복사' : 'Copy code'); cc.title = cc.getAttribute('aria-label');
-    $$('.btnCmd').forEach(cm => { cm.setAttribute('aria-label', KO() ? '설치 명령 복사' : 'Copy install command'); cm.title = cm.getAttribute('aria-label'); });
-    $('.foot .ser').href = 'https://styles.vizney.com/?lang=' + state.lang;
     const back = $('#backLink');
-    back.textContent = FROM_BLOG ? t.back.post : t.back.catalog;
-    back.href = FROM_BLOG ? BLOG[state.lang] + 'style-' + SLUG + '/' : 'https://styles.vizney.com/?lang=' + state.lang;
-    syncTabs(); renderBuildStatic();
+    back.textContent = FROM_BLOG ? t.back.post : t.back.gallery;
+    back.href = BLOG[state.lang] + (FROM_BLOG ? 'style-' + SLUG + '/' : 'gallery/');
+    syncTabs();
   }
   function renderAll(animate) {
-    renderHead(); renderF1(animate); renderMissions(); renderF2(animate); renderF3(animate); renderF4(animate); renderBench();
+    renderHead(); renderF1(animate); renderMissions(); renderF2(animate); renderF3(animate); renderF4(animate);
   }
   function keepInUrl() {
     try {
@@ -1654,19 +1206,14 @@
     if (v === state.view) return;
     state.view = v;
     syncTabs(); renderAll(true); keepInUrl();
-    if (BENCH.built) flashScope();
   }
   for (const b of $$('#langSeg button')) b.addEventListener('click', () => { if (b.dataset.lang === state.lang) return; state.lang = b.dataset.lang; applyLang(); renderAll(false); keepInUrl(); });
 
   applyLang();
   renderAll(true);
-  if (!REDUCE && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); playBench(); } }, { threshold: .35 });
-    io.observe($('#win'));
-  }
   // 처음 1.2초 안에 다시 그리면(서체가 늦게 오거나 칸 크기가 자리 잡을 때) 움직임을 다시 보인다. 그 뒤로는 바로 그린다
   const T0 = performance.now(), early = () => performance.now() - T0 < 1200;
-  const redraws = [['#f1Plot', () => renderF1(early())], ['#f2List', fitF2], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())], ['#wbPlot', drawBench]];
+  const redraws = [['#f1Plot', () => renderF1(early())], ['#f2List', fitF2], ['#f3Plot', () => renderF3(early())], ['#f4Plot', () => renderF4(early())]];
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(entries => {
       for (const en of entries) {
