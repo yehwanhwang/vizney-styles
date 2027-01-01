@@ -6,7 +6,7 @@ number: 11
 tagline: Civic, Flow, Bright
 tagline_ko: 시정, 흐름, 산뜻함
 source: https://www.seoul.go.kr/seoul/brand.do, https://www.seoul.go.kr/seoul/color.do, https://www.seoul.go.kr/, https://english.seoul.go.kr/
-sample: https://styles.vizney.com/seoul/
+sample: https://git.vizney.com/gallery/seoul/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -53,17 +53,17 @@ A dashboard design spec read from the way the city of Seoul presents itself in p
 ```
 npx @vizney/styles@latest add seoul
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- seoul
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- seoul
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `seoul.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/seoul/?lang=en (Korean `?lang=ko`; one policy `&policy=transit`, `&policy=walk` or `&policy=care`)
+- Live sample: https://git.vizney.com/gallery/seoul/?lang=en (Korean `?lang=ko`; one policy `&policy=transit`, `&policy=walk` or `&policy=care`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/seoul/DASHBOARD.md
 - Package: [seoul-dashboard-style.zip](seoul-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [seoul.tps](seoul.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [flow.csv](flow.csv) (the data behind the sample's Figure 1)
 - Blog post: [English](https://www.vizney.com/style-seoul/) · [한국어](https://kr.vizney.com/style-seoul/)
-- Catalog: VIZNEY STYLES · 11 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 11 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official design of the Seoul Metropolitan Government, and not affiliated with or endorsed by it. A reference style read from what can be seen on its public website (seoul.go.kr) and public materials such as brochures; it includes no logos, typefaces, photos or data. Trademarks belong to their owners. The sample's city, Vizney City, its policies, areas and all its numbers are fictional.
 

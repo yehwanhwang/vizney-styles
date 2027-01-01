@@ -6,7 +6,7 @@ number: 7
 tagline: Racing, Telemetry, Precise
 tagline_ko: 레이싱, 텔레메트리, 정밀함
 source: https://www.formula1.com/en/results/2026/races
-sample: https://styles.vizney.com/f1/
+sample: https://git.vizney.com/gallery/f1/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -54,17 +54,17 @@ A dashboard design spec read from the way motor racing shows its numbers on tele
 ```
 npx @vizney/styles@latest add f1
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- f1
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- f1
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `f1.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/f1/?lang=en (Korean `?lang=ko`; one round `&round=16`)
+- Live sample: https://git.vizney.com/gallery/f1/?lang=en (Korean `?lang=ko`; one round `&round=16`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/f1/DASHBOARD.md
 - Package: [f1-dashboard-style.zip](f1-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [f1.tps](f1.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [stints.csv](stints.csv) (the data behind the sample's Figure 2)
 - Blog post: [English](https://www.vizney.com/style-f1/) · [한국어](https://kr.vizney.com/style-f1/)
-- Catalog: VIZNEY STYLES · 07 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 07 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Formula 1 design, and not affiliated with or endorsed by Formula 1. A reference style read from the publicly visible design of formula1.com and public touchpoints such as race broadcasts and timing documents; it carries no logo, typeface, photo or data of theirs. This website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. The sample's team, Vizney Racing, its series, circuits and drivers, and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -310,7 +310,7 @@ The dials are one SVG each (two arcs and three lines on a 150 × 118 viewBox); t
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add f1`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- f1`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (keep the data and the questions, change the look) and **Review** (check a screen against the checklist below). Other agents can be given this prompt:
+Install the style (`npx @vizney/styles@latest add f1`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- f1`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (keep the data and the questions, change the look) and **Review** (check a screen against the checklist below). Other agents can be given this prompt:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our race debrief as one self-contained HTML file with fictional data,

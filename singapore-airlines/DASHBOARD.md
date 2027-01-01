@@ -6,7 +6,7 @@ number: 5
 tagline: Premium, Boarding Pass, Courteous
 tagline_ko: 프리미엄, 탑승권, 단아함
 source: https://www.singaporeair.com
-sample: https://styles.vizney.com/singapore-airlines/
+sample: https://git.vizney.com/gallery/singapore-airlines/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -65,16 +65,16 @@ A dashboard design spec read from the public design of singaporeair.com, its mon
 ```
 npx @vizney/styles@latest add singapore-airlines
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- singapore-airlines
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- singapore-airlines
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `singapore-airlines.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/singapore-airlines/?lang=en (Korean `?lang=ko`; one route region `&region=europe`)
+- Live sample: https://git.vizney.com/gallery/singapore-airlines/?lang=en (Korean `?lang=ko`; one route region `&region=europe`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/singapore-airlines/DASHBOARD.md
 - Package: [singapore-airlines-dashboard-style.zip](singapore-airlines-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [singapore-airlines.tps](singapore-airlines.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [monthly.csv](monthly.csv) (the data behind the load factor by month)
-- Catalog: VIZNEY STYLES · 05 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 05 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Singapore Airlines design, and not affiliated with or endorsed by Singapore Airlines. A reference style read from the publicly visible design of singaporeair.com and its public touchpoints such as the annual report, monthly operating statistics, seat maps and the app's boarding pass; it carries no logo, typeface, photo or data of theirs. The sample's company, Vizney Air, and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -336,7 +336,7 @@ The route map needs a base map: Natural Earth 1:110m land (public domain), proje
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add singapore-airlines`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- singapore-airlines`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build**, **Restyle** and **Review**. For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
+Install the style (`npx @vizney/styles@latest add singapore-airlines`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- singapore-airlines`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build**, **Restyle** and **Review**. For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our monthly operating statistics as one self-contained HTML file with

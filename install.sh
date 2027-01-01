@@ -1,7 +1,7 @@
 #!/bin/sh
 # Vizney Styles — put a dashboard style in the current project folder.
 #
-#   curl -fsSL https://styles.vizney.com/install.sh | sh -s -- anthropic
+#   curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- anthropic
 #
 # Writes DASHBOARD.md (the spec) to the project root and the dashboard-style skill to
 # .claude/skills/dashboard-style/ (SKILL.md with tokens.css, tokens.json, <style>.tps,
@@ -14,8 +14,8 @@ base="${VIZNEY_STYLES_BASE:-https://raw.githubusercontent.com/yehwanhwang/vizney
 skill=".claude/skills/dashboard-style"
 
 if [ -z "$style" ]; then
-  echo "Usage: curl -fsSL https://styles.vizney.com/install.sh | sh -s -- <style>   (for example: anthropic)" >&2
-  echo "Styles: https://styles.vizney.com" >&2
+  echo "Usage: curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- <style>   (for example: anthropic)" >&2
+  echo "Styles: https://www.vizney.com/gallery/" >&2
   exit 1
 fi
 case "$style" in
@@ -25,14 +25,14 @@ command -v curl >/dev/null 2>&1 || { echo "curl is required." >&2; exit 1; }
 
 if [ "${FORCE:-0}" != 1 ] && { [ -e DASHBOARD.md ] || [ -e "$skill/SKILL.md" ]; }; then
   echo "DASHBOARD.md or $skill already exists here. Re-run with FORCE=1 to replace them:" >&2
-  echo "  curl -fsSL https://styles.vizney.com/install.sh | FORCE=1 sh -s -- $style" >&2
+  echo "  curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | FORCE=1 sh -s -- $style" >&2
   exit 1
 fi
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT INT TERM
 fetch() {
-  curl -fsSL "$base/$style/$1" -o "$tmp/$2" || { echo "Could not download $style/$1. Is \"$style\" a style on https://styles.vizney.com ?" >&2; exit 1; }
+  curl -fsSL "$base/$style/$1" -o "$tmp/$2" || { echo "Could not download $style/$1. Is \"$style\" a style on https://www.vizney.com/gallery/ ?" >&2; exit 1; }
 }
 
 fetch DASHBOARD.md DASHBOARD.md

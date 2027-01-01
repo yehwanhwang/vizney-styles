@@ -6,7 +6,7 @@ Install the style in your project first:
 npx @vizney/styles@latest add singapore-airlines
 ```
 
-or run `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- singapore-airlines`, or unzip `singapore-airlines-dashboard-style.zip` in the project root. Agents that read skills then load `dashboard-style` by themselves; prompts 1–4 are the same three modes (build, restyle, review) written out, so they also work for agents without skills. Then use one of these. They are written for coding agents such as Claude Code, Cursor and Codex, and for BI agents that read the same folder; the Tableau and Power BI notes are for people. Prompt 5 reproduces the load factor by month from the live sample's build section, using `monthly.csv`, which makes a quick test of an agent or a tool.
+or run `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- singapore-airlines`, or unzip `singapore-airlines-dashboard-style.zip` in the project root. Agents that read skills then load `dashboard-style` by themselves; prompts 1–4 are the same three modes (build, restyle, review) written out, so they also work for agents without skills. Then use one of these. They are written for coding agents such as Claude Code, Cursor and Codex, and for BI agents that read the same folder; the Tableau and Power BI notes are for people. Prompt 5 reproduces the load factor by month from the live sample's build section, using `monthly.csv`, which makes a quick test of an agent or a tool.
 
 ## 1. A new dashboard (English)
 

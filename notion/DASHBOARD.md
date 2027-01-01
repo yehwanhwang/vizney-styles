@@ -6,7 +6,7 @@ number: 2
 tagline: Monochrome, Blocks, Tidy
 tagline_ko: 모노톤, 블록, 단정함
 source: https://www.notion.com, https://notion.site
-sample: https://styles.vizney.com/notion/
+sample: https://git.vizney.com/gallery/notion/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -57,16 +57,16 @@ A dashboard design spec read from the public design of notion.com and public Not
 ```
 npx @vizney/styles@latest add notion
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- notion
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- notion
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `notion.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/notion/?lang=en (Korean `?lang=ko`; one region `&region=texas`)
+- Live sample: https://git.vizney.com/gallery/notion/?lang=en (Korean `?lang=ko`; one region `&region=texas`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/notion/DASHBOARD.md
 - Package: [notion-dashboard-style.zip](notion-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [notion.tps](notion.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [sales.csv](sales.csv) (the data behind the sample's Figure 1)
-- Catalog: VIZNEY STYLES · 02 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 02 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Notion design, and not affiliated with or endorsed by Notion. A reference style read from the publicly visible design of notion.com and public Notion pages; it carries no logo, typeface or data of theirs. The sample's company, Vizney Coffee, and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -346,7 +346,7 @@ Each step keeps what the wider steps changed.
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add notion`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- notion`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
+Install the style (`npx @vizney/styles@latest add notion`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- notion`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our monthly store operations dashboard as one self-contained HTML file

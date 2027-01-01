@@ -12,7 +12,7 @@ const fs = require('fs');
 const path = require('path');
 
 const BASE = (process.env.VIZNEY_STYLES_BASE || 'https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main').replace(/\/$/, '');
-const SITE = 'https://styles.vizney.com';
+const SITE = 'https://www.vizney.com/gallery/';
 const SKILL_DIR = path.join('.claude', 'skills', 'dashboard-style');
 const VERSION = require('../package.json').version;
 
@@ -89,7 +89,7 @@ Next
   Ask your agent: "Build our monthly operations dashboard to DASHBOARD.md."
   Tableau: paste the palettes in ${path.join(SKILL_DIR, style + '.tps')} into My Tableau Repository/Preferences.tps.
   Power BI: View > Themes > Browse for themes > ${path.join(SKILL_DIR, 'powerbi-theme.json')}.
-  Live sample: ${SITE}/${style}/
+  Live sample: https://git.vizney.com/gallery/${style}/
 `);
 }
 

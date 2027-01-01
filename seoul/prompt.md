@@ -6,7 +6,7 @@ Install the style in your project first:
 npx @vizney/styles@latest add seoul
 ```
 
-or run `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- seoul`, or unzip `seoul-dashboard-style.zip` in the project root. Agents that read skills then load `dashboard-style` by themselves; prompts 1–4 are the same three modes (build, restyle, review) written out for agents that do not. Replace the parts in `<angle brackets>`.
+or run `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- seoul`, or unzip `seoul-dashboard-style.zip` in the project root. Agents that read skills then load `dashboard-style` by themselves; prompts 1–4 are the same three modes (build, restyle, review) written out for agents that do not. Replace the parts in `<angle brackets>`.
 
 ## 1. A new dashboard (English)
 

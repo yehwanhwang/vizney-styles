@@ -6,7 +6,7 @@ number: 12
 tagline: Coffeehouse, Stars, Warm
 tagline_ko: 커피하우스, 별, 따뜻함
 source: https://www.starbucks.com/rewards, https://www.starbucks.com/menu, https://www.starbucks.co.kr/
-sample: https://styles.vizney.com/starbucks/
+sample: https://git.vizney.com/gallery/starbucks/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -53,17 +53,17 @@ A dashboard design spec read from the way Starbucks shows its rewards program to
 ```
 npx @vizney/styles@latest add starbucks
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- starbucks
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- starbucks
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `starbucks.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/starbucks/?lang=en (Korean `?lang=ko`; one region `&region=west`, `midwest`, `south` or `northeast`)
+- Live sample: https://git.vizney.com/gallery/starbucks/?lang=en (Korean `?lang=ko`; one region `&region=west`, `midwest`, `south` or `northeast`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/starbucks/DASHBOARD.md
 - Package: [starbucks-dashboard-style.zip](starbucks-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [starbucks.tps](starbucks.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [steps.csv](steps.csv) (the data behind the sample's Figure 1)
 - Blog post: [English](https://www.vizney.com/style-starbucks/) · [한국어](https://kr.vizney.com/style-starbucks/)
-- Catalog: VIZNEY STYLES · 12 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 12 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Starbucks design, and not affiliated with or endorsed by Starbucks. A reference style read from the design visible on its public website (starbucks.com) and other public touchpoints such as stores. It includes no logos, typefaces, photos or data. Trademarks belong to their owners. The sample's company, Vizney Roasters, its rewards program and all its numbers are fictional.
 

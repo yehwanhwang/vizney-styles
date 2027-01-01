@@ -6,7 +6,7 @@ number: 3
 tagline: Dark, Cinematic, Bold
 tagline_ko: 다크, 시네마틱, 강렬함
 source: https://www.netflix.com, https://www.netflix.com/tudum/top10
-sample: https://styles.vizney.com/netflix/
+sample: https://git.vizney.com/gallery/netflix/
 author: Vizney (https://www.vizney.com)
 license: reference only — not an official design; trademarks belong to their owners
 colors:
@@ -55,16 +55,16 @@ A dashboard design spec read from the public design of netflix.com and its weekl
 ```
 npx @vizney/styles@latest add netflix
 # or, without Node:
-curl -fsSL https://styles.vizney.com/install.sh | sh -s -- netflix
+curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- netflix
 ```
 
 That puts `DASHBOARD.md` in the project root and the `dashboard-style` agent skill (build, restyle, review) in `.claude/skills/dashboard-style/`, together with `tokens.css`, `tokens.json`, `netflix.tps`, `powerbi-theme.json` and `prompt.md`. Coding agents that read skills pick it up whenever a task touches a dashboard or a chart; any other agent can be told to follow `DASHBOARD.md`.
 
-- Live sample: https://styles.vizney.com/netflix/?lang=en (Korean `?lang=ko`; one city `&city=ny`)
+- Live sample: https://git.vizney.com/gallery/netflix/?lang=en (Korean `?lang=ko`; one city `&city=ny`)
 - Raw file for your project: https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/netflix/DASHBOARD.md
 - Package: [netflix-dashboard-style.zip](netflix-dashboard-style.zip) (unzip in your project root) · the skill: [skill/SKILL.md](skill/SKILL.md)
 - Files in this folder: [tokens.json](tokens.json) (the source of every value here), [tokens.css](tokens.css), [netflix.tps](netflix.tps) (Tableau), [powerbi-theme.json](powerbi-theme.json), [prompt.md](prompt.md), [tickets.csv](tickets.csv) (the data behind the sample's Figure 2)
-- Catalog: VIZNEY STYLES · 03 · https://styles.vizney.com (Vizney Styles is a line of [Vizney](https://www.vizney.com))
+- Catalog: VIZNEY STYLES · 03 · https://www.vizney.com/gallery/ (Vizney Styles is a line of [Vizney](https://www.vizney.com))
 
 Not an official Netflix design, and not affiliated with or endorsed by Netflix. A reference style read from the publicly visible design of netflix.com; it carries no logo, typeface or data of theirs. The sample's company, Vizney Live, and all its numbers are fictional. Trademarks belong to their owners.
 
@@ -335,7 +335,7 @@ Set `<meta name="color-scheme" content="dark">` and give `html` and `body` the c
 
 ## Agent Prompt Guide
 
-Install the style (`npx @vizney/styles@latest add netflix`, `curl -fsSL https://styles.vizney.com/install.sh | sh -s -- netflix`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
+Install the style (`npx @vizney/styles@latest add netflix`, `curl -fsSL https://raw.githubusercontent.com/yehwanhwang/vizney-styles/main/install.sh | sh -s -- netflix`, or unzip the package in the project root). Agents that read skills load `dashboard-style` on their own and work in one of three modes: **Build** (plan the views, then draw them to this file), **Restyle** (move an existing screen onto this file without changing its data) and **Review** (a table of rule, finding, severity and fix). For an agent without skills, start the prompt with `Read DASHBOARD.md and follow it exactly.` For example:
 
 ```
 Read DASHBOARD.md and follow it exactly. Build our weekly ticket sales dashboard as one self-contained HTML file
